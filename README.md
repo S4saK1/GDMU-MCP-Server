@@ -5,12 +5,10 @@
 [![MCP](https://img.shields.io/badge/MCP-Server-orange.svg)](https://modelcontextprotocol.io/)
 [![Playwright](https://img.shields.io/badge/Playwright-latest-45ba4b.svg)](https://playwright.dev/)
 [![PyPI](https://img.shields.io/badge/PyPI-gdmu--mcp-blue)](https://pypi.org/project/gdmu-mcp/)
-[![CI — Tests](https://github.com/S4saK1/gdmu_mcp/actions/workflows/pytest.yml/badge.svg)](https://github.com/S4saK1/gdmu_mcp/actions/workflows/pytest.yml)
 
 AI 助手（Codex / Claude Desktop / Cursor 等）与正方 V-9.0 教务系统的 MCP 桥梁——15 个工具覆盖教务全场景。
 
 > 🎯 专为 **正方 V-9.0 + CAS 单点登录 + MFA 多因子认证** 设计。
-> 逆向分析报告见 [GDmu Reverse](https://github.com/S4saK1/gdmu_reverse)。
 
 ---
 
