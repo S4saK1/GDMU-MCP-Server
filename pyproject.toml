@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gdmu-mcp"
+version = "0.1.0"
+description = "MCP Server for 正方 V-9.0 教务系统 — 15 个工具覆盖课表/成绩/考试/选课全场景"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "GDmu MCP Contributors"}
+]
+keywords = ["gdmu", "教务系统", "mcp", "model-context-protocol", "ai", "llm", "education"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "gdmu-agent>=0.1.0",
+]
+
+[project.optional-dependencies]
+playwright = ["playwright>=1.45.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-mock>=3.12",
+    "requests-mock>=1.11.0",
+    "mypy>=1.8",
+    "ruff>=0.2",
+]
+
+[project.scripts]
+gdmu-mcp = "gdmu_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/S4saK1/gdmu_mcp"
+Issues = "https://github.com/S4saK1/gdmu_mcp/issues"
+Changelog = "https://github.com/S4saK1/gdmu_mcp/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["gdmu_mcp*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers --cov=server --cov-report=term-missing:skip-covered"

@@ -1,0 +1,13 @@
+﻿# GDmu MCP —— 运行时依赖
+# 安装: pip install -r requirements.txt
+# 发布: 依赖由 pyproject.toml 管理，pip install gdmu-mcp 自动安装
+
+# MCP 协议 SDK
+mcp>=1.0.0
+
+# 浏览器自动化（仅 browser_login.py 需要）
+playwright>=1.45.0
+
+# 核心库——通过 GitHub 子目录安装（开发模式）
+# git+https://github.com/S4saK1/gdmu_reverse.git#subdirectory=src
+gdmu-agent @ git+https://github.com/S4saK1/gdmu_reverse.git#subdirectory=src
