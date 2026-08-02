@@ -5,6 +5,8 @@
 #   docker build -t gdmu-mcp .
 #   docker run -v ./jw_session.json:/app/jw_session.json gdmu-mcp
 #
+# Note: build requires gdmu-agent to be published to PyPI (or available via
+# private index), since gdmu-mcp depends on it at runtime.
 
 # ── Stage 1: base ────────────────────────────────────────────────────────
 FROM python:3.11-slim AS base

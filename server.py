@@ -1,5 +1,5 @@
 ﻿# -*- coding: utf-8 -*-
-"""GDmu MCP Server — 独立可部署的 MCP Server，包装 gdmu_agent 工具 (15 tools)。
+"""GDmu MCP Server — 独立可部署的 MCP Server，包装 gdmu_agent 工具 (19 tools)。
 
 启动:  python server.py
 前置:  1. pip install gdmu-agent mcp playwright
@@ -8,11 +8,14 @@
 
 from __future__ import annotations
 
-import json, logging, os, sys
+import json
+import logging
+import os
+import sys
 from contextlib import contextmanager
 from io import StringIO
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Iterator, Optional
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
@@ -23,7 +26,7 @@ logger = logging.getLogger("gdmu_mcp")
 
 
 class Config:
-    def __init__(self):
+    def __init__(self) -> None:
         self.jw_base = os.getenv("GDMU_JW_BASE", "https://jw.gdmu.edu.cn")
         self.auth_base = os.getenv("GDMU_AUTH_BASE", "https://authserver.gdmu.edu.cn")
         self.cas_service = os.getenv("GDMU_CAS_SERVICE", self.jw_base + "/sso/jziotlogin")
@@ -35,7 +38,7 @@ class Config:
 
 
 @contextmanager
-def _capture_stdout():
+def _capture_stdout() -> Iterator[None]:
     old = sys.stdout
     sys.stdout = StringIO()
     try:
@@ -74,7 +77,9 @@ class SessionProxy:
 
         import requests
         s = requests.Session()
-        s.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"})
+        s.headers.update(
+            {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+        )
         for c in cookies:
             s.cookies.set(c["name"], c["value"], domain=c["domain"], path=c.get("path", "/"),
                           secure=bool(c.get("secure", False)))
@@ -98,16 +103,16 @@ class SessionProxy:
 
 
 class ToolRegistry:
-    def __init__(self):
+    def __init__(self) -> None:
         self._tools: dict[str, Any] = {}
 
-    def register(self, tool):
+    def register(self, tool: Any) -> None:
         self._tools[tool.name] = tool
 
-    def get(self, name: str):
+    def get(self, name: str) -> Any:
         return self._tools.get(name)
 
-    def list_all(self):
+    def list_all(self) -> list[str]:
         return list(self._tools.keys())
 
 
@@ -134,6 +139,10 @@ def build_registry(config: Config) -> ToolRegistry:
     from gdmu_agent.tools.cxbm_tool import CxbmTool
     from gdmu_agent.tools.kjgl_tool import KjglTool
     from gdmu_agent.tools.xsjc_tool import XsjcTool
+    from gdmu_agent.tools.academic_profile_tool import AcademicProfileTool
+    from gdmu_agent.tools.graduation_analyzer_tool import GraduationAnalyzerTool
+    from gdmu_agent.tools.graduation_planner_tool import GraduationPlannerTool
+    from gdmu_agent.tools.credit_simulator_tool import CreditSimulatorTool
 
     registry.register(LoginTool(config=agent_cfg))
     registry.register(CjTool(config=agent_cfg))
@@ -150,6 +159,10 @@ def build_registry(config: Config) -> ToolRegistry:
     registry.register(CxbmTool(config=agent_cfg))
     registry.register(KjglTool(config=agent_cfg))
     registry.register(XsjcTool(config=agent_cfg))
+    registry.register(AcademicProfileTool(config=agent_cfg))
+    registry.register(GraduationAnalyzerTool(config=agent_cfg))
+    registry.register(GraduationPlannerTool(config=agent_cfg))
+    registry.register(CreditSimulatorTool(config=agent_cfg))
 
     return registry
 
@@ -161,22 +174,25 @@ def create_server() -> Server:
 
     app = Server("gdmu-mcp")
 
-    @app.list_tools()
+    @app.list_tools()  # type: ignore[no-untyped-call, untyped-decorator]
     async def list_tools() -> list[Tool]:
         tools: list[Tool] = []
         for name in registry.list_all():
             tool = registry.get(name)
             if tool is None:
                 continue
-            tools.append(Tool(name=tool.name, description=tool.description, inputSchema=tool.parameters))
+            tools.append(
+                Tool(name=tool.name, description=tool.description, inputSchema=tool.parameters)
+            )
         return tools
 
-    @app.call_tool()
+    @app.call_tool()  # type: ignore[untyped-decorator]
     async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
         tool = registry.get(name)
         if tool is None:
             return [TextContent(type="text", text=json.dumps({
-                "ok": False, "error": f"Unknown tool: {name}. Available: {', '.join(registry.list_all())}"
+                "ok": False,
+                "error": f"Unknown tool: {name}. Available: {', '.join(registry.list_all())}",
             }, ensure_ascii=False, indent=2))]
 
         if name == "login_tool":
@@ -206,10 +222,10 @@ def create_server() -> Server:
     return app
 
 
-async def main():
+async def main() -> None:
     server = create_server()
     async with stdio_server() as (read_stream, write_stream):
-        logger.info("GDmu MCP Server started (15 tools)")
+        logger.info("GDmu MCP Server started (19 tools)")
         await server.run(read_stream, write_stream, server.create_initialization_options())
 
 

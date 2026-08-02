@@ -1,0 +1,50 @@
+# Sensitive
+jw_session.json
+.env
+*.session.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+pip-wheel-metadata/
+htmlcov/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Playwright
+playwright-report/
+test-results/
+
+# Screenshots
+cap.png
+*.png
+*.jpg
+
+# Local agent cache
+.workbuddy/
+
+# Logs
+*.log
+logs/

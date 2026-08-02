@@ -12,7 +12,7 @@
 
 ### 报告 Bug
 
-1. 先查看 [Issues](https://github.com/S4saK1/gdmu_mcp/issues) 是否已存在
+1. 先查看 [Issues](https://github.com/S4saK1/GDMU-MCP-Server/issues) 是否已存在
 2. 提交 Issue 时请包含：
    - 运行环境（OS、Python 版本）
    - 完整错误日志
@@ -53,6 +53,7 @@
 - docstrings 遵循 Google 风格
 - 遵循 PEP 8（由 ruff 自动检查）
 - 新增功能必须附带 pytest 测试
+- `server.py` 行覆盖率保持 100%（运行 `pytest --cov=server` 验证）
 
 ## 新增工具指南
 
@@ -69,10 +70,11 @@
 ```bash
 # 1. 更新版本号（pyproject.toml）
 # 2. 更新 CHANGELOG.md
-# 3. 打 Tag 并推送
-git tag v0.2.0
-git push origin v0.2.0
-# 4. GitHub Actions 自动发布到 PyPI
+# 3. 本地验证：pytest && ruff check . && mypy server.py browser_login.py gdmu_mcp/
+# 4. 打 Tag 并推送
+git tag v2.0.0
+git push origin v2.0.0
+# 5. GitHub Actions 自动发布到 PyPI
 ```
 
 ---

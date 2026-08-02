@@ -1,4 +1,4 @@
-﻿# GDmu MCP —— 运行时依赖
+# GDmu MCP —— 运行时依赖
 # 安装: pip install -r requirements.txt
 # 发布: 依赖由 pyproject.toml 管理，pip install gdmu-mcp 自动安装
 
@@ -8,6 +8,8 @@ mcp>=1.0.0
 # 浏览器自动化（仅 browser_login.py 需要）
 playwright>=1.45.0
 
-# 核心库——通过 GitHub 子目录安装（开发模式）
-# git+https://github.com/S4saK1/gdmu_reverse.git#subdirectory=src
-gdmu-agent @ git+https://github.com/S4saK1/gdmu_reverse.git#subdirectory=src
+# 核心库 gdmu-agent —— 本地开发安装（gdmu_mcp 与 gdmu_agent 同仓布局）
+# gdmu_mcp/ 位于 gdmu_reverse 仓库子目录，父目录即 gdmu-agent 包根（含 pyproject.toml + src/）
+# 开发模式: -e .. 会以 editable 方式安装 ../（gdmu_reverse 根）→ 提供 gdmu_agent 模块
+# 发布模式: 替换为 PyPI 引用 `gdmu-agent>=0.1.0`（需先将 gdmu-agent 发布到 PyPI，且包含 F13–F16 综合工具）
+-e ..

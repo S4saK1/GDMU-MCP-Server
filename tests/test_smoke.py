@@ -9,7 +9,6 @@ Likewise, build_registry tests need `gdmu_agent` (external dependency).
 """
 
 import os
-import json
 from pathlib import Path
 
 import pytest
@@ -25,7 +24,7 @@ class TestPackageMetadata:
     def test_version(self):
         from gdmu_mcp import __version__
 
-        assert __version__ == "0.1.0"
+        assert __version__ == "2.0.0"
 
     def test_license(self):
         from gdmu_mcp import __license__
@@ -192,16 +191,30 @@ class TestSessionProxy:
         with pytest.raises(RuntimeError, match="Failed to read session file"):
             sp.get()
 
-    def test_empty_cookie_list(self, temp_session_file):
+    def test_empty_cookie_list(self, temp_session_file, monkeypatch):
         """Empty cookie list [ ] — will reach warmup and then fail (no network)."""
         pytest.importorskip("mcp")
         from server import Config, SessionProxy
+
+        class _FakeCookieJar:
+            def set(self, *args, **kwargs):
+                return None
+
+        class _FakeSession:
+            def __init__(self):
+                self.headers = {}
+                self.cookies = _FakeCookieJar()
+
+            def get(self, *args, **kwargs):
+                raise ConnectionError("no network")
+
+        monkeypatch.setattr("requests.Session", _FakeSession)
 
         temp_session_file.write_text("[]", encoding="utf-8")
         cfg = Config()
         cfg.cookie_path = str(temp_session_file)
         sp = SessionProxy(cfg)
-        with pytest.raises(RuntimeError):
+        with pytest.raises(RuntimeError, match="Session warmup failed"):
             sp.get()
 
 
@@ -217,7 +230,7 @@ class TestBuildRegistry:
 
         registry = build_registry(Config())
         tools = registry.list_all()
-        assert len(tools) == 15, f"Expected 15 tools, got {len(tools)}: {tools}"
+        assert len(tools) == 19, f"Expected 19 tools, got {len(tools)}: {tools}"
 
     def test_essential_tools_present(self):
         pytest.importorskip("mcp")

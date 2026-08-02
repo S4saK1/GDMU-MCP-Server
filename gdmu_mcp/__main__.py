@@ -5,7 +5,7 @@ python -m gdmu_mcp 入口。
 """
 
 
-def main():
+def main() -> None:
     from gdmu_mcp.server import main as _main
     _main()
 

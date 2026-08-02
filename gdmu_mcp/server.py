@@ -11,7 +11,7 @@ if _pkg_root not in sys.path:
     sys.path.insert(0, _pkg_root)
 
 
-def main():
+def main() -> None:
     """Entry point for 'gdmu-mcp' console script."""
     import server
     import asyncio

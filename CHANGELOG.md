@@ -2,6 +2,28 @@
 
 All notable changes to the GDmu MCP Server project.
 
+## [2.0.0] - 2026-08-02
+
+### Added
+- 4 new comprehensive tools (F13–F16), 19 MCP tools in total:
+  - `get_academic_profile` — 学业画像聚合（专业/年级/绩点/四六级/毕业学分等 10 维）
+  - `graduation_analyzer` — 毕业审核体检（已修/未修学分、缺失模块、毕业风险等级、预计毕业时间）
+  - `graduation_planner` — 毕业规划（按考研/就业/留学/出国目标安排剩余学期课程）
+  - `credit_simulator` — 学分模拟器（挂科/退课/新增/补考对毕业与绩点的影响）
+- Full test suite: 37 tests with 100% line coverage of `server.py`
+  - `_capture_stdout`、SessionProxy 成功/失败路径、create_server 全部 handler、`main()` 与 `__main__` 入口
+- Type annotations for mypy strict-mode compliance
+- Line length (≤100) compliance across the codebase
+
+### Changed
+- Package version bumped to `2.0.0`（`pyproject.toml`、`gdmu_mcp/__init__.py`）
+- README 与 docs 更新为 19 个工具、2.0.0 版本
+
+### Fixed
+- `test_build_registry_count` 过期的工具数断言：15 → 19
+- 测试不再发起真实网络请求（SessionProxy 测试全部 mock）
+- `.gitignore` 排除 `.workbuddy/` 本地缓存目录
+
 ## [0.1.0] - 2026-07-28
 
 ### Added

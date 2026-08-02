@@ -1,21 +1,24 @@
 # GDMU MCP Server
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-blue.svg)](CHANGELOG.md)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-Server-orange.svg)](https://modelcontextprotocol.io/)
 [![Playwright](https://img.shields.io/badge/Playwright-latest-45ba4b.svg)](https://playwright.dev/)
 [![PyPI](https://img.shields.io/badge/PyPI-gdmu--mcp-blue)](https://pypi.org/project/gdmu-mcp/)
+[![CI — Tests](https://github.com/S4saK1/GDMU-MCP-Server/actions/workflows/pytest.yml/badge.svg)](https://github.com/S4saK1/GDMU-MCP-Server/actions/workflows/pytest.yml)
 
-AI 助手（Codex / Claude Desktop / Cursor 等）与正方 V-9.0 教务系统的 MCP 桥梁——15 个工具覆盖教务全场景。
+AI 助手（Codex / Claude Desktop / Cursor 等）与正方 V-9.0 教务系统的 MCP 桥梁——19 个工具覆盖教务全场景。
 
 > 🎯 专为 **正方 V-9.0 + CAS 单点登录 + MFA 多因子认证** 设计。
+> 逆向分析报告见 [GDmu Reverse](https://github.com/S4saK1/gdmu_reverse)。
 
 ---
 
 ## 目录
 
 - [快速开始](#快速开始)
-- [工具列表（15 个）](#工具列表15-个)
+- [工具列表（19 个）](#工具列表19-个)
 - [配置说明](#配置说明)
 - [AI 客户端集成](#ai-客户端集成)
 - [部署](#部署)
@@ -30,8 +33,8 @@ AI 助手（Codex / Claude Desktop / Cursor 等）与正方 V-9.0 教务系统�
 ```text
 浏览器登录（CAS+MFA）→ 保存 jw_session.json → MCP Server 启动 → AI 客户端连接
                                                       ↓
-                                               15 个工具可用
-                                             6 查询 + 4 分析 + 4 信息 + 1 登录
+                                               19 个工具可用
+                                             6 查询 + 4 分析 + 4 信息 + 1 登录 + 4 综合
                                              适配正方 V-9.0 接口
 ```
 
@@ -47,14 +50,16 @@ AI 助手（Codex / Claude Desktop / Cursor 等）与正方 V-9.0 教务系统�
 ### 1. 安装
 
 ```bash
-# 从 PyPI 安装（推荐）
+# 从 PyPI 安装（gdmu-mcp 2.0.0 发布后）
 pip install gdmu-mcp
 
 # 或从源码安装
-git clone https://github.com/S4saK1/gdmu_mcp.git
-cd gdmu_mcp
+git clone https://github.com/S4saK1/GDMU-MCP-Server.git
+cd GDMU-MCP-Server
 pip install -e .
 ```
+
+> 💡 **依赖说明**：19 个工具的实现位于 `gdmu-agent` 包中（发布前提）。从 PyPI 安装会自动拉取依赖；从源码安装请先确保 `gdmu-agent` 可通过 pip 获取，或先本地安装 `gdmu_reverse` 源码。
 
 ### 2. 浏览器登录
 
@@ -103,7 +108,7 @@ GDMU_DEBUG=1 python server.py
 
 ---
 
-## 工具列表（15 个）
+## 工具列表（19 个）
 
 ### 核心查询（6 个）
 
@@ -139,6 +144,15 @@ GDMU_DEBUG=1 python server.py
 | 工具名 | 功能 | 参数 |
 |--------|------|------|
 | login_tool | CAS 统一认证登录 | mode (direct/vpn/atrust) |
+
+### 综合工具（4 个）
+
+| 工具名 | 数据源/引擎 | 功能 | 参数 |
+|--------|------------|------|------|
+| get_academic_profile | grxx/cj/xsxyqk/kjgl | 学业画像聚合：专业/年级/培养方案/绩点/四六级/毕业学分 | include_detail（可选） |
+| graduation_analyzer | 成绩 + 培养方案 | 毕业审核体检：已修/未修学分、缺失模块、风险等级、预计毕业时间 | xh（可选，仅限本人） |
+| graduation_planner | 本地规划引擎 | 按目标（考研/就业/留学/出国）规划剩余学期课程 | goal（必填）, prefer_semesters |
+| credit_simulator | 本地模拟引擎 | 模拟挂科/退课/新增/补考对毕业与绩点的影响 | assumptions |
 
 ---
 
@@ -181,8 +195,8 @@ docker run -v ./jw_session.json:/app/jw_session.json gdmu-mcp
 ### 方式三：源码运行
 
 ```bash
-git clone https://github.com/S4saK1/gdmu_mcp.git
-cd gdmu_mcp
+git clone https://github.com/S4saK1/GDMU-MCP-Server.git
+cd GDMU-MCP-Server
 pip install -e .
 python server.py
 ```
@@ -197,8 +211,8 @@ python server.py
 
 ```bash
 # 克隆 + 安装开发依赖
-git clone https://github.com/S4saK1/gdmu_mcp.git
-cd gdmu_mcp
+git clone https://github.com/S4saK1/GDMU-MCP-Server.git
+cd GDMU-MCP-Server
 pip install -e ".[dev]"
 playwright install chromium
 
@@ -207,7 +221,8 @@ pytest
 
 # 代码检查
 ruff check .
-mypy server.py browser_login.py
+ruff format --check .
+mypy server.py browser_login.py gdmu_mcp/
 ```
 
 ---
@@ -226,10 +241,14 @@ gdmu_mcp/
 ├── CONTRIBUTING.md         # 贡献指南
 ├── LICENSE                 # MIT 许可证
 ├── README.md               # 本文件
-├── tests/                  # 测试目录
+├── tests/                  # 测试目录（37 个用例，server.py 覆盖率 100%）
 │   ├── __init__.py
-│   ├── conftest.py
-│   └── test_smoke.py       # 18 个测试用例（3 基础 + 15 mcp/gdmu_agent 跳过）
+│   ├── conftest.py         # 共享 fixtures
+│   ├── test_smoke.py       # 元数据 / Config / Registry / SessionProxy / build_registry
+│   ├── test_capture_stdout.py
+│   ├── test_session_proxy.py
+│   ├── test_create_server.py
+│   └── test_main.py
 ├── gdmu_mcp/               # 包目录（python -m gdmu_mcp 入口）
 │   ├── __init__.py
 │   ├── __main__.py

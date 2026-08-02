@@ -1,0 +1,47 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Local
+.env
+jw_session.json
+*.session.json
+*.log
+logs/
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Playwright test artifacts
+playwright-report/
+test-results/
+
+# Screenshots
+*.png
+*.jpg
+
+# Memory notes (local agent cache)
+.workbuddy/

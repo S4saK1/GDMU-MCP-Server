@@ -18,17 +18,22 @@
     GDMU_COOKIE_PATH  Cookie 保存路径 (默认: ./jw_session.json)
 """
 
-import json, os, sys, asyncio
+import json
+import os
+import sys
+import asyncio
 from pathlib import Path
 
 # —— 可配置项 ——
 AUTH_BASE = os.getenv("GDMU_AUTH_BASE", "https://authserver.gdmu.edu.cn")
 JW_BASE = os.getenv("GDMU_JW_BASE", "https://jw.gdmu.edu.cn")
 CAS_SERVICE = os.getenv("GDMU_CAS_SERVICE", JW_BASE + "/sso/jziotlogin")
-COOKIE_PATH = Path(os.getenv("GDMU_COOKIE_PATH", str(Path(__file__).resolve().parent / "jw_session.json")))
+COOKIE_PATH = Path(
+    os.getenv("GDMU_COOKIE_PATH", str(Path(__file__).resolve().parent / "jw_session.json"))
+)
 
 
-async def main():
+async def main() -> int:
     print("=" * 60)
     print("  GDmu MCP — Browser Login")
     print("=" * 60)
@@ -42,7 +47,10 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=False)
         context = await browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+            )
         )
         page = await context.new_page()
 

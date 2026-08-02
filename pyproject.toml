@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gdmu-mcp"
-version = "0.1.0"
-description = "MCP Server for 正方 V-9.0 教务系统 — 15 个工具覆盖课表/成绩/考试/选课全场景"
+version = "2.0.0"
+description = "MCP Server for 正方 V-9.0 教务系统 — 19 个工具覆盖课表/成绩/考试/选课/毕业规划全场景"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
     {name = "GDmu MCP Contributors"}
 ]
-keywords = ["gdmu", "教务系统", "mcp", "model-context-protocol", "ai", "llm", "education"]
+keywords = ["gdmu", "教务系统", "mcp", "model-context-protocol", "ai", "llm", "education", "毕业规划"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Education",
@@ -27,6 +27,9 @@ classifiers = [
 
 dependencies = [
     "mcp>=1.0.0",
+    # 核心库 gdmu-agent（工具实现全部在 gdmu_agent 包内，本仓库为 MCP 薄桥）
+    # 发布前提：gdmu-agent 必须先发布到 PyPI，且包含 F13–F16 四个综合工具。
+    # 本地开发用 requirements.txt 的 `-e ..` 安装。
     "gdmu-agent>=0.1.0",
 ]
 
@@ -45,9 +48,9 @@ dev = [
 gdmu-mcp = "gdmu_mcp.server:main"
 
 [project.urls]
-Homepage = "https://github.com/S4saK1/gdmu_mcp"
-Issues = "https://github.com/S4saK1/gdmu_mcp/issues"
-Changelog = "https://github.com/S4saK1/gdmu_mcp/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/S4saK1/GDMU-MCP-Server"
+Issues = "https://github.com/S4saK1/GDMU-MCP-Server/issues"
+Changelog = "https://github.com/S4saK1/GDMU-MCP-Server/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["gdmu_mcp*"]

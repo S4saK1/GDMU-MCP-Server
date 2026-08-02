@@ -23,7 +23,19 @@ def temp_session_file(tmp_path: Path) -> Path:
 def sample_cookies_json() -> str:
     """Realistic CAS session cookie payload as JSON string (no real secrets)."""
     cookies = [
-        {"name": "CASTGC", "value": "TGT-dummy", "domain": "authserver.gdmu.edu.cn", "path": "/", "secure": True},
-        {"name": "iPlanetDirectoryPro", "value": "dummy", "domain": "jw.gdmu.edu.cn", "path": "/", "secure": False},
+        {
+            "name": "CASTGC",
+            "value": "TGT-dummy",
+            "domain": "authserver.gdmu.edu.cn",
+            "path": "/",
+            "secure": True,
+        },
+        {
+            "name": "iPlanetDirectoryPro",
+            "value": "dummy",
+            "domain": "jw.gdmu.edu.cn",
+            "path": "/",
+            "secure": False,
+        },
     ]
     return json.dumps(cookies)
