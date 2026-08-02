@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Smoke tests for GDmu MCP Server — covers core infrastructure.
 
 IMPORTANT: server.py depends on the `mcp` PyPI package (>=1.0.0).  Test
@@ -13,10 +12,10 @@ from pathlib import Path
 
 import pytest
 
-
 # ═════════════════════════════════════════════════════════════════════════
 # 1.  Package metadata — always works (no deps)
 # ═════════════════════════════════════════════════════════════════════════
+
 
 class TestPackageMetadata:
     """Test gdmu_mcp package metadata — does NOT need server.py."""
@@ -46,6 +45,7 @@ class TestPackageMetadata:
 # ═════════════════════════════════════════════════════════════════════════
 # 2.  Config — needs server.py → needs mcp
 # ═════════════════════════════════════════════════════════════════════════
+
 
 class TestConfig:
     """Default values and env-override behavior."""
@@ -123,6 +123,7 @@ class TestConfig:
 # 3.  ToolRegistry — no external deps (stub tools only)
 # ═════════════════════════════════════════════════════════════════════════
 
+
 class TestToolRegistry:
     """ToolRegistry is in server.py, so mcp is required for import."""
 
@@ -166,6 +167,7 @@ class TestToolRegistry:
 # ═════════════════════════════════════════════════════════════════════════
 # 4.  SessionProxy — needs mcp for import
 # ═════════════════════════════════════════════════════════════════════════
+
 
 class TestSessionProxy:
     def test_no_cookie_file(self, temp_session_file):
@@ -222,6 +224,7 @@ class TestSessionProxy:
 # 5.  build_registry — needs b0th mcp AND gdmu_agent
 # ═════════════════════════════════════════════════════════════════════════
 
+
 class TestBuildRegistry:
     def test_build_registry_count(self):
         pytest.importorskip("mcp")
@@ -246,6 +249,7 @@ class TestBuildRegistry:
 # ═════════════════════════════════════════════════════════════════════════
 # Helpers
 # ═════════════════════════════════════════════════════════════════════════
+
 
 class _FakeTool:
     """Minimal tool stub for registry tests."""

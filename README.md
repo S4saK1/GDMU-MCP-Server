@@ -59,7 +59,7 @@ cd GDMU-MCP-Server
 pip install -e .
 ```
 
-> 💡 **依赖说明**：19 个工具的实现位于 `gdmu-agent` 包中（发布前提）。从 PyPI 安装会自动拉取依赖；从源码安装请先确保 `gdmu-agent` 可通过 pip 获取，或先本地安装 `gdmu_reverse` 源码。
+> 💡 **依赖说明**：19 个工具的实现位于 `gdmu-agent` 包中（发布前提）。PyPI 发布后请用 `pip install gdmu-mcp[agent]`（或源码安装 `pip install -e ".[dev,agent]"`）自动拉取；在 `gdmu-agent` 发布前，请先本地安装 `gdmu_reverse` 源码（`requirements.txt` 中的 `-e ..`）或从私有源安装。
 
 ### 2. 浏览器登录
 

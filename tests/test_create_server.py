@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Tests for create_server handlers (list_tools / call_tool)."""
 
 import asyncio
@@ -111,9 +110,7 @@ def test_call_login_tool_without_session(app):
 
     assert result["ok"] is True
     tool = app["tools"]["login_tool"]
-    assert tool.calls == [
-        {"session": None, "kwargs": {"username": "u", "password": "p"}}
-    ]
+    assert tool.calls == [{"session": None, "kwargs": {"username": "u", "password": "p"}}]
     assert app["session_proxy"].calls == 0
 
 

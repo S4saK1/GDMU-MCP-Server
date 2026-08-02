@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
 """Tests for SessionProxy success paths and warmup behavior."""
 
 import json
+from typing import ClassVar
 
 import pytest
 
@@ -24,7 +24,7 @@ class _FakeResponse:
 
 
 class _FakeSession:
-    instances = []
+    instances: ClassVar[list] = []
     response_url = "https://jw.gdmu.edu.cn/xtgl/index_initMenu.html"
     raise_exc = None
 
@@ -139,6 +139,7 @@ def test_get_detects_session_expired(
 
 def test_get_warmup_failure(fake_session, proxy_config, temp_session_file, sample_cookies_json):
     import requests
+
     from server import SessionProxy
 
     temp_session_file.write_text(sample_cookies_json, encoding="utf-8")
@@ -151,6 +152,7 @@ def test_get_warmup_failure(fake_session, proxy_config, temp_session_file, sampl
 
 def test_get_error_is_cached(fake_session, proxy_config, temp_session_file, sample_cookies_json):
     import requests
+
     from server import SessionProxy
 
     temp_session_file.write_text(sample_cookies_json, encoding="utf-8")

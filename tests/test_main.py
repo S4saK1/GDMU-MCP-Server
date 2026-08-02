@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Tests for main() entry point and the __main__ guard."""
 
 import asyncio

@@ -1,4 +1,3 @@
-﻿# -*- coding: utf-8 -*-
 """GDmu MCP Server — 独立可部署的 MCP Server，包装 gdmu_agent 工具 (19 tools)。
 
 启动:  python server.py
@@ -12,14 +11,15 @@ import json
 import logging
 import os
 import sys
+from collections.abc import Iterator
 from contextlib import contextmanager
 from io import StringIO
 from pathlib import Path
-from typing import Any, Iterator, Optional
+from typing import Any
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-from mcp.types import Tool, TextContent
+from mcp.types import TextContent, Tool
 
 logging.basicConfig(level=logging.WARNING, format="[gdmu-mcp] %(message)s", stream=sys.stderr)
 logger = logging.getLogger("gdmu_mcp")
@@ -55,7 +55,7 @@ class SessionProxy:
         self.config = config
         self._session: Any = None
         self._loaded = False
-        self._error: Optional[str] = None
+        self._error: str | None = None
 
     def get(self) -> Any:
         if self._error:
@@ -71,18 +71,24 @@ class SessionProxy:
 
         try:
             cookies = json.loads(cp.read_text("utf-8"))
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             self._error = f"Failed to read session file: {e}"
             raise RuntimeError(self._error)
 
         import requests
+
         s = requests.Session()
         s.headers.update(
             {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
         )
         for c in cookies:
-            s.cookies.set(c["name"], c["value"], domain=c["domain"], path=c.get("path", "/"),
-                          secure=bool(c.get("secure", False)))
+            s.cookies.set(
+                c["name"],
+                c["value"],
+                domain=c["domain"],
+                path=c.get("path", "/"),
+                secure=bool(c.get("secure", False)),
+            )
 
         try:
             jw = self.config.jw_base
@@ -93,7 +99,7 @@ class SessionProxy:
                 raise RuntimeError(self._error)
         except RuntimeError:
             raise
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             self._error = f"Session warmup failed: {e}"
             raise RuntimeError(self._error)
 
@@ -120,29 +126,31 @@ def build_registry(config: Config) -> ToolRegistry:
     registry = ToolRegistry()
 
     from gdmu_agent.config import Config as AgentConfig
+
     agent_cfg = AgentConfig(cookie_path=config.cookie_path)
 
     # Core tools
-    from gdmu_agent.tools.login_tool import LoginTool
+    from gdmu_agent.tools.academic_profile_tool import AcademicProfileTool
+
+    # NEW: additional student tools
+    from gdmu_agent.tools.cdjy_tool import CdjyTool
     from gdmu_agent.tools.cj_tool import CjTool
-    from gdmu_agent.tools.gpa_tool import GpaTool
-    from gdmu_agent.tools.kb_tool import KbTool
-    from gdmu_agent.tools.ks_tool import KsTool
-    from gdmu_agent.tools.grxx_tool import GrxxTool
-    from gdmu_agent.tools.xsxyqk_tool import XsxyqkTool
     from gdmu_agent.tools.conflict_tool import ConflictTool
     from gdmu_agent.tools.countdown_tool import CountdownTool
     from gdmu_agent.tools.course_select_tool import CourseSelectTool
-    from gdmu_agent.tools.warning_tool import WarningTool
-    # NEW: additional student tools
-    from gdmu_agent.tools.cdjy_tool import CdjyTool
+    from gdmu_agent.tools.credit_simulator_tool import CreditSimulatorTool
     from gdmu_agent.tools.cxbm_tool import CxbmTool
-    from gdmu_agent.tools.kjgl_tool import KjglTool
-    from gdmu_agent.tools.xsjc_tool import XsjcTool
-    from gdmu_agent.tools.academic_profile_tool import AcademicProfileTool
+    from gdmu_agent.tools.gpa_tool import GpaTool
     from gdmu_agent.tools.graduation_analyzer_tool import GraduationAnalyzerTool
     from gdmu_agent.tools.graduation_planner_tool import GraduationPlannerTool
-    from gdmu_agent.tools.credit_simulator_tool import CreditSimulatorTool
+    from gdmu_agent.tools.grxx_tool import GrxxTool
+    from gdmu_agent.tools.kb_tool import KbTool
+    from gdmu_agent.tools.kjgl_tool import KjglTool
+    from gdmu_agent.tools.ks_tool import KsTool
+    from gdmu_agent.tools.login_tool import LoginTool
+    from gdmu_agent.tools.warning_tool import WarningTool
+    from gdmu_agent.tools.xsjc_tool import XsjcTool
+    from gdmu_agent.tools.xsxyqk_tool import XsxyqkTool
 
     registry.register(LoginTool(config=agent_cfg))
     registry.register(CjTool(config=agent_cfg))
@@ -190,25 +198,45 @@ def create_server() -> Server:
     async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
         tool = registry.get(name)
         if tool is None:
-            return [TextContent(type="text", text=json.dumps({
-                "ok": False,
-                "error": f"Unknown tool: {name}. Available: {', '.join(registry.list_all())}",
-            }, ensure_ascii=False, indent=2))]
+            return [
+                TextContent(
+                    type="text",
+                    text=json.dumps(
+                        {
+                            "ok": False,
+                            "error": f"Unknown tool: {name}. Available: {', '.join(registry.list_all())}",
+                        },
+                        ensure_ascii=False,
+                        indent=2,
+                    ),
+                )
+            ]
 
         if name == "login_tool":
             with _capture_stdout():
                 try:
                     result = tool.execute(session=None, **arguments)
-                except Exception as e:
+                except Exception as e:  # noqa: BLE001
                     result = {"ok": False, "error": str(e)}
             return [TextContent(type="text", text=json.dumps(result, ensure_ascii=False, indent=2))]
 
         try:
             session = session_proxy.get()
         except RuntimeError as e:
-            return [TextContent(type="text", text=json.dumps({
-                "ok": False, "error": str(e), "hint": "Please run browser_login.py to login first."
-            }, ensure_ascii=False, indent=2))]
+            return [
+                TextContent(
+                    type="text",
+                    text=json.dumps(
+                        {
+                            "ok": False,
+                            "error": str(e),
+                            "hint": "Please run browser_login.py to login first.",
+                        },
+                        ensure_ascii=False,
+                        indent=2,
+                    ),
+                )
+            ]
 
         with _capture_stdout():
             try:
@@ -231,4 +259,5 @@ async def main() -> None:
 
 if __name__ == "__main__":
     import asyncio
+
     asyncio.run(main())

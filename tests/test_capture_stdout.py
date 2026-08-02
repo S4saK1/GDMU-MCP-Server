@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Tests for the _capture_stdout context manager."""
 
 import logging
@@ -46,9 +45,8 @@ def test_capture_stays_silent_without_output(caplog):
 def test_capture_restores_stdout_on_exception():
     old_stdout = sys.stdout
 
-    with pytest.raises(RuntimeError):
-        with _capture_stdout():
-            print("boom")
-            raise RuntimeError("boom")
+    with pytest.raises(RuntimeError), _capture_stdout():
+        print("boom")
+        raise RuntimeError("boom")
 
     assert sys.stdout is old_stdout

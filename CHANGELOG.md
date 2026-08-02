@@ -18,11 +18,19 @@ All notable changes to the GDmu MCP Server project.
 ### Changed
 - Package version bumped to `2.0.0`（`pyproject.toml`、`gdmu_mcp/__init__.py`）
 - README 与 docs 更新为 19 个工具、2.0.0 版本
+- `gdmu-agent` 移入可选 extra（`gdmu-mcp[agent]`），避免 PyPI 发布前阻断
+  `pip install -e ".[dev]"` 与 CI 安装
+- `mcp` 依赖锁定 `>=1.0.0,<2.0.0`：server.py 使用 1.x 的
+  `Server.list_tools()` / `call_tool()` 装饰器 API，mcp 2.x 已移除
 
 ### Fixed
 - `test_build_registry_count` 过期的工具数断言：15 → 19
 - 测试不再发起真实网络请求（SessionProxy 测试全部 mock）
 - `.gitignore` 排除 `.workbuddy/` 本地缓存目录
+- CI 安装失败：`gdmu-agent>=0.1.0` 尚未发布到 PyPI，改为可选依赖后
+  CI 在无该包时跳过 2 个 `build_registry` 测试（`importorskip`），其余全绿
+- CI lint/类型检查失败：BOM、编码声明、import 排序、盲捕获异常、
+  `ClassVar` 注解等 33 处 ruff 问题全部清理；mypy strict 通过
 
 ## [0.1.0] - 2026-07-28
 

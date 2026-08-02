@@ -1,5 +1,4 @@
-﻿#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 """浏览器辅助登录 — 处理 CAS MFA 多因子认证，提取教务系统 Cookie。
 
 用法:
@@ -18,10 +17,10 @@
     GDMU_COOKIE_PATH  Cookie 保存路径 (默认: ./jw_session.json)
 """
 
+import asyncio
 import json
 import os
 import sys
-import asyncio
 from pathlib import Path
 
 # —— 可配置项 ——
@@ -65,7 +64,7 @@ async def main() -> int:
         try:
             await page.wait_for_url(f"**{JW_BASE.replace('https://', '')}/xtgl/**", timeout=300000)
             print("[+] Login successful!教务 main page loaded.")
-        except Exception:
+        except Exception:  # noqa: BLE001
             current_url = page.url
             if JW_BASE.replace("https://", "") in current_url:
                 print(f"[+] Reached教务 system: {current_url[:100]}")
@@ -87,15 +86,17 @@ async def main() -> int:
                 jw_count += 1
             tag = " [JW]" if is_jw else ""
             print(f"    {c['name']}{tag} @ {c['domain']}")
-            saved.append({
-                "name": c["name"],
-                "value": c["value"],
-                "domain": c["domain"],
-                "path": c.get("path", "/"),
-                "secure": c.get("secure", False),
-                "httpOnly": c.get("httpOnly", False),
-                "expires": c.get("expires", -1),
-            })
+            saved.append(
+                {
+                    "name": c["name"],
+                    "value": c["value"],
+                    "domain": c["domain"],
+                    "path": c.get("path", "/"),
+                    "secure": c.get("secure", False),
+                    "httpOnly": c.get("httpOnly", False),
+                    "expires": c.get("expires", -1),
+                }
+            )
 
         COOKIE_PATH.write_text(json.dumps(saved, ensure_ascii=False, indent=2), "utf-8")
         print(f"\n[+] Saved {len(saved)} cookies ({jw_count} from教务 system)")
@@ -109,7 +110,8 @@ async def main() -> int:
         # 测试课表接口
         print("\n[*] Testing course schedule API...")
         try:
-            kb_data = await page.evaluate("""
+            kb_data = await page.evaluate(
+                """
                 async (jwBase) => {
                     const resp = await fetch(
                         jwBase + "/kbcx/xskbcx_cxXsgrkb.html",
@@ -124,18 +126,20 @@ async def main() -> int:
                     );
                     return {status: resp.status, body: await resp.text()};
                 }
-            """, JW_BASE)
+            """,
+                JW_BASE,
+            )
 
             if kb_data["status"] == 200:
                 try:
                     data = json.loads(kb_data["body"])
                     items = data.get("items", data.get("kbList", []))
                     print(f"[+] API OK — {len(items)} courses found")
-                except:
+                except Exception:  # noqa: BLE001
                     print(f"[!] API returned non-JSON: {kb_data['body'][:200]}")
             else:
                 print(f"[!] API status: {kb_data['status']}")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(f"[!] API test failed: {e}")
 
         await browser.close()

@@ -26,14 +26,15 @@ classifiers = [
 ]
 
 dependencies = [
-    "mcp>=1.0.0",
-    # 核心库 gdmu-agent（工具实现全部在 gdmu_agent 包内，本仓库为 MCP 薄桥）
-    # 发布前提：gdmu-agent 必须先发布到 PyPI，且包含 F13–F16 四个综合工具。
-    # 本地开发用 requirements.txt 的 `-e ..` 安装。
-    "gdmu-agent>=0.1.0",
+    "mcp>=1.0.0,<2.0.0",
 ]
 
+# 核心库 gdmu-agent：工具实现全部在 gdmu_agent 包内，本仓库为 MCP 薄桥。
+# 发布前提：gdmu-agent 必须先发布到 PyPI，且包含 F13–F16 四个综合工具。
+# 在此之前请通过 `pip install -e ".[agent]"`（PyPI 发布后）或
+# requirements.txt 的 `-e ..`（本地开发，gdmu_reverse 根目录）安装。
 [project.optional-dependencies]
+agent = ["gdmu-agent>=0.1.0"]
 playwright = ["playwright>=1.45.0"]
 dev = [
     "pytest>=8.0",

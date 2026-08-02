@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Shared fixtures and helpers for GDmu MCP tests.
 
 IMPORTANT: Do NOT import from server.py in this file — server.py depends on
