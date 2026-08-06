@@ -1,78 +1,66 @@
-# Academic Copilot Framework (ACF)
+# ADE — Academic Decision Engine
 
-> **面向正方 V-9.0 全系列高校的高可靠毕业分析框架**  
-> 架构版本：v3.1 Final | 状态：M0 — Architecture Freeze
+**确定性 · 可解释 · 可重放的学业决策引擎**（v1.0.0-rc1）
+
+本目录是 ADE 的完整实现：编译培养方案、解析成绩单、判定毕业、冻结审计快照、生成补修计划，全程可解释、可重放、无 LLM 参与计算。
+
+仓库总览与快速开始见 [根 README](../README.md)。
 
 ---
 
-## 五层架构
+## 快速开始
 
-```
-Presentation    →  LLM Agent (规划 + 解释 + 交互)
-Orchestration   →  Planner (任务编排)
-Business        →  Capability + Analyzer (确定性计算)
-Validation      →  Validation + Policy + Rule (校验与控制)
-Infrastructure  →  MCP Tool + Cache + KB (数据获取)
-```
+```bash
+cd packages/ade
+python -m compiler.cli knowledge build --verify   # 构建知识库（5 专业）
+python -m compiler.cli doctor                      # 健康检查
 
-## 目录结构
-
-```
-academic-copilot-framework/
-├── docs/
-│   ├── architecture.md          ← 架构设计文档 v3.1
-│   ├── adr/                     ← 架构决策记录
-│   │   ├── ADR-0001-why-cel.md
-│   │   ├── ADR-0002-llm-not-calculate.md
-│   │   ├── ADR-0003-validation-before-analysis.md
-│   │   └── ADR-0004-capability-no-llm.md
-│   └── rfc/                     ← 接口变更提案
-│
-├── packages/
-│   ├── domain/                  ← Domain Entities (M0 Frozen)
-│   │   ├── __init__.py
-│   │   └── entities.py          ← 15 core entities, frozen dataclasses
-│   ├── capability/              ← Capability Layer (contracts, impl in M2)
-│   │   ├── __init__.py
-│   │   └── contracts.py         ← 14 capability interfaces
-│   ├── analyzer/                ← Analysis Engine (contracts, impl in M4)
-│   │   ├── __init__.py
-│   │   └── contracts.py         ← 7 analyzer interfaces
-│   ├── planner/                 ← Planner (contracts, impl in M5)
-│   ├── policy/                  ← Policy Layer (contracts, impl in M5)
-│   ├── validation/              ← Validation Layer (contracts, impl in M3)
-│   ├── explain/                 ← Explain Engine (contracts, impl in M4)
-│   ├── adapters/                ← School Adapters (GDMU first)
-│   └── sdk/                     ← Public SDK
-│
-├── examples/                    ← Usage examples
-├── tests/
-│   ├── unit/
-│   └── integration/
-└── tools/                       ← Dev tooling
+cd ../examples
+python 01_basic_status.py                          # Student → Audit → Response
+python 04_what_if.py                               # What-if 模拟
 ```
 
-## M0 交付物
+## 目录
 
-- [x] 仓库目录结构（五层架构）
-- [x] Domain Entities — 15 个核心实体，全部 frozen dataclass
-- [x] Capability Contracts — 14 个抽象接口
-- [x] Analyzer Contracts — 7 个抽象接口
-- [x] ADR-0001 ~ ADR-0004 — 架构决策记录
-- [x] M0 Frozen: 核心实体字段不可改
+```text
+packages/ade/       核心引擎（compiler/knowledge/rule/decision/audit/
+                    matcher/copilot/planner/simulation/risk/api）
+validation/         验证工作区（golden cases + benchmark + coverage）
+docs/               架构手册 / API 参考 / ADR 索引 / 图
+examples/           8 个可运行示例
+demo/               演示学生（Alice / Bob / Charlie）
+playground/         交互式 Playground
+benchmark/          Benchmark 可视化
+plugins/            插件 SDK
+installer/          Windows 安装器脚手架
+paper/              学术论文（MD + PDF）
+scripts/            生成器（docs / api / demo / changelog / release notes）
+```
 
-## 下一步（M1）
+## Benchmark
 
-按 M0 冻结的 Contract 开始实现（Contract-first）。
+| 指标 | 数值 |
+|---|---|
+| Rule Accuracy（护理学） | 95% |
+| Matcher Accuracy | 100% |
+| 专业 / CANONICAL / 合成成绩单 | 5 / 50 / 500 |
 
-1. Domain Package 补充 `__eq__`、序列化/反序列化
-2. Tool Layer 统一 JSON Schema 改造
-3. SchoolProvider 字段映射
+详见 [validation/benchmarks](validation/benchmarks)。
 
-## 核心原则
+## 文档
 
-- **零幻觉**：LLM 不参与任何计算
-- **先验证，再分析**：Validation Layer 是强制关卡
-- **Fail Closed**：数据不可用时拒绝输出
-- **可追溯**：每个结论可追溯到 Tool + Rule + 数据时间
-- **LLM 只是 UI**：换模型不影响下面四层
+- [架构手册](docs/architecture/01-overview.md)
+- [API 参考](docs/api/README.md)
+- [ADR 索引](docs/adr/README.md)
+- [Quick Start](docs/QUICKSTART.md) · [FAQ](docs/FAQ.md) · [CONTRIBUTING](docs/CONTRIBUTING.md)
+
+## 测试
+
+```bash
+cd packages/ade && python -m pytest tests -q    # 426 tests
+cd validation && python -m pytest tests -q      # 241 tests
+```
+
+## 许可
+
+MIT（引用请用 [CITATION.cff](CITATION.cff)）。

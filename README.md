@@ -1,270 +1,159 @@
-# GDMU MCP Server
+# 🎓 ADE — Academic Decision Engine
 
+> **确定性 · 可解释 · 可重放的学业决策引擎**
+> 从「我觉得能毕业」到「证据链证明你能毕业」
+
+[![Release](https://img.shields.io/badge/Release-v1.0.0--rc1-blue)](https://github.com/S4saK1/GDMU-MCP-Server/releases/tag/v1.0.0-rc1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-blue.svg)](CHANGELOG.md)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
-[![MCP](https://img.shields.io/badge/MCP-Server-orange.svg)](https://modelcontextprotocol.io/)
-[![Playwright](https://img.shields.io/badge/Playwright-latest-45ba4b.svg)](https://playwright.dev/)
-[![PyPI](https://img.shields.io/badge/PyPI-gdmu--mcp-blue)](https://pypi.org/project/gdmu-mcp/)
-[![CI — Tests](https://github.com/S4saK1/GDMU-MCP-Server/actions/workflows/pytest.yml/badge.svg)](https://github.com/S4saK1/GDMU-MCP-Server/actions/workflows/pytest.yml)
+[![CI: ADE Release](https://github.com/S4saK1/GDMU-MCP-Server/actions/workflows/ade-release.yml/badge.svg)](https://github.com/S4saK1/GDMU-MCP-Server/actions/workflows/ade-release.yml)
+[![CI: Tests](https://github.com/S4saK1/GDMU-MCP-Server/actions/workflows/pytest.yml/badge.svg)](https://github.com/S4saK1/GDMU-MCP-Server/actions/workflows/pytest.yml)
 
-AI 助手（Codex / Claude Desktop / Cursor 等）与正方 V-9.0 教务系统的 MCP 桥梁——19 个工具覆盖教务全场景。
+ADE 是一套面向高校教务的**确定性学业决策引擎**：把培养方案编译成知识投影，把学生成绩单解析成课程匹配结果，用纯规则引擎做出毕业判定，并把每次判定冻结成不可变的审计快照——五层证据链、可重放、可解释。
 
-> 🎯 专为 **正方 V-9.0 + CAS 单点登录 + MFA 多因子认证** 设计。
-> 逆向分析报告见 [GDmu Reverse](https://github.com/S4saK1/gdmu_reverse)。
+仓库同时保留 [正方 V-9.0 教务系统 MCP 桥](#mcp-桥正方-v-90-教务系统)，让 AI 客户端直接查询课表、成绩、考试与选课。
 
 ---
 
-## 目录
+## ✨ 亮点
 
-- [快速开始](#快速开始)
-- [工具列表（19 个）](#工具列表19-个)
-- [配置说明](#配置说明)
-- [AI 客户端集成](#ai-客户端集成)
-- [部署](#部署)
-- [开发指南](#开发指南)
-- [项目结构](#项目结构)
-- [许可证](#许可证)
+| | 能力 | 说明 |
+|---|---|---|
+| 🎯 | **确定性** | 同输入必同输出；Replay Hash 与审计快照字节级可复现（ADR-0026） |
+| 🔍 | **可解释** | 五层证据链：`Rule → Requirement → Matched Course → Evidence → Decision` |
+| 🔁 | **可重放** | `ReplayEngine` 回答「为什么去年没毕业、今年毕业？」 |
+| 🧩 | **Academic Matcher** | 课程本体（别名/等价/替代/依赖）驱动的课程解析，Rule Accuracy 95% |
+| 🗺️ | **多专业** | 护理学 / 临床医学 / 医学检验 / 医学影像 / 口腔医学；50 CANONICAL、500 合成成绩单 |
+| 🤖 | **Copilot** | 自然语言 → 结构化意图 → 带证据的回答（计算路径无 LLM） |
+| 🧭 | **Planner + What-if** | 补修计划生成与「删一门课会怎样」模拟 |
+| 🚀 | **Release 工程** | `ade doctor` 健康检查、CI 流水线、Windows 安装器脚手架 |
 
 ---
 
-## 快速开始
+## 🏗 架构总览
+
+```mermaid
+flowchart TD
+    A[CLI / REST / MCP / SDK / Playground] --> B[AcademicCopilotFacade]
+    B --> C[Copilot: 意图识别]
+    B --> D[Planner + What-if]
+    C --> E[DecisionContext + RuleEngine]
+    D --> E
+    E --> F[AuditSnapshot + 五层证据链]
+    F --> G[Repository 层]
+    G --> H[Knowledge / Rule / Ontology]
+    H --> I[Compiler: PDF → AST → IR → plan JSON]
+```
+
+完整架构见 [Architecture Handbook](academic-copilot-framework/docs/architecture/01-overview.md) 与 [6 张架构图](academic-copilot-framework/docs/diagrams/architecture.svg)。
+
+---
+
+## 🚀 5 分钟快速开始
+
+```bash
+cd academic-copilot-framework/packages/ade
+
+# 1. 构建知识库（5 个专业）
+python -m compiler.cli knowledge build --verify
+
+# 2. 健康检查（版本 / Hash / 知识库 / 规则 / Ontology / Benchmark / Replay）
+python -m compiler.cli doctor
+```
+
+然后跑真实示例：
+
+```bash
+cd academic-copilot-framework/examples
+python 01_basic_status.py     # Student → Audit → Response
+python 02_risk.py             # 毕业风险评估
+python 03_plan.py             # 补修计划
+python 04_what_if.py          # 补修课程 → 重新判定
+```
+
+浏览器打开：
+
+- [Playground](academic-copilot-framework/playground/index.html) — 交互式成绩单 / 判定 / 证据
+- [Benchmark Dashboard](academic-copilot-framework/benchmark/index.html) — 指标可视化
+
+> Demo 学生 Alice / Bob / Charlie 已在 `demo/students/`，无需导数据。
+
+---
+
+## 📊 Benchmark
+
+| 指标 | 数值 |
+|---|---|
+| Rule Accuracy（护理学，10 CANONICAL） | **95%** |
+| Overall Accuracy | 80% |
+| Matcher Accuracy | 100% |
+| Alias / Equivalent Match Rate | 100% |
+| Unmatched Courses | 0 |
+| 专业 / CANONICAL / 合成成绩单 | 5 / 50 / 500 |
+| 性能（10,000 学生） | 判定 4.6s · 审计 5.9s · 峰值内存 2.6MB |
+
+详细数据：[multi_major_benchmark.md](academic-copilot-framework/validation/benchmarks/multi_major_benchmark.md) · [performance.md](academic-copilot-framework/validation/benchmarks/performance.md) · [Release Notes](academic-copilot-framework/RELEASE_NOTES_v1.0.0-rc1.md)
+
+---
+
+## 📚 文档
+
+| 文档 | 位置 |
+|---|---|
+| 架构手册（10 篇） | [docs/architecture](academic-copilot-framework/docs/architecture) |
+| API 参考（OpenAPI + 6 模块） | [docs/api](academic-copilot-framework/docs/api) |
+| ADR 索引（31 条架构决策） | [docs/adr/README.md](academic-copilot-framework/docs/adr/README.md) |
+| 快速开始 / FAQ / 贡献指南 | [docs/](academic-copilot-framework/docs) |
+| 学术论文（Markdown + PDF） | [paper/ADE.pdf](academic-copilot-framework/paper/ADE.pdf) |
+| 安全策略 / 行为准则 / 引用格式 | SECURITY · CODE_OF_CONDUCT · CITATION.cff |
+
+---
+
+## 🗂 仓库结构
 
 ```text
-浏览器登录（CAS+MFA）→ 保存 jw_session.json → MCP Server 启动 → AI 客户端连接
-                                                      ↓
-                                               19 个工具可用
-                                             6 查询 + 4 分析 + 4 信息 + 1 登录 + 4 综合
-                                             适配正方 V-9.0 接口
-```
-
-**一句话流程**：先用浏览器完成 CAS 统一认证（含短信/微信等二次验证），把 Session Cookie 持久化到本地，MCP Server 启动后自动加载 Cookie 调用教务 API，AI 客户端通过 MCP 协议与工具交互。
-
-### 前置条件
-
-- Python 3.10+
-- 能访问学校内网 / VPN / aTrust
-- 拥有教务系统账号 + 可用浏览器
-- [Playwright](https://playwright.dev/) + Chromium 浏览器引擎
-
-### 1. 安装
-
-```bash
-# 从 PyPI 安装（gdmu-mcp 2.0.0 发布后）
-pip install gdmu-mcp
-
-# 或从源码安装
-git clone https://github.com/S4saK1/GDMU-MCP-Server.git
-cd GDMU-MCP-Server
-pip install -e .
-```
-
-> 💡 **依赖说明**：19 个工具的实现位于 `gdmu-agent` 包中（发布前提）。PyPI 发布后请用 `pip install gdmu-mcp[agent]`（或源码安装 `pip install -e ".[dev,agent]"`）自动拉取；在 `gdmu-agent` 发布前，请先本地安装 `gdmu_reverse` 源码（`requirements.txt` 中的 `-e ..`）或从私有源安装。
-
-### 2. 浏览器登录
-
-```bash
-# 自动打开 Chrome，完成 CAS 认证（含 MFA）
-# 登录成功后自动保存 Cookie 到 jw_session.json
-python browser_login.py
-```
-
-过程中浏览器会打开 CAS 登录页，输入账号密码后如遇短信验证码 / 微信扫码等二次认证，正常完成即可。脚本会自动检测登录成功并提取 Cookie。
-
-### 3. 启动 MCP Server
-
-```bash
-# 标准启动
-python server.py
-
-# 指定调试模式
-GDMU_DEBUG=1 python server.py
-```
-
-### 4. 配置 AI 客户端
-
-#### Codex CLI / Claude Desktop
-
-在 `claude_desktop_config.json` 中添加：
-
-```json
-{
-  "mcpServers": {
-    "gdmu-mcp": {
-      "command": "python",
-      "args": ["path/to/gdmu_mcp/server.py"],
-      "env": {
-        "GDMU_JW_BASE": "https://jw.gdmu.edu.cn",
-        "GDMU_AUTH_BASE": "https://authserver.gdmu.edu.cn"
-      }
-    }
-  }
-}
-```
-
-#### Cursor
-
-在 Cursor 的 MCP 配置中添加 stdio 服务端。
-
----
-
-## 工具列表（19 个）
-
-### 核心查询（6 个）
-
-| 工具名 | API 端点 | 功能 | 参数 |
-|--------|----------|------|------|
-| cj_tool | /cjcx/ 成绩查询 | 按学期查成绩 | xnm, xqm（可选） |
-| kb_tool | /kbcx/ 课表查询 | 按学期查课表 | xnm, xqm |
-| ks_tool | /kwgl/ 考试查询 | 考试安排/时间/地点 | xnm, xqm |
-| grxx_tool | /xsxxxggl/ 学籍查询 | 完整学籍 34 字段 | 无 |
-| xsxyqk_tool | /xsxy/ 学业进展 | 已修/在修/毕业资格 | 无 |
-| course_select_tool | /xsxk/ 选课提交 | 一键提交选课预约表 | confirmed, xkkz_id, ... |
-
-### 分析工具（4 个）
-
-| 工具名 | 数据源 | 功能 | 参数 |
-|--------|--------|------|------|
-| gpa_tool | cj_tool | GPA 趋势分析 + 学期明细 | 无 |
-| conflict_tool | kb_tool | 课程表时间冲突检测 | xnm, xqm |
-| countdown_tool | ks_tool | 考试倒计时 + 3 天临考标记 | 无 |
-| warning_tool | xsxyqk+cj | 学业预警 & 挂科记录 | 无 |
-
-### 信息查询（4 个）
-
-| 工具名 | API 端点 | 功能 | 参数 |
-|--------|----------|------|------|
-| cdjy_tool | /cdjy/ 空闲教室 | 按条件查空闲教室 | xqh_id, jxl_id, xqj, jcd, zc |
-| cxbm_tool | /cxbm/ 重修报名 | 重修课程报名状态 | xnm, xqm |
-| kjgl_tool | /kjgl/ 考级管理 | 四六级/计算机/普通话 | 无 |
-| xsjc_tool | /xsjcgl/ 奖惩查询 | 奖励/处分记录 | 无 |
-
-### 登录工具（1 个）
-
-| 工具名 | 功能 | 参数 |
-|--------|------|------|
-| login_tool | CAS 统一认证登录 | mode (direct/vpn/atrust) |
-
-### 综合工具（4 个）
-
-| 工具名 | 数据源/引擎 | 功能 | 参数 |
-|--------|------------|------|------|
-| get_academic_profile | grxx/cj/xsxyqk/kjgl | 学业画像聚合：专业/年级/培养方案/绩点/四六级/毕业学分 | include_detail（可选） |
-| graduation_analyzer | 成绩 + 培养方案 | 毕业审核体检：已修/未修学分、缺失模块、风险等级、预计毕业时间 | xh（可选，仅限本人） |
-| graduation_planner | 本地规划引擎 | 按目标（考研/就业/留学/出国）规划剩余学期课程 | goal（必填）, prefer_semesters |
-| credit_simulator | 本地模拟引擎 | 模拟挂科/退课/新增/补考对毕业与绩点的影响 | assumptions |
-
----
-
-## 配置说明
-
-通过环境变量或 `.env` 文件配置：
-
-| 变量名 | 默认值 | 说明 |
-|--------|--------|------|
-| GDMU_JW_BASE | https://jw.gdmu.edu.cn | 教务系统地址 |
-| GDMU_AUTH_BASE | https://authserver.gdmu.edu.cn | CAS 认证地址 |
-| GDMU_CAS_SERVICE | {JW_BASE}/sso/jziotlogin | CAS service 参数 |
-| GDMU_COOKIE_PATH | ./jw_session.json | Cookie 持久化路径 |
-| GDMU_DEBUG | 0 | 调试模式开关（1=开启） |
-
-### 适配其他学校
-
-本工具基于**正方 V-9.0** 教务系统开发。如果你的学校也使用正方 V-9.0 + CAS 认证，只需修改 `GDMU_JW_BASE` 和 `GDMU_AUTH_BASE` 即可。
-
-> ⚠️ **合规提示**：本项目仅供学习与个人自助使用，请遵守所在学校的《信息系统使用规定》。不要将 Cookie 文件提交到公共仓库或分享给他人。
-
----
-
-## 部署
-
-### 方式一：PyPI 安装（推荐）
-
-```bash
-pip install gdmu-mcp
-python -m gdmu_mcp
-```
-
-### 方式二：Docker
-
-```bash
-docker build -t gdmu-mcp .
-docker run -v ./jw_session.json:/app/jw_session.json gdmu-mcp
-```
-
-### 方式三：源码运行
-
-```bash
-git clone https://github.com/S4saK1/GDMU-MCP-Server.git
-cd GDMU-MCP-Server
-pip install -e .
-python server.py
+.
+├── academic-copilot-framework/   # ADE 学业决策引擎
+│   ├── packages/ade/             #   核心：compiler/knowledge/rule/decision/
+│   │                             #         audit/matcher/copilot/planner/simulation
+│   ├── validation/               #   验证工作区：golden cases + benchmark
+│   ├── docs/                     #   架构 / API / ADR / 图
+│   ├── examples/                 #   8 个可运行示例
+│   ├── demo/                     #   开箱即用的演示学生
+│   ├── playground/               #   交互式 Playground
+│   ├── benchmark/                #   Benchmark 可视化
+│   ├── plugins/                  #   插件 SDK（Notification/Rule/Planner/Matcher）
+│   ├── installer/                #   Windows 安装器脚手架
+│   └── paper/                    #   学术论文
+├── gdmu_mcp/ server.py           # 正方教务 MCP 桥
+└── docs/                         # 逆向与教务系统分析文档
 ```
 
 ---
 
-## 开发指南
-
-详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-### 快速开发
+## 🧪 测试
 
 ```bash
-# 克隆 + 安装开发依赖
-git clone https://github.com/S4saK1/GDMU-MCP-Server.git
-cd GDMU-MCP-Server
-pip install -e ".[dev]"
-playwright install chromium
-
-# 运行测试
-pytest
-
-# 代码检查
-ruff check .
-ruff format --check .
-mypy server.py browser_login.py gdmu_mcp/
+cd academic-copilot-framework/packages/ade && python -m pytest tests -q   # 426 tests
+cd academic-copilot-framework/validation && python -m pytest tests -q     # 241 tests
 ```
 
----
-
-## 项目结构
-
-```text
-gdmu_mcp/
-├── server.py               # MCP Server 入口
-├── browser_login.py        # 浏览器辅助登录（CAS + MFA）
-├── Dockerfile              # 容器化部署
-├── config.example.env      # 环境变量模板
-├── requirements.txt        # 依赖清单
-├── pyproject.toml          # 包配置（支持 pip install gdmu-mcp）
-├── CHANGELOG.md            # 更新日志
-├── CONTRIBUTING.md         # 贡献指南
-├── LICENSE                 # MIT 许可证
-├── README.md               # 本文件
-├── tests/                  # 测试目录（37 个用例，server.py 覆盖率 100%）
-│   ├── __init__.py
-│   ├── conftest.py         # 共享 fixtures
-│   ├── test_smoke.py       # 元数据 / Config / Registry / SessionProxy / build_registry
-│   ├── test_capture_stdout.py
-│   ├── test_session_proxy.py
-│   ├── test_create_server.py
-│   └── test_main.py
-├── gdmu_mcp/               # 包目录（python -m gdmu_mcp 入口）
-│   ├── __init__.py
-│   ├── __main__.py
-│   └── server.py           # 转发到根目录 server.py
-└── .github/
-    └── workflows/
-        ├── pytest.yml      # CI — 测试
-        └── publish.yml     # PyPI 自动发布
-```
+CI 流水线（[ade-release.yml](.github/workflows/ade-release.yml)）：`push → Compile → Build → Validation → Ruff → Benchmark → Doctor → Docker → Release`
 
 ---
 
-## 许可证
+## 🔌 MCP 桥（正方 V-9.0 教务系统）
 
-本项目基于 [MIT 许可证](LICENSE) 开源。逆向研究仅用于教育目的，请遵守所在学校的网络使用规定。
+面向 Codex / Claude Desktop / Cursor 等 AI 客户端的 MCP 桥，覆盖课表、成绩、考试、选课、毕业规划全场景（19 个工具，专为 CAS 单点登录 + MFA 设计）。配置与工具清单见仓库根 `config.example.env` 与 [docs](docs/architecture-design.md)。
 
 ---
 
-*用技术守护每一个求知者的校园时光。*
+## 🤝 贡献
+
+欢迎贡献！请先阅读 [CONTRIBUTING](academic-copilot-framework/docs/CONTRIBUTING.md) 与 [ADR 索引](academic-copilot-framework/docs/adr/README.md)，保持核心管线确定性与 Repository 边界。
+
+## 📄 许可
+
+[MIT](LICENSE)
+
+> 引用本项目请使用 [CITATION.cff](academic-copilot-framework/CITATION.cff)。
