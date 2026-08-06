@@ -1,0 +1,12 @@
+# Planner Benchmark (planner_v1)
+
+- planner_case_01: PLANS_FOUND (actions=1, plan=dec5a6fa0f9c)
+- planner_case_02: PLANS_FOUND (actions=3, plan=e1b8d6ab12a4)
+- planner_case_03: NO_FEASIBLE_PLAN (actions=0, plan=-)
+- planner_case_04: PLANS_FOUND (actions=1, plan=0f52d4b36f80)
+- planner_case_05: PLANS_FOUND (actions=1, plan=6f2f13e9f994)
+- planner_case_06: PLANS_FOUND (actions=1, plan=687a1f172c5f)
+- planner_case_07: PLANS_FOUND (actions=1, plan=8cb65e71f77d)
+- planner_case_08: PLANS_FOUND (actions=1, plan=aca0f1cd0f00)
+- planner_case_09: PLANS_FOUND (actions=2, plan=ce0b95d18bf9)
+- planner_case_10: PLANS_FOUND (actions=4, plan=95c2b0a9a84d)

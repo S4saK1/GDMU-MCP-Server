@@ -1,0 +1,50 @@
+{
+  "id": "product_case_10",
+  "name": "api contract request",
+  "description": "Sparse transcript; unified API contract request.",
+  "major": "护理学",
+  "grade": "2023",
+  "transcript": {
+    "student_id": "S2023001",
+    "courses": [
+      {
+        "course_name": "公共基础课A",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课B",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课C",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课D",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      }
+    ]
+  },
+  "flow": {
+    "type": "contract",
+    "text": "毕业审核",
+    "intent": "GRADUATION_STATUS",
+    "parameters": {}
+  },
+  "expect": {
+    "intent": "GRADUATION_STATUS",
+    "decision_status": "FAIL"
+  }
+}

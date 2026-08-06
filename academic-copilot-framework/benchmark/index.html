@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ADE Benchmark</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;max-width:960px;margin:0 auto;padding:24px;color:#1f2328}
+h1{border-bottom:2px solid #d0d7de;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{border:1px solid #d0d7de;border-radius:10px;padding:16px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.bar{flex:1;background:#eaeef2;border-radius:8px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px}
+.bar-fill.ok{background:#2f9e63}.bar-fill.warn{background:#d98324}
+.bar-label{width:150px;font-size:13px}
+.bar-value{width:60px;text-align:right;font-size:13px;font-weight:bold}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #d0d7de;padding:6px 10px;text-align:left}
+</style></head><body>
+<h1>ADE Benchmark Dashboard</h1>
+<div class="grid">
+  <div class="card"><h2>Rule Accuracy</h2><div class="bar-row"><span class="bar-label">Overall</span><div class="bar"><div class="bar-fill warn" style="width:80%"></div></span></div><span class="bar-value">80.0%</span></div><div class="bar-row"><span class="bar-label">Rule</span><div class="bar"><div class="bar-fill ok" style="width:95%"></div></span></div><span class="bar-value">95.0%</span></div>
+    <p>Cases: 10 | Replay hash: <code>-</code></p></div>
+  <div class="card"><h2>Multi-major</h2>
+    <p>Majors: 5 | CANONICAL: 50 | Synthetic: 500</p>
+    <table><tr><th>Major</th><th>Name</th><th>Rule Acc</th><th>Pass Rate</th></tr><tr><td>clinical</td><td>临床医学</td><td>100.0%</td><td>34.0%</td></tr>
+<tr><td>nursing</td><td>护理学</td><td>95.0%</td><td>34.0%</td></tr>
+<tr><td>med_image</td><td>医学影像学</td><td>100.0%</td><td>34.0%</td></tr>
+<tr><td>med_test</td><td>医学检验技术</td><td>100.0%</td><td>34.0%</td></tr>
+<tr><td>stomatology</td><td>口腔医学</td><td>100.0%</td><td>34.0%</td></tr></table></div>
+  <div class="card"><h2>Performance</h2><pre style="font-size:12px"># ADE Performance Benchmark
+
+## Summary
+
+| Students | Courses | Build (s) | Match (s) | Rule (s) | Audit (s) | Hash (s) | Peak Mem (MB) |
+|---|---|---|---|---|---|---|---|
+| 100 | 5000 | 1.079 | 0.746 | 0.05 | 0.066 | 0.17 | 0.3 |
+| 1000 | 50000 | 9.535 | 6.592 | 0.447 | 0.573 | 1.514 | 0.49 |
+| 10000 | 500000 | 99.057 | 67.605 | 4.575 | 5.88 | 15.897 | 2.64 |
+
+## Notes
+
+- Synthetic transcripts: deterministic generation, 50 courses/student.
+- Pipeline: Matcher -> ProgramMatchResult -> RuleEngine -> AuditSnapshot.</pre></div>
+  <div class="card"><h2>Links</h2>
+    <p><a href="../playground/index.html">Playground</a></p>
+    <p><a href="../website/index.html">Project site</a></p>
+    <p><a href="../docs/architecture/01-overview.md">Architecture</a></p></div>
+</div>
+</body></html>

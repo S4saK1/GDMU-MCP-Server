@@ -1,0 +1,27 @@
+{
+  "_comment": "GDMU 全校公共课程 — 所有专业共用，不重复录入",
+  "school": "广东医科大学",
+  "school_code": "gdmru",
+  "version": "2023",
+
+  "common_courses": [
+    { "code": "MIL1001", "name": "军事理论", "credits": 2.5, "category": "通识公共课", "module": "人文素养", "nature": "必修", "notes": "全校统一" },
+    { "code": "POL1001", "name": "毛泽东思想和中国特色社会主义理论体系概论", "credits": 3.0, "category": "通识公共课", "module": "人文素养", "nature": "必修" },
+    { "code": "POL1002", "name": "习近平新时代中国特色社会主义思想概论", "credits": 3.0, "category": "通识公共课", "module": "人文素养", "nature": "必修" },
+    { "code": "POL1003", "name": "马克思主义基本原理", "credits": 3.0, "category": "通识公共课", "module": "人文素养", "nature": "必修" },
+    { "code": "POL1004", "name": "中国近现代史纲要", "credits": 3.0, "category": "通识公共课", "module": "人文素养", "nature": "必修" },
+    { "code": "POL1005", "name": "思想道德与法治", "credits": 3.0, "category": "通识公共课", "module": "人文素养", "nature": "必修" },
+    { "code": "POL1006", "name": "形势与政策", "credits": 2.0, "category": "通识公共课", "module": "人文素养", "nature": "必修" },
+    { "code": "PE1001", "name": "体育I", "credits": 1.0, "category": "通识公共课", "module": "体美劳育", "nature": "必修" },
+    { "code": "PE1002", "name": "体育II", "credits": 1.0, "category": "通识公共课", "module": "体美劳育", "nature": "必修" },
+    { "code": "PE1003", "name": "体育III", "credits": 1.0, "category": "通识公共课", "module": "体美劳育", "nature": "必修" },
+    { "code": "PE1004", "name": "体育IV", "credits": 1.0, "category": "通识公共课", "module": "体美劳育", "nature": "必修" },
+    { "code": "ENG0001", "name": "大学英语I", "credits": 3.0, "category": "通识公共课", "module": "语言工具", "nature": "必修" },
+    { "code": "ENG0002", "name": "大学英语II", "credits": 3.0, "category": "通识公共课", "module": "语言工具", "nature": "必修" },
+    { "code": "CS0001", "name": "计算机基础", "credits": 2.0, "category": "通识公共课", "module": "科学素质", "nature": "必修" },
+    { "code": "CS0002", "name": "Python程序设计", "credits": 2.0, "category": "通识公共课", "module": "科学素质", "nature": "必修" },
+    { "code": "INN0001", "name": "大学生职业发展与就业指导", "credits": 2.0, "category": "通识公共课", "module": "创新创业", "nature": "必修" },
+    { "code": "INN0002", "name": "创新创业基础", "credits": 2.0, "category": "通识公共课", "module": "创新创业", "nature": "必修" },
+    { "code": "PSY0001", "name": "大学生心理健康", "credits": 2.0, "category": "通识公共课", "module": "人文素养", "nature": "必修" }
+  ]
+}

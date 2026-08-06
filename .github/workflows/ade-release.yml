@@ -1,0 +1,110 @@
+name: ADE Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "ade-v*"
+
+concurrency:
+  group: ade-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    name: "ADE Release Pipeline (Compile -> Build -> Validation -> Benchmark -> Replay -> Report -> Release)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-cov pdfplumber pyyaml ruff
+
+      # 1. Compile: verify the frozen compiler pipeline on a real PDF
+      - name: Compile (nursing PDF -> plan JSON)
+        working-directory: academic-copilot-framework
+        run: |
+          python scripts/compile_plan.py --major nursing --output build/compile_out
+          test -f build/compile_out/*.json
+
+      # 2. Build: knowledge projection from compiled plans
+      - name: Build (ade knowledge build)
+        working-directory: academic-copilot-framework/packages/ade
+        run: |
+          python -m compiler.cli knowledge build --verify
+
+      # 3. Validation: full test suites
+      - name: Validate (ADE unit tests)
+        working-directory: academic-copilot-framework/packages/ade
+        run: python -m pytest tests -q
+
+      - name: Validate (validation workspace tests)
+        working-directory: academic-copilot-framework/validation
+        run: python -m pytest tests -q
+
+      - name: Validate (root tests)
+        run: python -m pytest tests -q
+
+      - name: Ruff lint (ADE tooling, examples, plugins, doctor)
+        run: |
+          ruff check academic-copilot-framework/scripts \
+            academic-copilot-framework/examples \
+            academic-copilot-framework/plugins \
+            academic-copilot-framework/packages/ade/doctor.py
+
+      # 4. Benchmark: real + matcher + multi-major
+      - name: Benchmark (real nursing)
+        working-directory: academic-copilot-framework
+        run: |
+          python -m validation.cli validate --mode real \
+            --db data/ade.sqlite --output validation/benchmarks
+
+      - name: Benchmark (matcher)
+        working-directory: academic-copilot-framework/packages/ade
+        run: python -m matcher.cli benchmark
+
+      - name: "Benchmark (multi-major: 5 majors / 50 canonical / 500 transcripts)"
+        working-directory: academic-copilot-framework/validation
+        run: python -m benchmark.multi_major
+
+      # 5. Replay: doctor verifies the saved replay hash against a fresh run
+      # 6. Report: doctor emits health_report.json (PASS gate)
+      - name: Report (ade doctor health check + replay gate)
+        working-directory: academic-copilot-framework/packages/ade
+        run: python -m compiler.cli doctor
+
+      - name: Docker build (ADE image)
+        working-directory: academic-copilot-framework
+        run: docker build -t academic-copilot:${{ github.sha }} .
+
+      - name: Upload health report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ade-health-report
+          path: |
+            academic-copilot-framework/validation/benchmarks/health_report.json
+            academic-copilot-framework/validation/benchmarks/multi_major_benchmark.md
+            academic-copilot-framework/validation/benchmarks/multi_major_metrics.json
+            academic-copilot-framework/validation/benchmarks/bm-real-nursing-v1/
+
+      # 7. Release: attach artifacts to the tag (ade-v* only)
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/ade-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            academic-copilot-framework/validation/benchmarks/health_report.json
+            academic-copilot-framework/validation/benchmarks/multi_major_benchmark.md
+            academic-copilot-framework/validation/benchmarks/multi_major_metrics.json
+          generate_release_notes: true

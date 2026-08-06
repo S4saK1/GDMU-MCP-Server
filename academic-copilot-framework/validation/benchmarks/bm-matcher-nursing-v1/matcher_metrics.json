@@ -1,0 +1,45 @@
+{
+  "benchmark_id": "bm-matcher-nursing-v1",
+  "matcher_version": "1.0.0",
+  "total_occurrences": 266,
+  "matched_occurrences": 266,
+  "unmatched_occurrences": 0,
+  "matcher_accuracy": 1.0,
+  "exact_match_occurrences": 236,
+  "alias_matched_occurrences": 17,
+  "equivalent_matched_occurrences": 12,
+  "alternative_matched_occurrences": 1,
+  "non_exact_occurrences": 30,
+  "alias_triggered": 17,
+  "alias_success": 17,
+  "equivalent_triggered": 12,
+  "equivalent_success": 12,
+  "alias_match_rate": 1.0,
+  "equivalent_match_rate": 1.0,
+  "alias_coverage": 0.5667,
+  "equivalent_coverage": 0.4,
+  "alternative_match_rate": 0.0333,
+  "non_exact_resolution_rate": 1.0,
+  "unmatched_courses": [],
+  "ontology_stats": {
+    "canonical_count": 61,
+    "alias_count": 4,
+    "equivalent_count": 3,
+    "dependency_count": 7,
+    "alternative_count": 1
+  },
+  "rule_accuracy": 0.9,
+  "dependency_stats": {
+    "dependency_checks": 43,
+    "dependency_satisfied": 43,
+    "dependency_satisfaction_rate": 1.0,
+    "missing_prerequisites": []
+  },
+  "targets": {
+    "rule_accuracy": 0.95,
+    "matcher_accuracy": 0.98,
+    "alias_match_rate": 0.95,
+    "equivalent_match_rate": 0.95,
+    "unmatched_courses": 0
+  }
+}

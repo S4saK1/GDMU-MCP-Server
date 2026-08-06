@@ -1,0 +1,56 @@
+{
+  "id": "product_case_09",
+  "name": "recovery plan with deadline",
+  "description": "Sparse transcript with deadline; planner returns actions.",
+  "major": "护理学",
+  "grade": "2023",
+  "transcript": {
+    "student_id": "S2023001",
+    "courses": [
+      {
+        "course_name": "公共基础课A",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课B",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课C",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课D",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      }
+    ]
+  },
+  "flow": {
+    "type": "plan",
+    "text": "明年春天前我应该怎么办？",
+    "intent": "RECOVERY_PLAN",
+    "parameters": {
+      "goal": {
+        "target_status": "PASS",
+        "deadline": "2027_spring",
+        "constraints": []
+      }
+    }
+  },
+  "expect": {
+    "intent": "RECOVERY_PLAN",
+    "actions_min": 1
+  }
+}

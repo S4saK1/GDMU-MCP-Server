@@ -1,0 +1,533 @@
+{
+  "case_id": "nursing_case_010",
+  "student_id": "NURSING0009",
+  "description": "护理学 2023 合成案例 10",
+  "expected_overall": "FAIL",
+  "transcript": {
+    "student_id": "NURSING0009",
+    "gpa": 3.0,
+    "source": "教务系统",
+    "courses": [
+      {
+        "course_name": "军事理论",
+        "credits": 2.5,
+        "grade": 79.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "毛泽东思想和中国特色社会主义理论体系概论",
+        "credits": 3.0,
+        "grade": 80.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "习近平新时代中国特色社会主义思想概论",
+        "credits": 3.0,
+        "grade": 81.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "中国近现代史纲要",
+        "credits": 2.5,
+        "grade": 82.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "马克思主义基本原理",
+        "credits": 2.5,
+        "grade": 83.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "思想道德与法治",
+        "credits": 2.5,
+        "grade": 84.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "形势与政策",
+        "credits": 2.0,
+        "grade": 85.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "思想政治实践",
+        "credits": 2.0,
+        "grade": 86.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "体育",
+        "credits": 4.0,
+        "grade": 87.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "大学英语",
+        "credits": 6.0,
+        "grade": 88.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "医学人文英语",
+        "credits": 6.0,
+        "grade": 89.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "劳动教育",
+        "credits": 1.5,
+        "grade": 90.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "大学生心理健康",
+        "credits": 2.0,
+        "grade": 91.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护士人文修养",
+        "credits": 1.5,
+        "grade": 92.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理伦理学",
+        "credits": 1.0,
+        "grade": 93.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "信息技术基础",
+        "credits": 3.0,
+        "grade": 94.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "人体解剖与组织胚胎学",
+        "credits": 5.5,
+        "grade": 95.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "生理学(Ⅲ)",
+        "credits": 3.5,
+        "grade": 96.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "微生物与免疫学(Ⅰ)",
+        "credits": 3.0,
+        "grade": 97.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "病理学(Ⅱ)",
+        "credits": 3.0,
+        "grade": 98.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "病理生理学(Ⅱ)",
+        "credits": 3.0,
+        "grade": 99.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "药理学(Ⅱ)",
+        "credits": 4.0,
+        "grade": 70.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "预防医学（Ⅲ）",
+        "credits": 1.5,
+        "grade": 71.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "卫生统计学(Ⅰ)",
+        "credits": 1.5,
+        "grade": 72.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理学导论",
+        "credits": 1.5,
+        "grade": 73.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "基础护理学(Ⅰ)",
+        "credits": 2.0,
+        "grade": 74.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "基础护理学(Ⅱ)",
+        "credits": 3.5,
+        "grade": 75.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理教育学",
+        "credits": 1.0,
+        "grade": 76.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理心理学",
+        "credits": 1.5,
+        "grade": 77.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "内科护理学",
+        "credits": 7.5,
+        "grade": 78.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "外科护理学",
+        "credits": 6.5,
+        "grade": 79.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "眼耳鼻咽喉口腔科护理学",
+        "credits": 1.5,
+        "grade": 80.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "妇产科护理学",
+        "credits": 3.5,
+        "grade": 81.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "儿科护理学",
+        "credits": 3.0,
+        "grade": 82.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "急危重症护理学",
+        "credits": 1.0,
+        "grade": 83.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "精神科护理学",
+        "credits": 1.5,
+        "grade": 84.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "老年护理学",
+        "credits": 1.5,
+        "grade": 85.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "社区护理学",
+        "credits": 1.5,
+        "grade": 86.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "中医护理学",
+        "credits": 1.5,
+        "grade": 87.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理综合实训",
+        "credits": 1.0,
+        "grade": 88.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "健康评估",
+        "credits": 3.5,
+        "grade": 89.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理研究",
+        "credits": 2.0,
+        "grade": 90.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理英语",
+        "credits": 2.0,
+        "grade": 91.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理管理学",
+        "credits": 1.5,
+        "grade": 92.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "新生教育",
+        "credits": 1.0,
+        "grade": 93.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      },
+      {
+        "course_name": "马克思主义中国化进程与青年学生使命担当",
+        "credits": 1.0,
+        "grade": 94.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      },
+      {
+        "course_name": "大学生就业创业教育",
+        "credits": 2.0,
+        "grade": 95.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      },
+      {
+        "course_name": "社会医学（Ⅰ）",
+        "credits": 1.5,
+        "grade": 96.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      },
+      {
+        "course_name": "康复护理学",
+        "credits": 1.0,
+        "grade": 97.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      },
+      {
+        "course_name": "护理职业防护",
+        "credits": 1.5,
+        "grade": 98.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      },
+      {
+        "course_name": "其他自选选修课程",
+        "credits": 2.5,
+        "grade": 99.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      },
+      {
+        "course_name": "重症监护学",
+        "credits": 2.0,
+        "grade": 70.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "急救仪器的使用和维护",
+        "credits": 1.0,
+        "grade": 71.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "老年护理沟通技能",
+        "credits": 1.0,
+        "grade": 72.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "养老机构服务与管理",
+        "credits": 1.0,
+        "grade": 73.0,
+        "semester": "2023-1",
+        "course_type": "必修",
+        "is_passed": true
+      },
+      {
+        "course_name": "艺术鉴赏",
+        "credits": 2.0,
+        "grade": 77.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      },
+      {
+        "course_name": "音乐欣赏",
+        "credits": 2.0,
+        "grade": 78.0,
+        "semester": "2023-1",
+        "course_type": "选修",
+        "is_passed": true
+      }
+    ]
+  },
+  "manual_findings": [
+    {
+      "rule_name": "总学分要求",
+      "expected_status": "FAIL",
+      "notes": ""
+    },
+    {
+      "rule_name": "通识公共课学分",
+      "expected_status": "PASS",
+      "notes": ""
+    },
+    {
+      "rule_name": "专业基础课学分",
+      "expected_status": "PASS",
+      "notes": ""
+    },
+    {
+      "rule_name": "专业课学分",
+      "expected_status": "PASS",
+      "notes": ""
+    },
+    {
+      "rule_name": "选修课学分",
+      "expected_status": "PASS",
+      "notes": ""
+    },
+    {
+      "rule_name": "实习学分",
+      "expected_status": "FAIL",
+      "notes": ""
+    },
+    {
+      "rule_name": "毕业论文学分",
+      "expected_status": "FAIL",
+      "notes": ""
+    },
+    {
+      "rule_name": "军事训练学分",
+      "expected_status": "FAIL",
+      "notes": ""
+    },
+    {
+      "rule_name": "第二课堂成绩单",
+      "expected_status": "PASS",
+      "notes": ""
+    },
+    {
+      "rule_name": "艺术类选修学分",
+      "expected_status": "PASS",
+      "notes": ""
+    }
+  ],
+  "tags": [
+    "nursing",
+    "canonical",
+    "synthetic"
+  ],
+  "program_id": "nursing_2023",
+  "rules_file": "nursing_2023_rules_real.json",
+  "review_status": "CANONICAL",
+  "review_history": [],
+  "requirement_findings": [],
+  "evidence_findings": [],
+  "schema_version": "2.0"
+}

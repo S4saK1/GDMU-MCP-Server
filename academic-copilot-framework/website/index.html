@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ADE - Academic Decision Engine</title>
+<style>
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;max-width:960px;margin:0 auto;padding:24px;color:#1f2328;line-height:1.6}
+h1,h2{border-bottom:2px solid #d0d7de;padding-bottom:6px}
+nav a{margin-right:14px;color:#0969da;text-decoration:none}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #d0d7de;padding:6px 10px;text-align:left}
+.badge{display:inline-block;background:#ddf4ff;border:1px solid #54aeff;border-radius:12px;padding:2px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<h1>ADE - Academic Decision Engine</h1>
+<p><span class="badge">Deterministic</span> <span class="badge">Explainable</span> <span class="badge">Replayable</span></p>
+<nav><a href="#quickstart">Quick Start</a><a href="#architecture">Architecture</a><a href="#demo">Demo</a><a href="#benchmark">Benchmark</a><a href="#faq">FAQ</a></nav>
+
+<h2 id="quickstart">Quick Start</h2>
+<pre>cd academic-copilot-framework/packages/ade
+python -m compiler.cli knowledge build --verify
+python -m compiler.cli doctor</pre>
+
+<h2 id="architecture">Architecture</h2>
+<p>Compiler -&gt; Knowledge -&gt; Rule -&gt; Matcher -&gt; Decision -&gt; Audit -&gt; Copilot/Planner/Simulation.
+Full handbook: <code>docs/architecture/01-overview.md</code>.</p>
+
+<h2 id="demo">Demo</h2>
+<p>Try <a href="../playground/index.html">Playground</a> and
+<a href="../benchmark/index.html">Benchmark dashboard</a>. Demo students:
+Alice (on track), Bob (at risk), Charlie (recovering).</p>
+
+<h2 id="benchmark">Benchmark</h2>
+<p>Rule Accuracy, Matcher, Risk, Planner, Replay, Performance and Coverage
+are visualized in <code>benchmark/index.html</code>.</p>
+
+<h2 id="faq">FAQ</h2>
+<p>See <a href="../docs/FAQ.md">docs/FAQ.md</a>.</p>
+</body>
+</html>

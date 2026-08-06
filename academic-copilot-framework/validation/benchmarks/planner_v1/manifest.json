@@ -1,0 +1,26 @@
+{
+  "benchmark_id": "planner-v1",
+  "benchmark_version": "5.4.0",
+  "benchmark_hash": "",
+  "ade_version": "Stage 5.4",
+  "dataset_version": "2026.08.001",
+  "rules_version": "planner_v1-rules-v1",
+  "program_version": "nursing_2023-v1",
+  "program_id": "nursing_2023",
+  "rules_file": "D:\\06_Work\\gdmu_reverse\\gdmu_mcp\\academic-copilot-framework\\validation\\benchmarks\\planner_v1\\rules.json",
+  "case_count": 10,
+  "case_ids": [
+    "planner_case_01",
+    "planner_case_02",
+    "planner_case_03",
+    "planner_case_04",
+    "planner_case_05",
+    "planner_case_06",
+    "planner_case_07",
+    "planner_case_08",
+    "planner_case_09",
+    "planner_case_10"
+  ],
+  "pipeline_version": "5.4.0",
+  "generated_at": ""
+}

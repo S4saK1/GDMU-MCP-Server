@@ -1,0 +1,26 @@
+# Layout: 19-column clinical medicine variant
+# Used by: 临床医学 2023, potentially other 5-year medical programs
+# Status: ⚠ Partial — 50/73 courses parsed
+
+name: "Clinical 19-Column Complex"
+profile:
+  id: layout_004
+  version: "1.0.0"
+
+match:
+  columns: 19
+  headers:
+    - 课程名称
+    - 学分
+    - 课程性质
+
+strategy:
+  parser: single_continuous
+  header_rows: 3
+  continuation_pages: true
+  continuation:
+    inherit_schema: true
+    force_course_after_header: true
+    stop_on_summary: true
+    stop_on_note: true
+    stop_on_empty_count: 5

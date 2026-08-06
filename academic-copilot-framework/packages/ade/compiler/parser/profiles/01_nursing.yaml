@@ -1,0 +1,36 @@
+# Layout: 18-column single continuous course table (GDMU standard)
+# Used by: 护理学 2023, and potentially any GDMU major with this layout
+# Status: STABLE — FROZEN per M4.0 audit (2026-08-04).
+#   Do NOT modify this file. Create layout_001_v1.1.yaml for any changes.
+
+name: "GDMU Standard 18-Column"
+profile:
+  id: layout_001
+  version: "1.0.0"
+  status: stable
+  tested_programs:
+    - nursing_2023
+    - health_insurance_2023
+    - rehab_physical_2023
+    - health_inspection_2023
+  last_verified:
+    compiler_version: "0.1.0"
+    date: "2026-08-04"
+  freeze_note: "layout_001 is STABLE. Any modification MUST create layout_001_v1.1.yaml — never overwrite this file."
+
+match:
+  columns: 18
+  headers:
+    - 课程名称
+    - 学分
+
+strategy:
+  parser: single_continuous
+  header_rows: 3
+  continuation_pages: true
+  continuation:
+    inherit_schema: true
+    force_course_after_header: true
+    stop_on_summary: true
+    stop_on_note: true
+    stop_on_empty_count: 5

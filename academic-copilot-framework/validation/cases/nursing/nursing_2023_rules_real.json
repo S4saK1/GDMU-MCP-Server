@@ -1,0 +1,71 @@
+{
+  "_comment": "Real validation rules for nursing_2023 (ADR-0023). Rule names are aligned with nursing_2023_rule_golden.json so the real pipeline output can be compared with manual findings.",
+  "source": "packages/ade/tests/fixtures/nursing_2023_rules.json",
+  "credit_requirements": {
+    "total_min": 0,
+    "overview": "总学分要求：至少应修满 185 学分",
+    "breakdown": {}
+  },
+  "cel_rules": [
+    {
+      "expression": "totalCredits >= 185",
+      "name": "总学分要求",
+      "severity": "BLOCKING",
+      "description": "总学分 >= 185"
+    },
+    {
+      "expression": "module[\"通识教育课程\"].credits >= 45",
+      "name": "通识公共课学分",
+      "severity": "BLOCKING",
+      "description": "通识公共课 >= 45 学分"
+    },
+    {
+      "expression": "module[\"专业教育课程\"].credits >= 45",
+      "name": "专业基础课学分",
+      "severity": "BLOCKING",
+      "description": "专业基础课 >= 45 学分"
+    },
+    {
+      "expression": "module[\"护理学\"].credits >= 33",
+      "name": "专业课学分",
+      "severity": "BLOCKING",
+      "description": "专业课 >= 33 学分"
+    },
+    {
+      "expression": "module[\"选修\"].credits >= 12",
+      "name": "选修课学分",
+      "severity": "BLOCKING",
+      "description": "选修课 >= 12 学分"
+    },
+    {
+      "expression": "module[\"实习\"].credits >= 40",
+      "name": "实习学分",
+      "severity": "BLOCKING",
+      "description": "毕业实习 >= 40 学分"
+    },
+    {
+      "expression": "module[\"毕业论文\"].credits >= 8",
+      "name": "毕业论文学分",
+      "severity": "BLOCKING",
+      "description": "毕业论文 >= 8 学分"
+    },
+    {
+      "expression": "module[\"军事训练\"].credits >= 2",
+      "name": "军事训练学分",
+      "severity": "BLOCKING",
+      "description": "军事训练 >= 2 学分"
+    },
+    {
+      "expression": "certificate[\"第二课堂成绩单\"].passed == true",
+      "name": "第二课堂成绩单",
+      "severity": "BLOCKING",
+      "description": "第二课堂成绩单合格"
+    },
+    {
+      "expression": "module[\"其他自选选修课程\"].credits >= 2",
+      "name": "艺术类选修学分",
+      "severity": "BLOCKING",
+      "description": "艺术类选修 >= 2 学分"
+    }
+  ]
+}

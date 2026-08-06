@@ -1,0 +1,27 @@
+{
+  "id": "planner_case_10",
+  "name": "sparse transcript -> 4 actions -> pass",
+  "description": "Before FAIL with 5 credits; planner closes all four gaps -> PASS.",
+  "transcript": {
+    "student_id": "S2023001",
+    "courses": [
+      {
+        "course_name": "公共基础课A",
+        "credits": 5.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      }
+    ]
+  },
+  "goal": {
+    "target_status": "PASS",
+    "deadline": "2027_spring",
+    "constraints": []
+  },
+  "expect": {
+    "feasible": true,
+    "top_plan_status": "PASS",
+    "max_actions": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "count": 10,
+  "benchmark_id": "bm-real-nursing-v1",
+  "cases": [
+    "nursing_case_001",
+    "nursing_case_002",
+    "nursing_case_003",
+    "nursing_case_004",
+    "nursing_case_005",
+    "nursing_case_006",
+    "nursing_case_007",
+    "nursing_case_008",
+    "nursing_case_009",
+    "nursing_case_010"
+  ]
+}

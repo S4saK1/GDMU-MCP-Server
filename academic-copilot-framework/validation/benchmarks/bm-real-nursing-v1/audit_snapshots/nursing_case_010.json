@@ -1,0 +1,823 @@
+{
+  "snapshot_id": "e29e65d1ab8e886e",
+  "context_hash": "3a519fb79810d0ee",
+  "program_id": "a818567f8c36ed6d",
+  "student_id": "NURSING0009",
+  "status": "FAIL",
+  "risk_level": "HIGH",
+  "risk_factors": [
+    "4 条阻塞性规则未通过"
+  ],
+  "summary": "完成率: 87%, 规则: 6/10 通过, 风险: HIGH",
+  "coverage": {
+    "total_required": 373.0,
+    "total_actual": 324.5,
+    "completion_rate": 0.87,
+    "status": "AT_RISK",
+    "missing_count": 4,
+    "items": [
+      {
+        "name": "总学分要求",
+        "required": 185.0,
+        "actual": 138.0,
+        "status": "MISSING",
+        "missing": [
+          "gap: 47.0"
+        ],
+        "matched": [],
+        "gap": 47.0
+      },
+      {
+        "name": "通识公共课学分",
+        "required": 45.0,
+        "actual": 45.0,
+        "status": "MET",
+        "missing": [],
+        "matched": [
+          "中国近现代史纲要",
+          "习近平新时代中国特色社会主义思想概论",
+          "体育",
+          "信息技术基础",
+          "军事理论",
+          "劳动教育",
+          "医学人文英语",
+          "大学生心理健康",
+          "大学英语",
+          "形势与政策",
+          "思想政治实践",
+          "思想道德与法治",
+          "护士人文修养",
+          "护理伦理学",
+          "毛泽东思想和中国特色社会主义理论体系概论",
+          "马克思主义基本原理"
+        ],
+        "gap": 0
+      },
+      {
+        "name": "专业基础课学分",
+        "required": 45.0,
+        "actual": 73.5,
+        "status": "MET",
+        "missing": [],
+        "matched": [
+          "中医护理学",
+          "人体解剖与组织胚胎学",
+          "健康评估",
+          "儿科护理学",
+          "内科护理学",
+          "卫生统计学(Ⅰ)",
+          "基础护理学(Ⅰ)",
+          "基础护理学(Ⅱ)",
+          "外科护理学",
+          "妇产科护理学",
+          "微生物与免疫学(Ⅰ)",
+          "急危重症护理学",
+          "护理学导论",
+          "护理心理学",
+          "护理教育学",
+          "护理研究",
+          "护理管理学",
+          "护理综合实训",
+          "护理英语",
+          "生理学(Ⅲ)",
+          "病理学(Ⅱ)",
+          "病理生理学(Ⅱ)",
+          "眼耳鼻咽喉口腔科护理学",
+          "社区护理学",
+          "精神科护理学",
+          "老年护理学",
+          "药理学(Ⅱ)",
+          "预防医学（Ⅲ）"
+        ],
+        "gap": 0
+      },
+      {
+        "name": "专业课学分",
+        "required": 33.0,
+        "actual": 46.0,
+        "status": "MET",
+        "missing": [],
+        "matched": [
+          "中医护理学",
+          "儿科护理学",
+          "内科护理学",
+          "基础护理学(Ⅰ)",
+          "基础护理学(Ⅱ)",
+          "外科护理学",
+          "妇产科护理学",
+          "康复护理学",
+          "急危重症护理学",
+          "急救仪器的使用和维护",
+          "护理学导论",
+          "护理心理学",
+          "护理教育学",
+          "护理综合实训",
+          "护理职业防护",
+          "眼耳鼻咽喉口腔科护理学",
+          "社区护理学",
+          "精神科护理学",
+          "老年护理学",
+          "老年护理沟通技能",
+          "重症监护学"
+        ],
+        "gap": 0
+      },
+      {
+        "name": "选修课学分",
+        "required": 12.0,
+        "actual": 14.5,
+        "status": "MET",
+        "missing": [],
+        "matched": [
+          "新生教育",
+          "马克思主义中国化进程与青年学生使命担当",
+          "大学生就业创业教育",
+          "社会医学（Ⅰ）",
+          "康复护理学",
+          "护理职业防护",
+          "其他自选选修课程",
+          "艺术鉴赏",
+          "音乐欣赏"
+        ],
+        "gap": 0
+      },
+      {
+        "name": "实习学分",
+        "required": 40.0,
+        "actual": 0,
+        "status": "MISSING",
+        "missing": [
+          "gap: 40.0"
+        ],
+        "matched": [],
+        "gap": 40.0
+      },
+      {
+        "name": "毕业论文学分",
+        "required": 8.0,
+        "actual": 0,
+        "status": "MISSING",
+        "missing": [
+          "gap: 8.0"
+        ],
+        "matched": [],
+        "gap": 8.0
+      },
+      {
+        "name": "军事训练学分",
+        "required": 2.0,
+        "actual": 0,
+        "status": "MISSING",
+        "missing": [
+          "gap: 2.0"
+        ],
+        "matched": [],
+        "gap": 2.0
+      },
+      {
+        "name": "第二课堂成绩单",
+        "required": 1.0,
+        "actual": 1.0,
+        "status": "MET",
+        "missing": [],
+        "matched": [],
+        "gap": 0
+      },
+      {
+        "name": "艺术类选修学分",
+        "required": 2.0,
+        "actual": 6.5,
+        "status": "MET",
+        "missing": [],
+        "matched": [
+          "其他自选选修课程",
+          "艺术鉴赏",
+          "音乐欣赏"
+        ],
+        "gap": 0
+      }
+    ]
+  },
+  "evidence_chain": [
+    {
+      "link_id": "3b234790fb62",
+      "level": "RULE",
+      "description": "学业审核",
+      "rule_id": "a686ce439a9f",
+      "requirement": null,
+      "course": null,
+      "source_type": "compiled_rule",
+      "source_hash": "",
+      "value": {
+        "status": "FAIL",
+        "total_rules": 10,
+        "passed": 6,
+        "failed": 4
+      },
+      "children": [
+        {
+          "link_id": "a07ee7cf4098",
+          "level": "RULE",
+          "description": "总学分要求",
+          "rule_id": "50fb8f2b038c",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "FAIL",
+            "expected": 185.0,
+            "actual": 138.0
+          },
+          "children": [
+            {
+              "link_id": "5b5c1f553f05",
+              "level": "REQUIREMENT",
+              "description": "总学分要求 (要求 185.0 / 实际 138.0)",
+              "rule_id": "50fb8f2b038c",
+              "requirement": "总学分要求 (要求 185.0 / 实际 138.0)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 185.0,
+                "actual": 138.0,
+                "gap": 47.0
+              },
+              "children": []
+            },
+            {
+              "link_id": "9e053d046f68",
+              "level": "COURSE",
+              "description": "已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "total_earned": 138.0,
+                  "course_count": 57
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "14a6e0aec36c",
+          "level": "RULE",
+          "description": "通识公共课学分",
+          "rule_id": "86bc886dae8a",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "PASS",
+            "expected": 45.0,
+            "actual": 45.0
+          },
+          "children": [
+            {
+              "link_id": "3a6245082d76",
+              "level": "REQUIREMENT",
+              "description": "通识公共课学分 (要求 45.0 / 实际 45.0)",
+              "rule_id": "86bc886dae8a",
+              "requirement": "通识公共课学分 (要求 45.0 / 实际 45.0)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 45.0,
+                "actual": 45.0,
+                "gap": 0
+              },
+              "children": []
+            },
+            {
+              "link_id": "2b80b5e138ef",
+              "level": "COURSE",
+              "description": "模块'通识教育课程'已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "模块'通识教育课程'已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "module": "通识教育课程",
+                  "earned": 45.0,
+                  "matched_courses": [
+                    "中国近现代史纲要",
+                    "习近平新时代中国特色社会主义思想概论",
+                    "体育",
+                    "信息技术基础",
+                    "军事理论",
+                    "劳动教育",
+                    "医学人文英语",
+                    "大学生心理健康",
+                    "大学英语",
+                    "形势与政策",
+                    "思想政治实践",
+                    "思想道德与法治",
+                    "护士人文修养",
+                    "护理伦理学",
+                    "毛泽东思想和中国特色社会主义理论体系概论",
+                    "马克思主义基本原理"
+                  ]
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "0077ff175b9a",
+          "level": "RULE",
+          "description": "专业基础课学分",
+          "rule_id": "fdc2d433871d",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "PASS",
+            "expected": 45.0,
+            "actual": 73.5
+          },
+          "children": [
+            {
+              "link_id": "bd39c72dbf62",
+              "level": "REQUIREMENT",
+              "description": "专业基础课学分 (要求 45.0 / 实际 73.5)",
+              "rule_id": "fdc2d433871d",
+              "requirement": "专业基础课学分 (要求 45.0 / 实际 73.5)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 45.0,
+                "actual": 73.5,
+                "gap": 0
+              },
+              "children": []
+            },
+            {
+              "link_id": "69ddcae14387",
+              "level": "COURSE",
+              "description": "模块'专业教育课程'已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "模块'专业教育课程'已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "module": "专业教育课程",
+                  "earned": 73.5,
+                  "matched_courses": [
+                    "中医护理学",
+                    "人体解剖与组织胚胎学",
+                    "健康评估",
+                    "儿科护理学",
+                    "内科护理学",
+                    "卫生统计学(Ⅰ)",
+                    "基础护理学(Ⅰ)",
+                    "基础护理学(Ⅱ)",
+                    "外科护理学",
+                    "妇产科护理学",
+                    "微生物与免疫学(Ⅰ)",
+                    "急危重症护理学",
+                    "护理学导论",
+                    "护理心理学",
+                    "护理教育学",
+                    "护理研究",
+                    "护理管理学",
+                    "护理综合实训",
+                    "护理英语",
+                    "生理学(Ⅲ)",
+                    "病理学(Ⅱ)",
+                    "病理生理学(Ⅱ)",
+                    "眼耳鼻咽喉口腔科护理学",
+                    "社区护理学",
+                    "精神科护理学",
+                    "老年护理学",
+                    "药理学(Ⅱ)",
+                    "预防医学（Ⅲ）"
+                  ]
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "db13ca3adb8d",
+          "level": "RULE",
+          "description": "专业课学分",
+          "rule_id": "2a572e8d00a0",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "PASS",
+            "expected": 33.0,
+            "actual": 46.0
+          },
+          "children": [
+            {
+              "link_id": "3acb8939e708",
+              "level": "REQUIREMENT",
+              "description": "专业课学分 (要求 33.0 / 实际 46.0)",
+              "rule_id": "2a572e8d00a0",
+              "requirement": "专业课学分 (要求 33.0 / 实际 46.0)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 33.0,
+                "actual": 46.0,
+                "gap": 0
+              },
+              "children": []
+            },
+            {
+              "link_id": "7fbeb2040812",
+              "level": "COURSE",
+              "description": "模块'护理学'已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "模块'护理学'已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "module": "护理学",
+                  "earned": 46.0,
+                  "matched_courses": [
+                    "中医护理学",
+                    "儿科护理学",
+                    "内科护理学",
+                    "基础护理学(Ⅰ)",
+                    "基础护理学(Ⅱ)",
+                    "外科护理学",
+                    "妇产科护理学",
+                    "康复护理学",
+                    "急危重症护理学",
+                    "急救仪器的使用和维护",
+                    "护理学导论",
+                    "护理心理学",
+                    "护理教育学",
+                    "护理综合实训",
+                    "护理职业防护",
+                    "眼耳鼻咽喉口腔科护理学",
+                    "社区护理学",
+                    "精神科护理学",
+                    "老年护理学",
+                    "老年护理沟通技能",
+                    "重症监护学"
+                  ]
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "db9db048912f",
+          "level": "RULE",
+          "description": "选修课学分",
+          "rule_id": "c0934134a9fe",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "PASS",
+            "expected": 12.0,
+            "actual": 14.5
+          },
+          "children": [
+            {
+              "link_id": "68c02f5964a1",
+              "level": "REQUIREMENT",
+              "description": "选修课学分 (要求 12.0 / 实际 14.5)",
+              "rule_id": "c0934134a9fe",
+              "requirement": "选修课学分 (要求 12.0 / 实际 14.5)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 12.0,
+                "actual": 14.5,
+                "gap": 0
+              },
+              "children": []
+            },
+            {
+              "link_id": "88801adf5656",
+              "level": "COURSE",
+              "description": "模块'选修'已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "模块'选修'已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "module": "选修",
+                  "earned": 14.5,
+                  "matched_courses": [
+                    "新生教育",
+                    "马克思主义中国化进程与青年学生使命担当",
+                    "大学生就业创业教育",
+                    "社会医学（Ⅰ）",
+                    "康复护理学",
+                    "护理职业防护",
+                    "其他自选选修课程",
+                    "艺术鉴赏",
+                    "音乐欣赏"
+                  ]
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "729d71849c73",
+          "level": "RULE",
+          "description": "实习学分",
+          "rule_id": "826661e2e557",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "FAIL",
+            "expected": 40.0,
+            "actual": 0.0
+          },
+          "children": [
+            {
+              "link_id": "1c00b8d9e02d",
+              "level": "REQUIREMENT",
+              "description": "实习学分 (要求 40.0 / 实际 0.0)",
+              "rule_id": "826661e2e557",
+              "requirement": "实习学分 (要求 40.0 / 实际 0.0)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 40.0,
+                "actual": 0.0,
+                "gap": 40.0
+              },
+              "children": []
+            },
+            {
+              "link_id": "dde24cece34f",
+              "level": "COURSE",
+              "description": "模块'实习'已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "模块'实习'已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "module": "实习",
+                  "earned": 0.0,
+                  "matched_courses": []
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "04969735c6cf",
+          "level": "RULE",
+          "description": "毕业论文学分",
+          "rule_id": "0e3114d0f63b",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "FAIL",
+            "expected": 8.0,
+            "actual": 0.0
+          },
+          "children": [
+            {
+              "link_id": "bf29c9bf4a18",
+              "level": "REQUIREMENT",
+              "description": "毕业论文学分 (要求 8.0 / 实际 0.0)",
+              "rule_id": "0e3114d0f63b",
+              "requirement": "毕业论文学分 (要求 8.0 / 实际 0.0)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 8.0,
+                "actual": 0.0,
+                "gap": 8.0
+              },
+              "children": []
+            },
+            {
+              "link_id": "036057389f37",
+              "level": "COURSE",
+              "description": "模块'毕业论文'已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "模块'毕业论文'已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "module": "毕业论文",
+                  "earned": 0.0,
+                  "matched_courses": []
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "edbf03c591fd",
+          "level": "RULE",
+          "description": "军事训练学分",
+          "rule_id": "d131611afd0a",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "FAIL",
+            "expected": 2.0,
+            "actual": 0.0
+          },
+          "children": [
+            {
+              "link_id": "c3e185c3c3c8",
+              "level": "REQUIREMENT",
+              "description": "军事训练学分 (要求 2.0 / 实际 0.0)",
+              "rule_id": "d131611afd0a",
+              "requirement": "军事训练学分 (要求 2.0 / 实际 0.0)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 2.0,
+                "actual": 0.0,
+                "gap": 2.0
+              },
+              "children": []
+            },
+            {
+              "link_id": "54283ef0f5d2",
+              "level": "COURSE",
+              "description": "模块'军事训练'已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "模块'军事训练'已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "module": "军事训练",
+                  "earned": 0.0,
+                  "matched_courses": []
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "f4b44633a743",
+          "level": "RULE",
+          "description": "第二课堂成绩单",
+          "rule_id": "6e47e07126c0",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "PASS",
+            "expected": 1.0,
+            "actual": 1.0
+          },
+          "children": [
+            {
+              "link_id": "6a214ae20b00",
+              "level": "REQUIREMENT",
+              "description": "第二课堂成绩单 (要求 1.0 / 实际 1.0)",
+              "rule_id": "6e47e07126c0",
+              "requirement": "第二课堂成绩单 (要求 1.0 / 实际 1.0)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 1.0,
+                "actual": 1.0,
+                "gap": 0
+              },
+              "children": []
+            },
+            {
+              "link_id": "c56468caa3ba",
+              "level": "COURSE",
+              "description": "证书'第二课堂成绩单'假定通过(v0.1)",
+              "rule_id": null,
+              "requirement": null,
+              "course": "证书'第二课堂成绩单'假定通过(v0.1)",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "SPECIAL",
+                "data": {
+                  "certificate": "第二课堂成绩单",
+                  "note": "v0.1 — certificate verification deferred"
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "link_id": "b2010c512824",
+          "level": "RULE",
+          "description": "艺术类选修学分",
+          "rule_id": "51b44b04e0ef",
+          "requirement": null,
+          "course": null,
+          "source_type": "compiled_rule",
+          "source_hash": "",
+          "value": {
+            "status": "PASS",
+            "expected": 2.0,
+            "actual": 6.5
+          },
+          "children": [
+            {
+              "link_id": "fc214fae8fbf",
+              "level": "REQUIREMENT",
+              "description": "艺术类选修学分 (要求 2.0 / 实际 6.5)",
+              "rule_id": "51b44b04e0ef",
+              "requirement": "艺术类选修学分 (要求 2.0 / 实际 6.5)",
+              "course": null,
+              "source_type": "training_program",
+              "source_hash": "",
+              "value": {
+                "required": 2.0,
+                "actual": 6.5,
+                "gap": 0
+              },
+              "children": []
+            },
+            {
+              "link_id": "be69af7369a2",
+              "level": "COURSE",
+              "description": "模块'其他自选选修课程'已获学分",
+              "rule_id": null,
+              "requirement": null,
+              "course": "模块'其他自选选修课程'已获学分",
+              "source_type": "transcript",
+              "source_hash": "",
+              "value": {
+                "type": "CREDIT",
+                "data": {
+                  "module": "其他自选选修课程",
+                  "earned": 6.5,
+                  "matched_courses": [
+                    "其他自选选修课程",
+                    "艺术鉴赏",
+                    "音乐欣赏"
+                  ]
+                }
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "audit_version": "1.0",
+  "created_at": ""
+}

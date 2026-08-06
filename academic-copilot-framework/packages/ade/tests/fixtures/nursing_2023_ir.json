@@ -1,0 +1,162 @@
+{
+  "ir_version": "1.0.0",
+  "school": { "name": "广东医科大学", "code": "gdmru" },
+  "college": { "name": "护理学院" },
+  "major": { "name": "护理学", "code": null },
+  "grade": "2023",
+  "total_credits": 185.0,
+  "edu_level": "本科",
+  "edu_length": 4,
+  "degree": "理学学士",
+  "module_groups": [
+    {
+      "group_name": "通识教育课程",
+      "modules": [
+        {
+          "name": "公共必修",
+          "type": "required",
+          "min_credits": 40.0,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": "MATH1001",
+              "code_status": "confirmed",
+              "name": "高等数学A",
+              "credits": 4.0,
+              "type": "required",
+              "exam_type": "考试",
+              "semester": 1,
+              "raw_name": "高等数学A",
+              "ast_confidence": 0.98
+            },
+            {
+              "code": "ENG1001",
+              "code_status": "confirmed",
+              "name": "大学英语I",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "考试",
+              "semester": 1,
+              "raw_name": "大学英语I",
+              "ast_confidence": 0.98
+            },
+            {
+              "code": "POL1001",
+              "code_status": "confirmed",
+              "name": "马克思主义基本原理",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "考试",
+              "semester": 2,
+              "raw_name": "马克思主义基本原理",
+              "ast_confidence": 0.98
+            }
+          ]
+        },
+        {
+          "name": "公共选修",
+          "type": "elective",
+          "min_credits": 8.0,
+          "max_credits": 12.0,
+          "courses": [
+            {
+              "code": "ART1001",
+              "code_status": "confirmed",
+              "name": "艺术鉴赏",
+              "credits": 2.0,
+              "type": "elective",
+              "exam_type": "考查",
+              "semester": 2,
+              "raw_name": "艺术鉴赏",
+              "ast_confidence": 0.97
+            },
+            {
+              "code": "PSY1001",
+              "code_status": "confirmed",
+              "name": "大学生心理健康",
+              "credits": 2.0,
+              "type": "elective",
+              "exam_type": "考查",
+              "semester": 1,
+              "raw_name": "大学生心理健康",
+              "ast_confidence": 0.97
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group_name": "专业教育课程",
+      "modules": [
+        {
+          "name": "专业核心",
+          "type": "required",
+          "min_credits": 80.0,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": "NUR2001",
+              "code_status": "confirmed",
+              "name": "护理学基础",
+              "credits": 8.0,
+              "type": "required",
+              "exam_type": "考试",
+              "semester": 3,
+              "raw_name": "护理学基础",
+              "ast_confidence": 0.98
+            },
+            {
+              "code": "NUR3001",
+              "code_status": "confirmed",
+              "name": "内科护理学",
+              "credits": 6.0,
+              "type": "required",
+              "exam_type": "考试",
+              "semester": 5,
+              "raw_name": "内科护理学",
+              "ast_confidence": 0.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group_name": "实践教学",
+      "modules": [
+        {
+          "name": "毕业实习",
+          "type": "practice",
+          "min_credits": 20.0,
+          "max_credits": 20.0,
+          "courses": [
+            {
+              "code": "NUR4001",
+              "code_status": "confirmed",
+              "name": "临床护理实习",
+              "credits": 20.0,
+              "type": "required",
+              "exam_type": "考查",
+              "semester": 8,
+              "raw_name": "临床护理实习",
+              "ast_confidence": 0.98
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "special_requirements": [
+    { "name": "大学英语四级", "detail": "CET-4 成绩 ≥ 425 分" },
+    { "name": "毕业论文", "detail": "毕业论文通过答辩" }
+  ],
+  "warnings": [
+    "专业代码未在 PDF 中提取（需人工补充）",
+    "部分课程代码来自人工确认——请核实"
+  ],
+  "meta": {
+    "source_file": "护理学2023版培养方案.pdf",
+    "compiled_at": "2026-08-04T14:00:00+08:00",
+    "pipeline_version": "0.1.0",
+    "parser_confidence": 0.94
+  }
+}

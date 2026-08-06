@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts (rebuildable via `ade knowledge build`)
+build/
+dist/
+data/ade.sqlite
+data/ade.sqlite-wal
+data/ade.sqlite-shm
+
+# Local diagnostics
+_diag*.txt
+_*.txt

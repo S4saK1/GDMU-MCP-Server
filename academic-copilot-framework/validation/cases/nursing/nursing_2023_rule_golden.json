@@ -1,0 +1,173 @@
+{
+  "_comment": "Nursing 2023 Rule Golden Set — Expected rule results for all 5 golden cases",
+  "_validation_phase": "Phase 3",
+  "_generated_at": "2026-08-05",
+  "_rules_source": "nursing_2023_rules.json (10 CEL rules)",
+  "_program": "护理学 2023, 广东医科大学",
+
+  "rules": [
+    {
+      "rule_id": "total_credits",
+      "rule_name": "总学分要求",
+      "expression": "totalCredits >= 185 || totalCredits >= 189",
+      "severity": "BLOCKING",
+      "category": "CREDIT",
+      "description": "总学分 ≥ 185（无方向）或 ≥ 189（有方向）"
+    },
+    {
+      "rule_id": "general_credits",
+      "rule_name": "通识公共课学分",
+      "expression": "module[\"通识公共课\"].credits >= 45",
+      "severity": "BLOCKING",
+      "category": "MODULE",
+      "description": "通识公共课 ≥ 45 学分"
+    },
+    {
+      "rule_id": "foundation_credits",
+      "rule_name": "专业基础课学分",
+      "expression": "module[\"专业基础课\"].credits >= 45",
+      "severity": "BLOCKING",
+      "category": "MODULE",
+      "description": "专业基础课 ≥ 45 学分"
+    },
+    {
+      "rule_id": "major_credits",
+      "rule_name": "专业课学分",
+      "expression": "module[\"专业课\"].credits >= 33",
+      "severity": "BLOCKING",
+      "category": "MODULE",
+      "description": "专业课 ≥ 33 学分"
+    },
+    {
+      "rule_id": "elective_credits",
+      "rule_name": "选修课学分",
+      "expression": "module[\"选修课\"].credits >= 12",
+      "severity": "BLOCKING",
+      "category": "MODULE",
+      "description": "选修课 ≥ 12 学分（含艺术类）"
+    },
+    {
+      "rule_id": "internship_credits",
+      "rule_name": "实习学分",
+      "expression": "module[\"实习\"].credits >= 40",
+      "severity": "BLOCKING",
+      "category": "PRACTICE",
+      "description": "毕业实习 ≥ 40 学分"
+    },
+    {
+      "rule_id": "thesis_credits",
+      "rule_name": "毕业论文学分",
+      "expression": "module[\"毕业论文\"].credits >= 8",
+      "severity": "BLOCKING",
+      "category": "PRACTICE",
+      "description": "毕业论文 ≥ 8 学分"
+    },
+    {
+      "rule_id": "military_credits",
+      "rule_name": "军事训练学分",
+      "expression": "module[\"军事训练\"].credits >= 2",
+      "severity": "BLOCKING",
+      "category": "PRACTICE",
+      "description": "军事训练 ≥ 2 学分"
+    },
+    {
+      "rule_id": "second_classroom",
+      "rule_name": "第二课堂成绩单",
+      "expression": "certificate[\"第二课堂成绩单\"].passed == true",
+      "severity": "BLOCKING",
+      "category": "SPECIAL",
+      "description": "第二课堂成绩单合格"
+    },
+    {
+      "rule_id": "art_elective",
+      "rule_name": "艺术类选修学分",
+      "expression": "module[\"艺术类选修\"].credits >= 2",
+      "severity": "BLOCKING",
+      "category": "MODULE",
+      "description": "艺术类选修 ≥ 2 学分"
+    }
+  ],
+
+  "expected_results": {
+    "nursing_case_001": {
+      "description": "完美通过案例",
+      "expected_overall": "PASS",
+      "rules": {
+        "总学分要求": "PASS",
+        "通识公共课学分": "PASS",
+        "专业基础课学分": "PASS",
+        "专业课学分": "PASS",
+        "选修课学分": "PASS",
+        "实习学分": "PASS",
+        "毕业论文学分": "PASS",
+        "军事训练学分": "PASS",
+        "第二课堂成绩单": "PASS",
+        "艺术类选修学分": "PASS"
+      }
+    },
+    "nursing_case_002": {
+      "description": "学分不足案例",
+      "expected_overall": "FAIL",
+      "rules": {
+        "总学分要求": "FAIL",
+        "通识公共课学分": "PASS",
+        "专业基础课学分": "PASS",
+        "专业课学分": "PASS",
+        "选修课学分": "FAIL",
+        "实习学分": "FAIL",
+        "毕业论文学分": "FAIL",
+        "军事训练学分": "PASS",
+        "第二课堂成绩单": "FAIL",
+        "艺术类选修学分": "PASS"
+      }
+    },
+    "nursing_case_003": {
+      "description": "模块学分不足案例",
+      "expected_overall": "FAIL",
+      "rules": {
+        "总学分要求": "FAIL",
+        "通识公共课学分": "FAIL",
+        "专业基础课学分": "FAIL",
+        "专业课学分": "FAIL",
+        "选修课学分": "PASS",
+        "实习学分": "PASS",
+        "毕业论文学分": "PASS",
+        "军事训练学分": "PASS",
+        "第二课堂成绩单": "FAIL",
+        "艺术类选修学分": "PASS"
+      }
+    },
+    "nursing_case_004": {
+      "description": "边缘通过案例",
+      "expected_overall": "PASS",
+      "rules": {
+        "总学分要求": "PASS",
+        "通识公共课学分": "PASS",
+        "专业基础课学分": "PASS",
+        "专业课学分": "PASS",
+        "选修课学分": "PASS",
+        "实习学分": "PASS",
+        "毕业论文学分": "PASS",
+        "军事训练学分": "PASS",
+        "第二课堂成绩单": "PASS",
+        "艺术类选修学分": "PASS"
+      }
+    },
+    "nursing_case_005": {
+      "description": "必修课挂科案例",
+      "expected_overall": "FAIL",
+      "rules": {
+        "总学分要求": "FAIL",
+        "通识公共课学分": "PASS",
+        "专业基础课学分": "PASS",
+        "专业课学分": "FAIL",
+        "选修课学分": "PASS",
+        "实习学分": "FAIL",
+        "毕业论文学分": "FAIL",
+        "军事训练学分": "PASS",
+        "第二课堂成绩单": "FAIL",
+        "艺术类选修学分": "PASS"
+      }
+    }
+  }
+}

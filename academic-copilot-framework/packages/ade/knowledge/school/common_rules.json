@@ -1,0 +1,69 @@
+{
+  "_comment": "GDMU 全校公共毕业规则 — 所有专业通用",
+  "school": "广东医科大学",
+  "school_code": "gdmru",
+  "version": "2023",
+
+  "common_rules": [
+    {
+      "rule_id": "GDMU_G01",
+      "name": "公共必修课程要求",
+      "description": "全校统一公共必修课程必须全部通过",
+      "cel": "module[\"公共必修\"].courses.allPassed",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "GDMU_G02",
+      "name": "思政课程通过",
+      "description": "所有思政类课程必须通过",
+      "cel": "module[\"思政\"].courses.allPassed",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "GDMU_G03",
+      "name": "体育课程通过",
+      "description": "体育 I-IV 全部通过",
+      "cel": "module[\"体育\"].courses.allPassed",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "GDMU_G04",
+      "name": "军事训练完成",
+      "description": "军事训练 2 学分",
+      "cel": "module[\"军事训练\"].credits >= 2",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "GDMU_G05",
+      "name": "第二课堂成绩单合格",
+      "description": "第二课堂成绩单必须合格",
+      "cel": "certificate[\"第二课堂成绩单\"].passed == true",
+      "severity": "BLOCKING"
+    },
+    {
+      "rule_id": "GDMU_G06",
+      "name": "创新创业学分",
+      "description": "创新创业 ≥ 2 学分",
+      "cel": "module[\"创新创业\"].credits >= 2",
+      "severity": "BLOCKING"
+    }
+  ],
+
+  "special_requirements": [
+    {
+      "req_id": "GDMU_SR01",
+      "name": "第二课堂成绩单",
+      "type": "pass_condition",
+      "value": "合格",
+      "severity": "BLOCKING"
+    },
+    {
+      "req_id": "GDMU_SR02", 
+      "name": "艺术类选修",
+      "type": "credit_constraint",
+      "min_credits": 2,
+      "severity": "BLOCKING",
+      "notes": "艺术类选修课程不少于 2 学分（仅非艺术专业）"
+    }
+  ]
+}

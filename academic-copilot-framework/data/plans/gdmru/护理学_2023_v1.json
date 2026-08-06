@@ -1,0 +1,813 @@
+{
+  "ir_version": "1.0.0",
+  "school": {
+    "name": "广东医科大学",
+    "code": "gdmru"
+  },
+  "college": {
+    "name": "护理学院"
+  },
+  "major": {
+    "name": "护理学",
+    "code": null
+  },
+  "grade": "2023",
+  "total_credits": 185.0,
+  "edu_level": "本科",
+  "edu_length": 4,
+  "degree": null,
+  "module_groups": [
+    {
+      "group_name": "通识教育课程",
+      "modules": [
+        {
+          "name": "人文素养",
+          "type": "required",
+          "min_credits": 42.0,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "军事理论",
+              "credits": 2.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "军事理论",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "毛泽东思想和中国特色社会主义理论体系概论",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "毛泽东思想和中国特色社会主义理论体系概论",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "习近平新时代中国特色社会主义思想概论",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "习近平新时代中国特色社会主义思想概论",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "中国近现代史纲要",
+              "credits": 2.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "中国近现代史纲要",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "马克思主义基本原理",
+              "credits": 2.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "马克思主义基本原理",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "思想道德与法治",
+              "credits": 2.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "思想道德与法治",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "形势与政策",
+              "credits": 2.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "形势与政策",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "思想政治实践",
+              "credits": 2.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "思想政治实践",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "体育",
+              "credits": 4.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "体育",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "大学英语",
+              "credits": 6.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "大学英语",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "医学人文英语",
+              "credits": 6.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "医学人文英语",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "劳动教育",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "劳动教育",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "大学生心理健康",
+              "credits": 2.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "大学生心理健康",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护士人文修养",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护士人文修养",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理伦理学",
+              "credits": 1.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理伦理学",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "自然科学",
+          "type": "required",
+          "min_credits": 3.0,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "信息技术基础",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "信息技术基础",
+              "ast_confidence": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group_name": "专业教育课程",
+      "modules": [
+        {
+          "name": "生物医学",
+          "type": "required",
+          "min_credits": 23.5,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "人体解剖与组织胚胎学",
+              "credits": 5.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "人体解剖与组织胚胎学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "生理学(Ⅲ)",
+              "credits": 3.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "生理学(Ⅲ)",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "微生物与免疫学(Ⅰ)",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "微生物与免疫学(Ⅰ)",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "病理学(Ⅱ)",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "病理学(Ⅱ)",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "病理生理学(Ⅱ)",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "病理生理学(Ⅱ)",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "药理学(Ⅱ)",
+              "credits": 4.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "药理学(Ⅱ)",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "预防医学（Ⅲ）",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "预防医学（Ⅲ）",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "公共卫生",
+          "type": "required",
+          "min_credits": 1.5,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "卫生统计学(Ⅰ)",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "卫生统计学(Ⅰ)",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "护理学",
+          "type": "required",
+          "min_credits": 39.5,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理学导论",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理学导论",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "基础护理学(Ⅰ)",
+              "credits": 2.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "基础护理学(Ⅰ)",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "基础护理学(Ⅱ)",
+              "credits": 3.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "基础护理学(Ⅱ)",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理教育学",
+              "credits": 1.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理教育学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理心理学",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理心理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "内科护理学",
+              "credits": 7.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "内科护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "外科护理学",
+              "credits": 6.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "外科护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "眼耳鼻咽喉口腔科护理学",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "眼耳鼻咽喉口腔科护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "妇产科护理学",
+              "credits": 3.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "妇产科护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "儿科护理学",
+              "credits": 3.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "儿科护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "急危重症护理学",
+              "credits": 1.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "急危重症护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "精神科护理学",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "精神科护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "老年护理学",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "老年护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "社区护理学",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "社区护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "中医护理学",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "中医护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理综合实训",
+              "credits": 1.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理综合实训",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "临床医学",
+          "type": "required",
+          "min_credits": 3.5,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "健康评估",
+              "credits": 3.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "健康评估",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "科学素养",
+          "type": "required",
+          "min_credits": 2.0,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理研究",
+              "credits": 2.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理研究",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "人文素养",
+          "type": "required",
+          "min_credits": 2.0,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理英语",
+              "credits": 2.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理英语",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "管理学",
+          "type": "required",
+          "min_credits": 1.5,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理管理学",
+              "credits": 1.5,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理管理学",
+              "ast_confidence": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group_name": "选修课程",
+      "modules": [
+        {
+          "name": "人文素养",
+          "type": "elective",
+          "min_credits": 5.5,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "新生教育",
+              "credits": 1.0,
+              "type": "elective",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "新生教育",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "马克思主义中国化进程与青年学生使命担当",
+              "credits": 1.0,
+              "type": "elective",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "马克思主义中国化进程与青年学生使命担当",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "大学生就业创业教育",
+              "credits": 2.0,
+              "type": "elective",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "大学生就业创业教育",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "社会医学（Ⅰ）",
+              "credits": 1.5,
+              "type": "elective",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "社会医学（Ⅰ）",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "护理学",
+          "type": "elective",
+          "min_credits": 2.5,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "康复护理学",
+              "credits": 1.0,
+              "type": "elective",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "康复护理学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "护理职业防护",
+              "credits": 1.5,
+              "type": "elective",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "护理职业防护",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "任意选修课",
+          "type": "elective",
+          "min_credits": 2.5,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "其他自选选修课程",
+              "credits": 2.5,
+              "type": "elective",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "其他自选选修课程",
+              "ast_confidence": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group_name": "专业方向课程",
+      "modules": [
+        {
+          "name": "护理学",
+          "type": "required",
+          "min_credits": 4.0,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "重症监护学",
+              "credits": 2.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "重症监护学",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "急救仪器的使用和维护",
+              "credits": 1.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "急救仪器的使用和维护",
+              "ast_confidence": 0.95
+            },
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "老年护理沟通技能",
+              "credits": 1.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "老年护理沟通技能",
+              "ast_confidence": 0.95
+            }
+          ]
+        },
+        {
+          "name": "管理学",
+          "type": "required",
+          "min_credits": 1.0,
+          "max_credits": null,
+          "courses": [
+            {
+              "code": null,
+              "code_status": "missing",
+              "name": "养老机构服务与管理",
+              "credits": 1.0,
+              "type": "required",
+              "exam_type": "unknown",
+              "semester": null,
+              "raw_name": "养老机构服务与管理",
+              "ast_confidence": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group_name": "实践教学",
+      "modules": [
+        {
+          "name": "实习",
+          "type": "practice",
+          "min_credits": 40.0,
+          "max_credits": 40.0,
+          "courses": []
+        },
+        {
+          "name": "毕业论文",
+          "type": "practice",
+          "min_credits": 8.0,
+          "max_credits": 8.0,
+          "courses": []
+        },
+        {
+          "name": "军事训练",
+          "type": "practice",
+          "min_credits": 2.0,
+          "max_credits": 2.0,
+          "courses": []
+        }
+      ]
+    }
+  ],
+  "special_requirements": [
+    {
+      "name": "第二课堂成绩单",
+      "detail": "第二课堂成绩单合格"
+    },
+    {
+      "name": "第二课堂成绩单",
+      "detail": "第二课堂成绩单合格"
+    },
+    {
+      "name": "第二课堂成绩单",
+      "detail": "第二课堂成绩单合格"
+    },
+    {
+      "name": "第二课堂成绩单",
+      "detail": "第二课堂成绩单合格"
+    },
+    {
+      "name": "第二课堂成绩单",
+      "detail": "第二课堂成绩单合格"
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "source_file": "nursing_2023.pdf",
+    "compiled_at": "2026-08-04T09:39:03.822043+00:00",
+    "pipeline_version": "0.1.0",
+    "parser_confidence": 0.94
+  }
+}

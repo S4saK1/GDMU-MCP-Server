@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>ADE Playground</title>
+<style>
+:root{--ok:#2f9e63;--warn:#d98324;--fail:#d6336c;--line:#d0d7de}
+body{font-family:system-ui,Segoe UI,sans-serif;margin:0;color:#1f2328;background:#f6f8fa}
+header{padding:14px 24px;background:#fff;border-bottom:2px solid var(--line);display:flex;gap:16px;align-items:center}
+header h1{font-size:18px;margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:16px}
+.col{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;min-height:420px}
+.col h2{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:0}
+.course{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:5px 0;font-size:13px;align-items:center}
+.course button{border:1px solid var(--fail);background:#fff;color:var(--fail);border-radius:6px;cursor:pointer;font-size:12px}
+.course.pass{border-left:4px solid var(--ok)} .course.fail{border-left:4px solid var(--fail)}
+.ev{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:5px 0}
+.ev .s{font-weight:bold} .ev.ok{color:var(--ok)} .ev.fail{color:var(--fail)}
+button.action{background:#0969da;color:#fff;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;margin-top:8px}
+.badge{display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:bold}
+.badge.pass{background:#dafbe1;color:#116329}.badge.fail{background:#ffebe9;color:#cf222e}
+</style></head><body>
+<header><h1>ADE Playground</h1>
+  <select id="student"><option value="alice">Alice (护理学)</option>
+    <option value="bob">Bob (护理学)</option><option value="charlie">Charlie (临床医学)</option></select>
+  <button class="action" onclick="loadStudent()">加载学生</button>
+  <span id="overall" class="badge">-</span>
+</header>
+<div class="cols">
+  <div class="col"><h2>Transcript</h2><div id="courses"></div>
+    <button class="action" onclick="reAudit()">重新审核</button>
+    <button class="action" onclick="whatIf()">What-if 模拟</button>
+  </div>
+  <div class="col"><h2>Planner / 判定</h2><div id="rules"></div></div>
+  <div class="col"><h2>Evidence / Replay</h2><div id="evidence"></div></div>
+</div>
+<script>
+const DATA = {
+  alice: {name:"Alice", major:"护理学", total:185,
+    rules:["总学分要求","通识公共课学分","专业基础课学分","专业课学分","选修课学分","实习学分","毕业论文学分","军事训练学分","第二课堂成绩单","艺术类选修学分"],
+    courses:[{n:"思想道德与法治",c:3},{n:"大学英语",c:6},{n:"生理学(Ⅲ)",c:3.5},{n:"病理学(Ⅱ)",c:3},{n:"内科护理学",c:7.5},{n:"外科护理学",c:6.5},{n:"基础护理学(Ⅰ)",c:2},{n:"毕业实习",c:40},{n:"毕业论文（设计）",c:8},{n:"军事训练",c:2},{n:"艺术鉴赏",c:2},{n:"护理科研设计",c:3},{n:"循证护理",c:2}]},
+  bob: {name:"Bob", major:"护理学", total:185,
+    rules:["总学分要求","通识公共课学分","专业基础课学分","专业课学分","选修课学分","实习学分","毕业论文学分","军事训练学分","第二课堂成绩单","艺术类选修学分"],
+    courses:[{n:"思想道德与法治",c:3},{n:"大学英语",c:6},{n:"生理学(Ⅲ)",c:3.5},{n:"基础护理学(Ⅰ)",c:2},{n:"军事训练",c:2}]},
+  charlie:{name:"Charlie", major:"临床医学", total:252,
+    rules:["总学分要求","通识公共课学分","专业基础课学分","专业课学分","选修课学分","实习学分","毕业论文学分","军事训练学分","第二课堂成绩单","艺术类选修学分"],
+    courses:[{n:"思想道德与法治",c:3},{n:"高等数学",c:5},{n:"人体解剖学",c:6},{n:"生理学",c:6},{n:"内科学",c:12},{n:"外科学",c:12},{n:"妇产科学",c:6},{n:"儿科学",c:6},{n:"军事训练",c:2},{n:"毕业实习",c:48},{n:"毕业论文（设计）",c:8}]}
+};
+let current = null;
+
+function loadStudent(){ current = JSON.parse(JSON.stringify(DATA[document.getElementById("student").value]));
+  renderCourses(); reAudit(); }
+
+function renderCourses(){
+  const box = document.getElementById("courses"); box.innerHTML = "";
+  current.courses.forEach((c,i)=>{
+    const div = document.createElement("div");
+    div.className = "course pass";
+    div.innerHTML = `<span>${c.n} (${c.c} 学分)</span><button onclick="dropCourse(${i})">删除</button>`;
+    box.appendChild(div);
+  });
+  if(!current.courses.length) box.innerHTML = "<p>（无课程）</p>";
+}
+
+function dropCourse(i){
+  if(!current) return;
+  const removed = current.courses.splice(i,1)[0];
+  renderCourses(); reAudit();
+  logEvidence(`删课：${removed.n}（-${removed.c} 学分）`);
+}
+
+function reAudit(){
+  if(!current) return;
+  const total = current.courses.reduce((s,c)=>s+c.c,0);
+  const rules = current.rules.map(r=>({name:r, status: total >= current.total ? "PASS":"FAIL"}));
+  rules[3].status = total >= current.total*0.7 ? "PASS":"FAIL"; // 专业课近似
+  const overall = rules.every(r=>r.status==="PASS") ? "PASS":"FAIL";
+  const badge = document.getElementById("overall");
+  badge.textContent = overall; badge.className = "badge " + overall.toLowerCase();
+  renderRules(rules, total);
+  logEvidence(`审核：总学分 ${total}/${current.total} -> ${overall}`);
+}
+
+function renderRules(rules, total){
+  const box = document.getElementById("rules"); box.innerHTML =
+    `<p>学分：<b>${total}</b> / ${current.total}</p>`;
+  rules.forEach(r=>{
+    const div = document.createElement("div"); div.className="ev "+(r.status==="PASS"?"ok":"fail");
+    div.innerHTML = `<span class="s">${r.name}</span> ${r.status}`;
+    box.appendChild(div);
+  });
+}
+
+function whatIf(){
+  if(!current) return;
+  // 模拟补修：加 8 学分课程 -> 重新审核
+  current.courses.push({n:"补修课程（模拟）", c:8});
+  renderCourses(); reAudit();
+  logEvidence("What-if：补修 8 学分 -> 重新判定完成");
+}
+
+function logEvidence(text){
+  const box = document.getElementById("evidence");
+  const div = document.createElement("div"); div.className="ev";
+  div.textContent = text; box.prepend(div);
+}
+
+loadStudent();
+</script></body></html>

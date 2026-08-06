@@ -1,0 +1,51 @@
+{
+  "majors": [
+    {
+      "major": "clinical",
+      "major_name": "临床医学",
+      "canonical_cases": 10,
+      "canonical_rule_accuracy": 1.0,
+      "synthetic_transcripts": 100,
+      "synthetic_pass_rate": 0.34,
+      "avg_credits": 228.1
+    },
+    {
+      "major": "nursing",
+      "major_name": "护理学",
+      "canonical_cases": 10,
+      "canonical_rule_accuracy": 0.95,
+      "synthetic_transcripts": 100,
+      "synthetic_pass_rate": 0.34,
+      "avg_credits": 174.71
+    },
+    {
+      "major": "med_image",
+      "major_name": "医学影像学",
+      "canonical_cases": 10,
+      "canonical_rule_accuracy": 1.0,
+      "synthetic_transcripts": 100,
+      "synthetic_pass_rate": 0.34,
+      "avg_credits": 199.54
+    },
+    {
+      "major": "med_test",
+      "major_name": "医学检验技术",
+      "canonical_cases": 10,
+      "canonical_rule_accuracy": 1.0,
+      "synthetic_transcripts": 100,
+      "synthetic_pass_rate": 0.34,
+      "avg_credits": 177.89
+    },
+    {
+      "major": "stomatology",
+      "major_name": "口腔医学",
+      "canonical_cases": 10,
+      "canonical_rule_accuracy": 1.0,
+      "synthetic_transcripts": 100,
+      "synthetic_pass_rate": 0.34,
+      "avg_credits": 200.32
+    }
+  ],
+  "total_canonical": 50,
+  "total_synthetic": 500
+}

@@ -1,0 +1,1695 @@
+{
+  "analyzer_version": "1.0.0",
+  "dataset": "nursing_2023",
+  "total_rules": 10,
+  "total_decisions": 100,
+  "overall_pass_rate": 0.78,
+  "low_hit_rate_threshold": 0.6,
+  "rules": [
+    {
+      "rule_name": "专业基础课学分",
+      "evaluated": 10,
+      "passed": 9,
+      "failed": 1,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 10,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 79.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "内科护理学",
+            "医学统计学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "循证护理",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理科研设计",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "文献检索",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "PASS",
+          "actual": 73.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "内科护理学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "FAIL",
+          "actual": 44.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "健康评估",
+            "儿科护理学",
+            "医学统计学",
+            "卫生统计学(Ⅰ)",
+            "妇产科护理学",
+            "循证护理",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理研究",
+            "护理科研设计",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "文献检索",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 79.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "内科护理学",
+            "医学统计学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "循证护理",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理科研设计",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "文献检索",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "PASS",
+          "actual": 72.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "医学统计学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "循证护理",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理科研设计",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "文献检索",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 73.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "内科护理学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 73.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "内科护理学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 73.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "内科护理学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "PASS",
+          "actual": 73.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "内科护理学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "PASS",
+          "actual": 73.5,
+          "expected": 45.0,
+          "matched_courses": [
+            "中医护理学",
+            "人体解剖与组织胚胎学",
+            "健康评估",
+            "儿科护理学",
+            "内科护理学",
+            "卫生统计学(Ⅰ)",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "微生物与免疫学(Ⅰ)",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理研究",
+            "护理管理学",
+            "护理综合实训",
+            "护理英语",
+            "生理学(Ⅲ)",
+            "病理学(Ⅱ)",
+            "病理生理学(Ⅱ)",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "药理学(Ⅱ)",
+            "预防医学（Ⅲ）"
+          ]
+        }
+      ],
+      "pass_rate": 0.9,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": false
+    },
+    {
+      "rule_name": "专业课学分",
+      "evaluated": 10,
+      "passed": 8,
+      "failed": 2,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 10,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 42.5,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "内科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "急危重症护理学",
+            "急救仪器的使用和维护",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "重症监护学"
+          ]
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "PASS",
+          "actual": 39.5,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "内科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学"
+          ]
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "FAIL",
+          "actual": 17.5,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "妇产科护理学",
+            "急危重症护理学",
+            "护理学导论",
+            "护理综合实训",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学"
+          ]
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 41.5,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "内科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年康复护理",
+            "老年护理学",
+            "老年护理沟通技能"
+          ]
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "FAIL",
+          "actual": 32.0,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "急危重症护理学",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学"
+          ]
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 46.0,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "内科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "康复护理学",
+            "急危重症护理学",
+            "急救仪器的使用和维护",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "护理职业防护",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "老年护理沟通技能",
+            "重症监护学"
+          ]
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 46.0,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "内科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "康复护理学",
+            "急危重症护理学",
+            "急救仪器的使用和维护",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "护理职业防护",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "老年护理沟通技能",
+            "重症监护学"
+          ]
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 46.0,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "内科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "康复护理学",
+            "急危重症护理学",
+            "急救仪器的使用和维护",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "护理职业防护",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "老年护理沟通技能",
+            "重症监护学"
+          ]
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "PASS",
+          "actual": 46.0,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "内科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "康复护理学",
+            "急危重症护理学",
+            "急救仪器的使用和维护",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "护理职业防护",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "老年护理沟通技能",
+            "重症监护学"
+          ]
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "PASS",
+          "actual": 46.0,
+          "expected": 33.0,
+          "matched_courses": [
+            "中医护理学",
+            "儿科护理学",
+            "内科护理学",
+            "基础护理学(Ⅰ)",
+            "基础护理学(Ⅱ)",
+            "外科护理学",
+            "妇产科护理学",
+            "康复护理学",
+            "急危重症护理学",
+            "急救仪器的使用和维护",
+            "护理学导论",
+            "护理心理学",
+            "护理教育学",
+            "护理综合实训",
+            "护理职业防护",
+            "眼耳鼻咽喉口腔科护理学",
+            "社区护理学",
+            "精神科护理学",
+            "老年护理学",
+            "老年护理沟通技能",
+            "重症监护学"
+          ]
+        }
+      ],
+      "pass_rate": 0.8,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": false
+    },
+    {
+      "rule_name": "军事训练学分",
+      "evaluated": 10,
+      "passed": 8,
+      "failed": 2,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 8,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "军事训练"
+          ]
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "军事训练"
+          ]
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "军事训练"
+          ]
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "军事训练"
+          ]
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "军事训练"
+          ]
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "军事训练"
+          ]
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "军事训练"
+          ]
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "军事训练"
+          ]
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 2.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 2.0,
+          "matched_courses": []
+        }
+      ],
+      "pass_rate": 0.8,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": false
+    },
+    {
+      "rule_name": "实习学分",
+      "evaluated": 10,
+      "passed": 6,
+      "failed": 4,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 6,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 40.0,
+          "expected": 40.0,
+          "matched_courses": [
+            "毕业实习"
+          ]
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 40.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "PASS",
+          "actual": 40.0,
+          "expected": 40.0,
+          "matched_courses": [
+            "毕业实习"
+          ]
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 40.0,
+          "expected": 40.0,
+          "matched_courses": [
+            "毕业实习"
+          ]
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 40.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 40.0,
+          "expected": 40.0,
+          "matched_courses": [
+            "毕业实习"
+          ]
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 40.0,
+          "expected": 40.0,
+          "matched_courses": [
+            "毕业实习"
+          ]
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 40.0,
+          "expected": 40.0,
+          "matched_courses": [
+            "毕业实习"
+          ]
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 40.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 40.0,
+          "matched_courses": []
+        }
+      ],
+      "pass_rate": 0.6,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": false
+    },
+    {
+      "rule_name": "总学分要求",
+      "evaluated": 10,
+      "passed": 3,
+      "failed": 7,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 0,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "FAIL",
+          "actual": 184.5,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "FAIL",
+          "actual": 122.5,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "FAIL",
+          "actual": 136.5,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "FAIL",
+          "actual": 184.0,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "FAIL",
+          "actual": 125.0,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 188.0,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 188.0,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 188.0,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "FAIL",
+          "actual": 138.0,
+          "expected": 185.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "FAIL",
+          "actual": 138.0,
+          "expected": 185.0,
+          "matched_courses": []
+        }
+      ],
+      "pass_rate": 0.3,
+      "never_hit": false,
+      "low_hit": true,
+      "insufficient_evidence": true
+    },
+    {
+      "rule_name": "毕业论文学分",
+      "evaluated": 10,
+      "passed": 6,
+      "failed": 4,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 6,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 8.0,
+          "expected": 8.0,
+          "matched_courses": [
+            "毕业论文（设计）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 8.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "PASS",
+          "actual": 8.0,
+          "expected": 8.0,
+          "matched_courses": [
+            "毕业论文（设计）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 8.0,
+          "expected": 8.0,
+          "matched_courses": [
+            "毕业论文（设计）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 8.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 8.0,
+          "expected": 8.0,
+          "matched_courses": [
+            "毕业论文（设计）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 8.0,
+          "expected": 8.0,
+          "matched_courses": [
+            "毕业论文（设计）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 8.0,
+          "expected": 8.0,
+          "matched_courses": [
+            "毕业论文（设计）"
+          ]
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 8.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "FAIL",
+          "actual": 0.0,
+          "expected": 8.0,
+          "matched_courses": []
+        }
+      ],
+      "pass_rate": 0.6,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": false
+    },
+    {
+      "rule_name": "第二课堂成绩单",
+      "evaluated": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 0,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "PASS",
+          "actual": 1.0,
+          "expected": 1.0,
+          "matched_courses": []
+        }
+      ],
+      "pass_rate": 1.0,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": true
+    },
+    {
+      "rule_name": "艺术类选修学分",
+      "evaluated": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 10,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 4.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "PASS",
+          "actual": 2.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "艺术鉴赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "PASS",
+          "actual": 4.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 3.5,
+          "expected": 2.0,
+          "matched_courses": [
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "PASS",
+          "actual": 4.0,
+          "expected": 2.0,
+          "matched_courses": [
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 6.5,
+          "expected": 2.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 6.5,
+          "expected": 2.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 6.5,
+          "expected": 2.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "PASS",
+          "actual": 6.5,
+          "expected": 2.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "PASS",
+          "actual": 6.5,
+          "expected": 2.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        }
+      ],
+      "pass_rate": 1.0,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": false
+    },
+    {
+      "rule_name": "选修课学分",
+      "evaluated": 10,
+      "passed": 9,
+      "failed": 1,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 10,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 16.0,
+          "expected": 12.0,
+          "matched_courses": [
+            "医学统计学",
+            "循证护理",
+            "心电监护",
+            "急救仪器的使用和维护",
+            "护理礼仪",
+            "护理科研设计",
+            "文献检索",
+            "艺术鉴赏",
+            "重症监护学",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "FAIL",
+          "actual": 2.0,
+          "expected": 12.0,
+          "matched_courses": [
+            "艺术鉴赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "PASS",
+          "actual": 12.0,
+          "expected": 12.0,
+          "matched_courses": [
+            "医学统计学",
+            "循证护理",
+            "护理礼仪",
+            "护理科研设计",
+            "文献检索",
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 15.5,
+          "expected": 12.0,
+          "matched_courses": [
+            "养老机构服务与管理",
+            "医学统计学",
+            "实用老年照护技术",
+            "循证护理",
+            "护理礼仪",
+            "护理科研设计",
+            "文献检索",
+            "老年康复护理",
+            "老年护理沟通技能",
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "PASS",
+          "actual": 12.0,
+          "expected": 12.0,
+          "matched_courses": [
+            "医学统计学",
+            "循证护理",
+            "护理礼仪",
+            "护理科研设计",
+            "文献检索",
+            "艺术鉴赏",
+            "音乐欣赏"
+          ]
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 14.5,
+          "expected": 12.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "大学生就业创业教育",
+            "康复护理学",
+            "护理职业防护",
+            "新生教育",
+            "社会医学（Ⅰ）",
+            "艺术鉴赏",
+            "音乐欣赏",
+            "马克思主义中国化进程与青年学生使命担当"
+          ]
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 14.5,
+          "expected": 12.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "大学生就业创业教育",
+            "康复护理学",
+            "护理职业防护",
+            "新生教育",
+            "社会医学（Ⅰ）",
+            "艺术鉴赏",
+            "音乐欣赏",
+            "马克思主义中国化进程与青年学生使命担当"
+          ]
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 14.5,
+          "expected": 12.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "大学生就业创业教育",
+            "康复护理学",
+            "护理职业防护",
+            "新生教育",
+            "社会医学（Ⅰ）",
+            "艺术鉴赏",
+            "音乐欣赏",
+            "马克思主义中国化进程与青年学生使命担当"
+          ]
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "PASS",
+          "actual": 14.5,
+          "expected": 12.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "大学生就业创业教育",
+            "康复护理学",
+            "护理职业防护",
+            "新生教育",
+            "社会医学（Ⅰ）",
+            "艺术鉴赏",
+            "音乐欣赏",
+            "马克思主义中国化进程与青年学生使命担当"
+          ]
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "PASS",
+          "actual": 14.5,
+          "expected": 12.0,
+          "matched_courses": [
+            "其他自选选修课程",
+            "大学生就业创业教育",
+            "康复护理学",
+            "护理职业防护",
+            "新生教育",
+            "社会医学（Ⅰ）",
+            "艺术鉴赏",
+            "音乐欣赏",
+            "马克思主义中国化进程与青年学生使命担当"
+          ]
+        }
+      ],
+      "pass_rate": 0.9,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": false
+    },
+    {
+      "rule_name": "通识公共课学分",
+      "evaluated": 10,
+      "passed": 9,
+      "failed": 1,
+      "skipped": 0,
+      "evidence_count": 10,
+      "evidence_with_matched_courses": 10,
+      "decisions": [
+        {
+          "case_id": "nursing_case_001",
+          "status": "PASS",
+          "actual": 47.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "护理礼仪",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_002",
+          "status": "PASS",
+          "actual": 45.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_003",
+          "status": "FAIL",
+          "actual": 38.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "军事理论",
+            "劳动教育",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "护理礼仪",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_004",
+          "status": "PASS",
+          "actual": 47.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "护理礼仪",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_005",
+          "status": "PASS",
+          "actual": 47.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "护理礼仪",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_006",
+          "status": "PASS",
+          "actual": 45.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_007",
+          "status": "PASS",
+          "actual": 45.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_008",
+          "status": "PASS",
+          "actual": 45.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_009",
+          "status": "PASS",
+          "actual": 45.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        },
+        {
+          "case_id": "nursing_case_010",
+          "status": "PASS",
+          "actual": 45.0,
+          "expected": 45.0,
+          "matched_courses": [
+            "中国近现代史纲要",
+            "习近平新时代中国特色社会主义思想概论",
+            "体育",
+            "信息技术基础",
+            "军事理论",
+            "劳动教育",
+            "医学人文英语",
+            "大学生心理健康",
+            "大学英语",
+            "形势与政策",
+            "思想政治实践",
+            "思想道德与法治",
+            "护士人文修养",
+            "护理伦理学",
+            "毛泽东思想和中国特色社会主义理论体系概论",
+            "马克思主义基本原理"
+          ]
+        }
+      ],
+      "pass_rate": 0.9,
+      "never_hit": false,
+      "low_hit": false,
+      "insufficient_evidence": false
+    }
+  ],
+  "categories": {
+    "never_hit": [],
+    "low_hit": [
+      "总学分要求"
+    ],
+    "insufficient_evidence": [
+      "总学分要求",
+      "第二课堂成绩单"
+    ]
+  }
+}
