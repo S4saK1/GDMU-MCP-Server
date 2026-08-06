@@ -1,0 +1,21 @@
+{
+  "_comment": "Planner benchmark rule set (Epic 5.4 / ADR-0029). Compact graduation gates incl. one module rule the planner must map (公共卫生).",
+  "credit_requirements": {
+    "total_min": 185.0,
+    "overview": "graduation credits >= 185",
+    "breakdown": {
+      "internship": {
+        "credits": 40,
+        "description": "实习"
+      },
+      "thesis": {
+        "credits": 8,
+        "description": "毕业论文"
+      },
+      "public_health": {
+        "credits": 3,
+        "description": "公共卫生"
+      }
+    }
+  }
+}

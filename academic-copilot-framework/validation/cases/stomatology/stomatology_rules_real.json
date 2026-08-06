@@ -1,0 +1,59 @@
+{
+  "credit_requirements": {
+    "total_min": 0,
+    "overview": "",
+    "breakdown": {}
+  },
+  "cel_rules": [
+    {
+      "expression": "totalCredits >= 221.0",
+      "name": "总学分要求",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "module[\"通识教育课程\"].credits >= 52.0",
+      "name": "通识公共课学分",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "module[\"专业教育课程\"].credits >= 109.0",
+      "name": "专业基础课学分",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "module[\"口腔临床\"].credits >= 45.0",
+      "name": "专业课学分",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "module[\"选修\"].credits >= 10.0",
+      "name": "选修课学分",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "module[\"实习\"].credits >= 42.0",
+      "name": "实习学分",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "module[\"毕业论文\"].credits >= 6.0",
+      "name": "毕业论文学分",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "module[\"军事训练\"].credits >= 2.0",
+      "name": "军事训练学分",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "certificate[\"第二课堂成绩单\"].passed == true",
+      "name": "第二课堂成绩单",
+      "severity": "BLOCKING"
+    },
+    {
+      "expression": "module[\"其他自选选修课程\"].credits >= 2",
+      "name": "艺术类选修学分",
+      "severity": "BLOCKING"
+    }
+  ]
+}

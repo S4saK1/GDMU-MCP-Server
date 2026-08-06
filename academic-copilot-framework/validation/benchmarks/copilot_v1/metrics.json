@@ -1,0 +1,96 @@
+{
+  "benchmark_id": "copilot-v1",
+  "case_count": 10,
+  "cases": [
+    {
+      "id": "copilot_case_01",
+      "intent": "GRADUATION_STATUS",
+      "decision_status": "FAIL",
+      "summary": "当前无法毕业",
+      "evidence_count": 11,
+      "action_count": 0,
+      "response_hash": "bd80b65ceb63d115d332b410d51edee328abdb63605bcf75c5f439f0cb4904e1"
+    },
+    {
+      "id": "copilot_case_02",
+      "intent": "RISK_EXPLANATION",
+      "decision_status": "",
+      "summary": "当前风险等级：高",
+      "evidence_count": 67,
+      "action_count": 0,
+      "response_hash": "e17c73ea7c921262492a0e5c87fcbdec1fdbc1d5bdf068b63f8a47d3dfc9bf59"
+    },
+    {
+      "id": "copilot_case_03",
+      "intent": "WHAT_IF_ANALYSIS",
+      "decision_status": "PASS",
+      "summary": "模拟后状态：PASS，风险：低",
+      "evidence_count": 3,
+      "action_count": 1,
+      "response_hash": "c11c5977e9f35cc415cfe0ea9f6ed7bb9e8369173fcaf6b1f3323c95cca5e15a"
+    },
+    {
+      "id": "copilot_case_04",
+      "intent": "RECOVERY_PLAN",
+      "decision_status": "PASS",
+      "summary": "已找到 1 个补救方案",
+      "evidence_count": 8,
+      "action_count": 4,
+      "response_hash": "789b746a4b8a438adb7789ddd19cf017093f42f2edf235811aa8a9aace964f52"
+    },
+    {
+      "id": "copilot_case_05",
+      "intent": "PROGRESS_SUMMARY",
+      "decision_status": "",
+      "summary": "完成进度 100.0%",
+      "evidence_count": 1,
+      "action_count": 0,
+      "response_hash": "fb955fd5f1a86832aa857214b8a50ebbe9675c80efec43985d504cc0065c0462"
+    },
+    {
+      "id": "copilot_case_06",
+      "intent": "MISSING_REQUIREMENTS",
+      "decision_status": "",
+      "summary": "缺少课程 1 门、要求 1 项",
+      "evidence_count": 1,
+      "action_count": 0,
+      "response_hash": "42709ff80583e356a6aaa0ada9b734b14bfe654a944aadf225c352fc68765d0f"
+    },
+    {
+      "id": "copilot_case_07",
+      "intent": "GRADUATION_STATUS",
+      "decision_status": "PASS",
+      "summary": "当前可以毕业",
+      "evidence_count": 1,
+      "action_count": 0,
+      "response_hash": "77164f54852705322213cd7569e44613db617e22522d95b5e8b1bec44ca3d15f"
+    },
+    {
+      "id": "copilot_case_08",
+      "intent": "RISK_EXPLANATION",
+      "decision_status": "",
+      "summary": "当前风险等级：低",
+      "evidence_count": 1,
+      "action_count": 0,
+      "response_hash": "b22a92d9a12a27f3569b6bca3343c30c70431450e832d49842195a90cbbc02db"
+    },
+    {
+      "id": "copilot_case_09",
+      "intent": "WHAT_IF_ANALYSIS",
+      "decision_status": "FAIL",
+      "summary": "模拟后状态：FAIL，风险：中",
+      "evidence_count": 3,
+      "action_count": 1,
+      "response_hash": "c0d7143b3a66717e2df26d3a761b209449fa66b3a49d408eac19522f908cf57c"
+    },
+    {
+      "id": "copilot_case_10",
+      "intent": "RECOVERY_PLAN",
+      "decision_status": "PASS",
+      "summary": "已找到 1 个补救方案",
+      "evidence_count": 8,
+      "action_count": 4,
+      "response_hash": "7d5423b775f54a7a17564edb6f86084c03a8fbd17acf7d84899e7994ff881a14"
+    }
+  ]
+}

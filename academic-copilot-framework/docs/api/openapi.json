@@ -1,0 +1,710 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ADE API",
+    "version": "1.0.0",
+    "description": "Academic Decision Engine API - deterministic, explainable, replayable."
+  },
+  "paths": {
+    "/session": {
+      "post": {
+        "summary": "session: create_session",
+        "description": "Deterministic academic decision endpoint.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_hash": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "intent": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              },
+              "example": {
+                "student_hash": "nursing_2023_0001",
+                "query": "",
+                "intent": "STATUS",
+                "parameters": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence": {
+                      "type": "array"
+                    },
+                    "actions": {
+                      "type": "array"
+                    },
+                    "hash": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "OK",
+                  "summary": "session created",
+                  "facts": [
+                    "student_hash",
+                    "context_hash"
+                  ],
+                  "evidence": [],
+                  "actions": [],
+                  "hash": "a1b2c3d4..."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid request (session/context mismatch)"
+          },
+          "404": {
+            "description": "student not found"
+          },
+          "409": {
+            "description": "session context mismatch"
+          },
+          "500": {
+            "description": "internal error"
+          }
+        }
+      }
+    },
+    "/session/{session_id}/query": {
+      "post": {
+        "summary": "session: answer_session",
+        "description": "Deterministic academic decision endpoint.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_hash": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "intent": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              },
+              "example": {
+                "student_hash": "nursing_2023_0001",
+                "query": "我能毕业吗？",
+                "intent": "STATUS",
+                "parameters": {
+                  "year": "2026"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence": {
+                      "type": "array"
+                    },
+                    "actions": {
+                      "type": "array"
+                    },
+                    "hash": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "OK",
+                  "summary": "学业状态：当前达标 3/5 项毕业要求",
+                  "facts": [
+                    "total_credits=184.5",
+                    "required=185.0"
+                  ],
+                  "evidence": [
+                    {
+                      "rule": "总学分要求",
+                      "status": "FAIL"
+                    }
+                  ],
+                  "actions": [],
+                  "hash": "e4f5a6b7..."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid request (session/context mismatch)"
+          },
+          "404": {
+            "description": "student not found"
+          },
+          "409": {
+            "description": "session context mismatch"
+          },
+          "500": {
+            "description": "internal error"
+          }
+        }
+      }
+    },
+    "/students/{student_hash}/status": {
+      "get": {
+        "summary": "student: get_student_status",
+        "description": "Deterministic academic decision endpoint.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_hash": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "intent": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              },
+              "example": {
+                "student_hash": "nursing_2023_0001"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence": {
+                      "type": "array"
+                    },
+                    "actions": {
+                      "type": "array"
+                    },
+                    "hash": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "OK",
+                  "summary": "status=AT_RISK",
+                  "facts": [
+                    "completion=76.4%",
+                    "credits=184.5/185.0"
+                  ],
+                  "evidence": [
+                    "总学分要求 FAIL"
+                  ],
+                  "actions": [],
+                  "hash": "b1c2d3e4..."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid request (session/context mismatch)"
+          },
+          "404": {
+            "description": "student not found"
+          },
+          "409": {
+            "description": "session context mismatch"
+          },
+          "500": {
+            "description": "internal error"
+          }
+        }
+      }
+    },
+    "/copilot/query": {
+      "post": {
+        "summary": "copilot: copilot_query",
+        "description": "Deterministic academic decision endpoint.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_hash": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "intent": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              },
+              "example": {
+                "student_hash": "nursing_2023_0001",
+                "query": "我差多少学分毕业？",
+                "intent": "STATUS",
+                "parameters": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence": {
+                      "type": "array"
+                    },
+                    "actions": {
+                      "type": "array"
+                    },
+                    "hash": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "OK",
+                  "summary": "还差 0.5 学分达到总学分要求",
+                  "facts": [
+                    "current=184.5",
+                    "required=185.0",
+                    "gap=0.5"
+                  ],
+                  "evidence": [
+                    {
+                      "rule": "总学分要求",
+                      "actual": 184.5
+                    }
+                  ],
+                  "actions": [],
+                  "hash": "c2d3e4f5..."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid request (session/context mismatch)"
+          },
+          "404": {
+            "description": "student not found"
+          },
+          "409": {
+            "description": "session context mismatch"
+          },
+          "500": {
+            "description": "internal error"
+          }
+        }
+      }
+    },
+    "/students/{student_hash}/plan": {
+      "post": {
+        "summary": "planner: generate_plan",
+        "description": "Deterministic academic decision endpoint.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_hash": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "intent": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              },
+              "example": {
+                "student_hash": "nursing_2023_0002",
+                "query": "帮我制定补修计划",
+                "intent": "PLAN",
+                "parameters": {
+                  "goal": "graduate_2027"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence": {
+                      "type": "array"
+                    },
+                    "actions": {
+                      "type": "array"
+                    },
+                    "hash": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "OK",
+                  "summary": "补修计划：3 个行动",
+                  "facts": [
+                    "missing_credits=12.0"
+                  ],
+                  "evidence": [],
+                  "actions": [
+                    {
+                      "kind": "RETAKE",
+                      "course": "选修课",
+                      "credits": 6.0
+                    },
+                    {
+                      "kind": "ADD",
+                      "course": "毕业实习",
+                      "credits": 40.0
+                    }
+                  ],
+                  "hash": "d3e4f5a6..."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid request (session/context mismatch)"
+          },
+          "404": {
+            "description": "student not found"
+          },
+          "409": {
+            "description": "session context mismatch"
+          },
+          "500": {
+            "description": "internal error"
+          }
+        }
+      }
+    },
+    "/students/{student_hash}/simulate": {
+      "post": {
+        "summary": "simulation: simulate",
+        "description": "Deterministic academic decision endpoint.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_hash": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "intent": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              },
+              "example": {
+                "student_hash": "nursing_2023_0002",
+                "query": "如果我补修内科学，能毕业吗？",
+                "intent": "WHAT_IF",
+                "parameters": {
+                  "operations": [
+                    {
+                      "type": "ADD_COURSE",
+                      "course": "内科护理学",
+                      "credits": 7.5
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence": {
+                      "type": "array"
+                    },
+                    "actions": {
+                      "type": "array"
+                    },
+                    "hash": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "OK",
+                  "summary": "补修后可以毕业",
+                  "facts": [
+                    "before=FAIL",
+                    "after=PASS",
+                    "credits_gain=7.5"
+                  ],
+                  "evidence": [
+                    {
+                      "rule": "专业课学分",
+                      "before": "FAIL",
+                      "after": "PASS"
+                    }
+                  ],
+                  "actions": [],
+                  "hash": "e4f5a6b7..."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid request (session/context mismatch)"
+          },
+          "404": {
+            "description": "student not found"
+          },
+          "409": {
+            "description": "session context mismatch"
+          },
+          "500": {
+            "description": "internal error"
+          }
+        }
+      }
+    },
+    "/notifications": {
+      "post": {
+        "summary": "notification: notify_event",
+        "description": "Deterministic academic decision endpoint.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_hash": {
+                    "type": "string"
+                  },
+                  "query": {
+                    "type": "string"
+                  },
+                  "intent": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "object"
+                  }
+                }
+              },
+              "example": {
+                "student_hash": "nursing_2023_0001",
+                "query": "",
+                "intent": "",
+                "parameters": {
+                  "event": "risk_changed",
+                  "channel": "email"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence": {
+                      "type": "array"
+                    },
+                    "actions": {
+                      "type": "array"
+                    },
+                    "hash": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "OK",
+                  "summary": "notification queued",
+                  "facts": [
+                    "event=risk_changed",
+                    "channel=email"
+                  ],
+                  "evidence": [],
+                  "actions": [],
+                  "hash": "f5a6b7c8..."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid request (session/context mismatch)"
+          },
+          "404": {
+            "description": "student not found"
+          },
+          "409": {
+            "description": "session context mismatch"
+          },
+          "500": {
+            "description": "internal error"
+          }
+        }
+      }
+    }
+  }
+}

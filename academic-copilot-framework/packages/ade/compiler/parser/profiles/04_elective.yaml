@@ -1,0 +1,18 @@
+# Layout: 5-column simple elective course list
+# Used by: English elective table (P30-P32), and potentially other majors
+# Status: ⏳ Parser not yet implemented
+
+name: "5-Column Elective List"
+profile:
+  id: layout_003
+  version: "1.0.0"
+
+match:
+  columns: 5
+  headers:
+    - 序号
+    - 课程名
+
+strategy:
+  parser: simple_list
+  header_rows: 1

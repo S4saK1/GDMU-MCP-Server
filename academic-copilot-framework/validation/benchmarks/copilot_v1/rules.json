@@ -1,0 +1,21 @@
+{
+  "_comment": "Copilot benchmark rule set (Stage 5.5 / ADR-0030). Same compact gates as planner_v1.",
+  "credit_requirements": {
+    "total_min": 185.0,
+    "overview": "graduation credits >= 185",
+    "breakdown": {
+      "internship": {
+        "credits": 40,
+        "description": "实习"
+      },
+      "thesis": {
+        "credits": 8,
+        "description": "毕业论文"
+      },
+      "public_health": {
+        "credits": 3,
+        "description": "公共卫生"
+      }
+    }
+  }
+}

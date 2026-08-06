@@ -1,0 +1,91 @@
+{
+  "_comment": "护理学 2023 版 — 毕业规则（从真实 PDF P11 提取）",
+  "source": "15.护理学——2023级调整.pdf — Page 11",
+  "extracted_at": "2026-08-04",
+
+  "credit_requirements": {
+    "total_min": 185.0,
+    "overview": "至少应修满本专业要求的185学分",
+    "breakdown": {
+      "required_courses": { "credits": 123, "description": "必修课程 123 学分" },
+      "elective_courses": { "credits": 12, "description": "选修课 12 学分（含艺术类课程 2 学分）" },
+      "internship": { "credits": 40, "description": "毕业实习 40 学分" },
+      "thesis": { "credits": 8, "description": "毕业论文 8 学分" },
+      "military_training": { "credits": 2, "description": "军事训练 2 学分" }
+    },
+    "notes": {
+      "art_elective_min": 2,
+      "description": "艺术类选修课程不少于 2 学分"
+    }
+  },
+
+  "direction_requirements": [
+    {
+      "type": "alternative_choice",
+      "name": "专业方向课程",
+      "description": "学生必须选择其中一个方向",
+      "options": [
+        {
+          "name": "重症监护方向",
+          "credits": 4,
+          "total_credits": 189,
+          "courses": ["心电监护", "重症监护学", "急救仪器的使用和维护"],
+          "certificate": "专业方向证书"
+        },
+        {
+          "name": "养老护理与管理方向",
+          "credits": 4,
+          "total_credits": 189,
+          "courses": ["实用老年照护技术", "养老机构服务与管理", "老年护理沟通技能", "老年康复护理"],
+          "certificate": "专业方向证书"
+        }
+      ]
+    }
+  ],
+
+  "special_requirements": [
+    {
+      "type": "pass_condition",
+      "name": "第二课堂成绩单",
+      "required_value": "合格",
+      "description": "第二课堂成绩单合格",
+      "severity": "BLOCKING"
+    },
+    {
+      "type": "credit_constraint",
+      "name": "艺术类选修",
+      "min_credits": 2,
+      "description": "艺术类选修课程不少于 2 学分",
+      "severity": "BLOCKING"
+    }
+  ],
+
+  "module_structure": {
+    "通识公共课": { "type": "required", "credits": 45, "courses": 16, "modules": ["人文素养", "语言工具", "自然科学", "创新创业", "科学素养", "体美劳育"] },
+    "专业基础课": { "type": "required", "credits": 45, "courses": 17, "modules": ["生物医学", "临床医学", "公共卫生", "基础护理"] },
+    "专业课": { "type": "required", "credits": 33, "courses": 13, "modules": ["护理学"] },
+    "指定选修课": { "type": "elective", "credits": 9.5, "courses": 7, "modules": ["科学素质", "护理学"] },
+    "任意选修课": { "type": "elective", "credits": 2.5, "courses": 1, "modules": [] },
+    "毕业实习": { "type": "practice", "credits": 40 },
+    "毕业论文（设计）": { "type": "practice", "credits": 8 },
+    "军事训练": { "type": "practice", "credits": 2 }
+  },
+
+  "degree_requirements": {
+    "degree": "理学学士",
+    "condition": "符合国家教育部和我校有关学位授予规定者，经学校学位评定委员会审核通过"
+  },
+
+  "cel_rules": [
+    "totalCredits >= 185 || totalCredits >= 189",
+    "module[\"通识公共课\"].credits >= 45",
+    "module[\"专业基础课\"].credits >= 45",
+    "module[\"专业课\"].credits >= 33",
+    "module[\"选修课\"].credits >= 12",
+    "module[\"实习\"].credits >= 40",
+    "module[\"毕业论文\"].credits >= 8",
+    "module[\"军事训练\"].credits >= 2",
+    "certificate[\"第二课堂成绩单\"].passed == true",
+    "module[\"艺术类选修\"].credits >= 2"
+  ]
+}

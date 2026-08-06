@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "major": "护理学",
+  "grade": "2023",
+  "description": "Nursing 2023 ontology seed: module-level courses, direction courses, alias/equivalent/dependency/alternative rules.",
+
+  "canonical_extra": [
+    {
+      "name": "毕业实习",
+      "module": "实习",
+      "group": "实践教学",
+      "credits": 40,
+      "source": "training_program.module"
+    },
+    {
+      "name": "毕业论文（设计）",
+      "module": "毕业论文",
+      "group": "实践教学",
+      "credits": 8,
+      "source": "training_program.module"
+    },
+    {
+      "name": "军事训练",
+      "module": "军事训练",
+      "group": "实践教学",
+      "credits": 2,
+      "source": "training_program.module"
+    },
+    {
+      "name": "实用老年照护技术",
+      "module": "专业方向课程",
+      "group": "专业方向课程",
+      "credits": 4,
+      "source": "rule.direction"
+    },
+    {
+      "name": "心电监护",
+      "module": "专业方向课程",
+      "group": "专业方向课程",
+      "credits": 2,
+      "source": "rule.direction"
+    },
+    {
+      "name": "第二课堂成绩单",
+      "module": "special",
+      "group": "special",
+      "credits": 0,
+      "source": "training_program.special_requirement"
+    }
+  ],
+
+  "aliases": [
+    {
+      "alias": "艺术鉴赏",
+      "canonical_course": "其他自选选修课程",
+      "confidence": 0.85,
+      "source": "manual",
+      "reason": "艺术类选修课程归入自选选修课"
+    },
+    {
+      "alias": "音乐欣赏",
+      "canonical_course": "其他自选选修课程",
+      "confidence": 0.85,
+      "source": "manual",
+      "reason": "艺术类选修课程归入自选选修课"
+    },
+    {
+      "alias": "文献检索",
+      "canonical_course": "护理研究",
+      "confidence": 0.7,
+      "source": "manual",
+      "reason": "护理科研方法课，文献检索为研究方法组成部分"
+    },
+    {
+      "alias": "护理礼仪",
+      "canonical_course": "护士人文修养",
+      "confidence": 0.65,
+      "source": "manual",
+      "reason": "护理人文素养类课程"
+    }
+  ],
+
+  "equivalents": [
+    {
+      "course_a": "医学统计学",
+      "course_b": "卫生统计学(Ⅰ)",
+      "confidence": 0.8,
+      "source": "manual",
+      "reason": "医学统计课程的不同命名"
+    },
+    {
+      "course_a": "护理科研设计",
+      "course_b": "护理研究",
+      "confidence": 0.85,
+      "source": "manual",
+      "reason": "护理科研方法课程的不同命名"
+    },
+    {
+      "course_a": "循证护理",
+      "course_b": "护理研究",
+      "confidence": 0.7,
+      "source": "manual",
+      "reason": "循证护理为护理研究方法应用课程"
+    }
+  ],
+
+  "dependencies": [
+    {
+      "course": "内科护理学",
+      "prerequisite": "基础护理学(Ⅰ)",
+      "requirement": "must_pass",
+      "confidence": 0.9,
+      "source": "manual",
+      "reason": "专业基础课先修"
+    },
+    {
+      "course": "外科护理学",
+      "prerequisite": "基础护理学(Ⅰ)",
+      "requirement": "must_pass",
+      "confidence": 0.9,
+      "source": "manual",
+      "reason": "专业基础课先修"
+    },
+    {
+      "course": "急危重症护理学",
+      "prerequisite": "内科护理学",
+      "requirement": "must_pass",
+      "confidence": 0.85,
+      "source": "manual",
+      "reason": "危重症护理需先修内科护理学"
+    },
+    {
+      "course": "急危重症护理学",
+      "prerequisite": "外科护理学",
+      "requirement": "must_pass",
+      "confidence": 0.85,
+      "source": "manual",
+      "reason": "危重症护理需先修外科护理学"
+    },
+    {
+      "course": "毕业实习",
+      "prerequisite": "内科护理学",
+      "requirement": "must_pass",
+      "confidence": 0.9,
+      "source": "manual",
+      "reason": "实习前需完成核心专业课"
+    },
+    {
+      "course": "毕业实习",
+      "prerequisite": "外科护理学",
+      "requirement": "must_pass",
+      "confidence": 0.9,
+      "source": "manual",
+      "reason": "实习前需完成核心专业课"
+    },
+    {
+      "course": "护理研究",
+      "prerequisite": "卫生统计学(Ⅰ)",
+      "requirement": "must_pass",
+      "confidence": 0.8,
+      "source": "manual",
+      "reason": "科研方法课需先修统计学"
+    }
+  ],
+
+  "alternatives": [
+    {
+      "course": "康复护理学",
+      "alternative": "老年康复护理",
+      "credits_treatment": "use_original",
+      "confidence": 0.7,
+      "source": "manual",
+      "reason": "老年康复方向课程替代康复护理学"
+    }
+  ]
+}

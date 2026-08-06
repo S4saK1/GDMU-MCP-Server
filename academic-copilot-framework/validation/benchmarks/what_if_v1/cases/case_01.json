@@ -1,0 +1,90 @@
+{
+  "id": "what_if_case_01",
+  "name": "missing course -> add -> pass",
+  "description": "Before FAIL (183 credits); ADD 医学统计学 2 credits -> 185 -> PASS.",
+  "transcript": {
+    "student_id": "S2023001",
+    "courses": [
+      {
+        "course_name": "毕业实习",
+        "credits": 40.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "毕业论文（设计）",
+        "credits": 8.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课A",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课B",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课C",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课D",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课E",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课F",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课G",
+        "credits": 15.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      }
+    ]
+  },
+  "scenario": {
+    "description": "Before FAIL (183 credits); ADD 医学统计学 2 credits -> 185 -> PASS.",
+    "operations": [
+      {
+        "type": "ADD_COURSE",
+        "course": "医学统计学",
+        "credits": 2.0,
+        "grade": 80.0
+      }
+    ]
+  },
+  "expect": {
+    "status_change": [
+      "FAIL",
+      "PASS"
+    ]
+  }
+}

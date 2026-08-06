@@ -1,0 +1,51 @@
+{
+  "id": "product_case_03",
+  "name": "risk explanation -> high",
+  "description": "Sparse transcript; risk explanation returns evidence.",
+  "major": "护理学",
+  "grade": "2023",
+  "transcript": {
+    "student_id": "S2023001",
+    "courses": [
+      {
+        "course_name": "公共基础课A",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课B",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课C",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课D",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      }
+    ]
+  },
+  "flow": {
+    "type": "query",
+    "text": "为什么风险高？",
+    "intent": "RISK_EXPLANATION",
+    "parameters": {}
+  },
+  "expect": {
+    "intent": "RISK_EXPLANATION",
+    "facts_min": 3,
+    "evidence_min": 3
+  }
+}

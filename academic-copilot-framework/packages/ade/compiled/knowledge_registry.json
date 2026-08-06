@@ -1,0 +1,422 @@
+{
+  "registry_version": "1.0",
+  "compiler": {
+    "version": "0.1.0",
+    "schema_version": "1.0"
+  },
+  "build": {
+    "date": "2026-08-04",
+    "total_programs": 38,
+    "summary": {
+      "ready_for_audit": 4,
+      "validated_with_warning": 20,
+      "compiled_pending_review": 11,
+      "failed": 0,
+      "duplicates_deduped": 3
+    }
+  },
+  "programs": [
+    {
+      "program_id": "nursing_2023",
+      "major": "护理学",
+      "grade": "2023",
+      "status": "READY_FOR_AUDIT",
+      "training_program": {
+        "path": "data/plans/gdmru/护理学_2023_v1.json",
+        "sha256": "0c7b63871b74"
+      },
+      "validation": {
+        "status": "PASS",
+        "warnings": ["V0352"]
+      },
+      "compiler_build": {
+        "profile": "layout_001",
+        "profile_version": "1.0.0"
+      }
+    },
+    {
+      "program_id": "health_insurance_2023",
+      "major": "医疗保险",
+      "grade": "2023",
+      "status": "READY_FOR_AUDIT",
+      "training_program": {
+        "path": "data/plans/gdmru/护理学_2023_v1.json",
+        "sha256": "d6d9632c518d"
+      },
+      "validation": {
+        "status": "PASS",
+        "warnings": ["V0351", "V0352"]
+      },
+      "compiler_build": {
+        "profile": "layout_001",
+        "profile_version": "1.0.0"
+      }
+    },
+    {
+      "program_id": "health_inspection_2023",
+      "major": "卫生检验与检疫",
+      "grade": "2023",
+      "status": "READY_FOR_AUDIT",
+      "training_program": {
+        "path": "data/plans/gdmru/护理学_2023_v1.json",
+        "sha256": "5ffce625c763"
+      },
+      "validation": {
+        "status": "PASS",
+        "warnings": ["V0352"]
+      },
+      "compiler_build": {
+        "profile": "layout_001",
+        "profile_version": "1.0.0"
+      }
+    },
+    {
+      "program_id": "rehab_physical_2023",
+      "major": "康复物理治疗",
+      "grade": "2023",
+      "status": "READY_FOR_AUDIT",
+      "training_program": {
+        "path": "data/plans/gdmru/护理学_2023_v1.json",
+        "sha256": "35cd84ffaee3"
+      },
+      "validation": {
+        "status": "PASS",
+        "warnings": ["V0351", "V0352"]
+      },
+      "compiler_build": {
+        "profile": "layout_001",
+        "profile_version": "1.0.0"
+      }
+    },
+    {
+      "program_id": "clinical_medicine_2023",
+      "major": "临床医学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301"]
+      },
+      "compiler_build": {
+        "profile": "layout_004",
+        "profile_version": "1.0.0"
+      }
+    },
+    {
+      "program_id": "english_2023",
+      "major": "英语",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301"]
+      },
+      "compiler_build": {
+        "profile": "layout_002",
+        "profile_version": "1.0.0"
+      }
+    },
+    {
+      "program_id": "anesthesiology_2023",
+      "major": "麻醉学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301"]
+      }
+    },
+    {
+      "program_id": "medical_imaging_2023",
+      "major": "医学影像学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301"]
+      }
+    },
+    {
+      "program_id": "pediatrics_2023",
+      "major": "儿科学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301"]
+      }
+    },
+    {
+      "program_id": "preventive_med_2023",
+      "major": "预防医学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "forensic_med_2023",
+      "major": "法医学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "pharmacy_2023",
+      "major": "药学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "pharmacology_2023",
+      "major": "临床药学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "drug_analysis_2023",
+      "major": "药物分析",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "lab_medicine_2023",
+      "major": "医学检验技术",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "med_experiment_2023",
+      "major": "医学实验技术",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "tcm_pharmacy_2023",
+      "major": "中药学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "tcm_drug_2023",
+      "major": "中药制药",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "rehab_therapy_2023",
+      "major": "康复治疗学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301"]
+      }
+    },
+    {
+      "program_id": "applied_psychology_2023",
+      "major": "应用心理学",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "smart_med_eng_2023",
+      "major": "智能医学工程",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "biomed_eng_2023",
+      "major": "生物医学工程",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "biotech_2023",
+      "major": "生物技术",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "info_resource_2023",
+      "major": "信息资源管理",
+      "grade": "2023",
+      "status": "VALIDATED_WITH_WARNING",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "V0352"]
+      }
+    },
+    {
+      "program_id": "stomatology_2023",
+      "major": "口腔医学",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P1",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "optometry_2023",
+      "major": "眼视光学",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P1",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "midwifery_2023",
+      "major": "助产学",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P1",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "stomato_tech_2023",
+      "major": "口腔医学技术",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P1",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "info_management_2023",
+      "major": "信息管理与信息系统",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P2",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "health_service_2023",
+      "major": "健康服务与管理",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P2",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "public_admin_2023",
+      "major": "公共事业管理",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P2",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "big_data_2023",
+      "major": "数据科学与大数据技术",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P2",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "social_work_2023",
+      "major": "社会工作",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P3",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "cosmetics_sci_2023",
+      "major": "化妆品科学与技术",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P3",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    },
+    {
+      "program_id": "biostatistics_2023",
+      "major": "生物统计学",
+      "grade": "2023",
+      "status": "COMPILED_PENDING_REVIEW",
+      "priority": "P3",
+      "validation": {
+        "status": "WARNING",
+        "warnings": ["V0301", "ZERO_COURSES"]
+      }
+    }
+  ],
+  "_note": "registry renamed from tier format (5_ready/23_validated/11_compiled_pending) to Manifest format per M4.0 audit. All count-prefixed directory names replaced with stable status labels: READY_FOR_AUDIT, VALIDATED_WITH_WARNING, COMPILED_PENDING_REVIEW."
+}

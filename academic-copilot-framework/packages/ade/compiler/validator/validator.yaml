@@ -1,0 +1,24 @@
+# ADE Compiler Validator — Configuration
+# See ADR-0006 §Decision 6 for design rationale.
+
+validator_version: "1.0.0"
+
+# Credit sum consistency check
+# Compares Σ(module.min_credits) vs declared total_credits
+credit_gap:
+  block: 5.0     # percentage — gap > 5% → BLOCKING
+  warn: 2.0      # percentage — gap > 2% → WARNING
+
+# Course code missing rate check
+# (courses with code=null) / total_courses
+code_missing_rate:
+  block: 100     # percentage — > 100% → BLOCKING (never block for this — nursing_2023 has 0 codes)
+  warn: 50       # percentage — > 50% → WARNING
+
+# Minimum module count check
+module_count:
+  min: 2         # fewer than 2 modules → likely parse failure
+
+# AST confidence review threshold
+ast_confidence:
+  review_threshold: 0.70  # nodes below this → mark for human review

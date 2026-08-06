@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="360" font-family="monospace">
+<text x="20" y="30" font-size="18" font-weight="bold">Evidence Chain (five layers)</text>
+<g font-size="13">
+  <rect x="240" y="60" width="220" height="40" rx="6" fill="#fdeef2" stroke="#d6336c"/>
+  <text x="260" y="86">Rule (实习学分)</text>
+  <line x1="350" y1="100" x2="350" y2="130" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="240" y="130" width="220" height="40" rx="6" fill="#fdf6ec" stroke="#d98324"/>
+  <text x="260" y="156">Requirement (实习 >= 40)</text>
+  <line x1="350" y1="170" x2="350" y2="200" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="240" y="200" width="220" height="40" rx="6" fill="#eefaf3" stroke="#2f9e63"/>
+  <text x="260" y="226">Matched Course (毕业实习)</text>
+  <line x1="350" y1="240" x2="350" y2="270" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="240" y="270" width="220" height="40" rx="6" fill="#eef6fd" stroke="#1b7bc7"/>
+  <text x="260" y="296">Evidence (40.0 credits)</text>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#333"/></marker></defs>
+</svg>

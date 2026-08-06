@@ -1,0 +1,95 @@
+{
+  "id": "what_if_case_05",
+  "name": "remove thesis -> fail",
+  "description": "Before PASS; REMOVE 毕业论文（设计） -> thesis module 0 -> FAIL.",
+  "transcript": {
+    "student_id": "S2023001",
+    "courses": [
+      {
+        "course_name": "毕业实习",
+        "credits": 40.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "毕业论文（设计）",
+        "credits": 8.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课A",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课B",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课C",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课D",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课E",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课F",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课G",
+        "credits": 15.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课H",
+        "credits": 15.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      }
+    ]
+  },
+  "scenario": {
+    "description": "Before PASS; REMOVE 毕业论文（设计） -> thesis module 0 -> FAIL.",
+    "operations": [
+      {
+        "type": "REMOVE_COURSE",
+        "course": "毕业论文（设计）"
+      }
+    ]
+  },
+  "expect": {
+    "status_change": [
+      "PASS",
+      "FAIL"
+    ]
+  }
+}

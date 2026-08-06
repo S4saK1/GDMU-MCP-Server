@@ -1,0 +1,1 @@
+"""Validation pipeline unit and integration tests — isolated from core tests."""

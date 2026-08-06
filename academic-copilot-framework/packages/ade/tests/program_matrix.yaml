@@ -1,0 +1,37 @@
+# Multi-Program Test Matrix
+# 
+# CI runs: ade compile --all --ci
+# Expected: all programs PASS with matching course counts.
+#
+# To add a new program:
+#   1. Place PDF in data/source/{name}/2023.pdf
+#   2. Add entry below with expected course count
+#   3. Run ade compile --all to verify
+
+programs:
+  - name: nursing
+    year: 2023
+    source: packages/ade/data/source/nursing/2023.pdf
+    output: packages/ade/data/programs/nursing_2023/training_program.json
+    golden: packages/ade/tests/golden/nursing_2023_training_program.json
+    expected_courses: 59
+    notes: "M1 M2 passed — 5/5 acceptance"
+    status: COMPLETE
+
+  - name: english
+    year: 2023
+    source: packages/ade/data/source/english/2023.pdf
+    output: packages/ade/data/programs/english_2023/training_program.json
+    golden: packages/ade/tests/golden/english_2023_training_program.json
+    expected_courses: null        # Updated after first compile
+    notes: "User's own major — second program target"
+    status: PENDING
+
+  - name: clinical
+    year: 2023
+    source: packages/ade/data/source/clinical/2023.pdf
+    output: packages/ade/data/programs/clinical_2023/training_program.json
+    golden: packages/ade/tests/golden/clinical_2023_training_program.json
+    expected_courses: null        # Updated after first compile
+    notes: "Stress test: 5-year, internship, complex credit structure"
+    status: PENDING

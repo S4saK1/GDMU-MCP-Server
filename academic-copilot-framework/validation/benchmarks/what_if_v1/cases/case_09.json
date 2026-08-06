@@ -1,0 +1,101 @@
+{
+  "id": "what_if_case_09",
+  "name": "mixed remove + add keeps fail",
+  "description": "Before PASS; REMOVE 毕业实习 + ADD 30 credits -> internship broken -> FAIL.",
+  "transcript": {
+    "student_id": "S2023001",
+    "courses": [
+      {
+        "course_name": "毕业实习",
+        "credits": 40.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "毕业论文（设计）",
+        "credits": 8.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课A",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课B",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课C",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课D",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课E",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课F",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课G",
+        "credits": 15.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课H",
+        "credits": 15.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      }
+    ]
+  },
+  "scenario": {
+    "description": "Before PASS; REMOVE 毕业实习 + ADD 30 credits -> internship broken -> FAIL.",
+    "operations": [
+      {
+        "type": "REMOVE_COURSE",
+        "course": "毕业实习"
+      },
+      {
+        "type": "ADD_COURSE",
+        "course": "医学统计学",
+        "credits": 30.0,
+        "grade": 80.0
+      }
+    ]
+  },
+  "expect": {
+    "status_change": [
+      "PASS",
+      "FAIL"
+    ]
+  }
+}

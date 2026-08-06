@@ -1,0 +1,17 @@
+{
+  "_comment": "What-if benchmark rule set (Epic 5.3 / ADR-0028). Compact graduation gates for deterministic simulation replay.",
+  "credit_requirements": {
+    "total_min": 185.0,
+    "overview": "graduation credits >= 185",
+    "breakdown": {
+      "internship": {
+        "credits": 40,
+        "description": "实习"
+      },
+      "thesis": {
+        "credits": 8,
+        "description": "毕业论文"
+      }
+    }
+  }
+}

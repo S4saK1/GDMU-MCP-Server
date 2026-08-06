@@ -1,0 +1,27 @@
+# Layout: Multi-section 18-column + 5-column elective (English major variant)
+# Used by: 英语 2023
+# Status: ⚠ Partial — continuation pages need force_classify, elective table needs parser
+
+name: "English Multi-Section + Elective"
+profile:
+  id: layout_002
+  version: "1.0.0"
+
+match:
+  columns: 18
+  headers:
+    - 课程名称
+    - 学分
+
+strategy:
+  parser: multi_section
+  header_rows: 3
+  continuation_pages: true
+  continuation:
+    inherit_schema: true
+    force_course_after_header: true
+    stop_on_summary: true
+    stop_on_note: true
+    stop_on_empty_count: 5
+  fallback_profiles:
+    - layout_003   # Try 5-column elective layout if 18-column fails

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use ADE in your research, please cite it as follows."
+title: "ADE: A Deterministic Academic Decision Engine with Explainable Evidence Chains"
+abstract: >-
+  A deterministic graduation audit, risk analysis, recovery planning,
+  and what-if simulation engine with an Academic Matcher, immutable
+  AuditSnapshots, and replayable evidence chains.
+type: software
+authors:
+  - name: "ADE Project Contributors"
+    affiliation: "Guangdong Medical University"
+    orcid: ""
+date-released: "2026-08-06"
+version: "1.0.0-rc1"
+license: MIT
+keywords:
+  - academic-decision-engine
+  - graduation-audit
+  - evidence-chain
+  - deterministic-computing
+  - what-if-simulation
+repository-code: "https://github.com/S4saK1/GDMU-MCP-Server"
+preferred-citation:
+  type: article
+  title: "ADE: A Deterministic Academic Decision Engine with Explainable Evidence Chains"
+  authors:
+    - name: "ADE Project Contributors"
+  year: 2026
+  journal: "Technical Report"

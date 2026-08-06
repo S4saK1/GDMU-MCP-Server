@@ -1,0 +1,52 @@
+{
+  "id": "copilot_case_01",
+  "name": "graduation query -> FAIL",
+  "description": "Sparse transcript; graduation status query returns FAIL with evidence.",
+  "major": "护理学",
+  "grade": "2023",
+  "transcript": {
+    "student_id": "S2023001",
+    "courses": [
+      {
+        "course_name": "公共基础课A",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课B",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课C",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      },
+      {
+        "course_name": "公共基础课D",
+        "credits": 20.0,
+        "grade": 85.0,
+        "is_passed": true,
+        "course_type": "必修"
+      }
+    ]
+  },
+  "query": {
+    "text": "还能毕业吗？",
+    "intent": "GRADUATION_STATUS",
+    "parameters": {}
+  },
+  "expect": {
+    "intent": "GRADUATION_STATUS",
+    "decision_status": "FAIL",
+    "evidence_min": 3,
+    "facts_min": 2,
+    "summary_contains": "无法毕业"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "node_type": "document",
+  "school_name": "广东医科大学",
+  "college_name": "护理学院",
+  "major_name": "护理学",
+  "grade": "2023",
+  "parser_confidence": 0.95,
+  "source_location": { "page": 1, "line_start": 1, "line_end": 3 },
+  "raw_text": "广东医科大学 2023 版护理学专业本科培养方案",
+  "meta": {
+    "total_credits_declared": 170.0,
+    "edu_length_declared": 4,
+    "degree_declared": "理学学士"
+  },
+  "children": [
+    {
+      "node_type": "meta_section",
+      "raw_text": "学制：四年  总学分：170  学位：理学学士",
+      "parser_confidence": 0.98,
+      "source_location": { "page": 1, "line_start": 5, "line_end": 5 },
+      "total_credits": 170.0,
+      "edu_length": 4,
+      "degree": "理学学士"
+    },
+    {
+      "node_type": "module_group",
+      "group_name": "通识教育课程",
+      "raw_text": "一、通识教育课程",
+      "parser_confidence": 0.95,
+      "source_location": { "page": 2, "line_start": 1, "line_end": 1 },
+      "children": [
+        {
+          "node_type": "module_section",
+          "module_name": "公共必修",
+          "module_type": "required",
+          "min_credits": 40.0,
+          "raw_text": "（一）公共必修课程  最低要求：40 学分",
+          "parser_confidence": 0.93,
+          "source_location": { "page": 2, "line_start": 3, "line_end": 3 },
+          "children": [
+            {
+              "node_type": "course_entry",
+              "course_name": "高等数学A",
+              "course_code": "MATH1001",
+              "code_status": "confirmed",
+              "credits": 4.0,
+              "exam_type": "考试",
+              "recommended_semester": 1,
+              "parser_confidence": 0.98,
+              "source_location": { "page": 2, "line_start": 5, "line_end": 5 },
+              "raw_text": "MATH1001  高等数学A  4  考试  第1学期"
+            },
+            {
+              "node_type": "course_entry",
+              "course_name": "大学英语I",
+              "course_code": "ENG1001",
+              "code_status": "confirmed",
+              "credits": 3.0,
+              "exam_type": "考试",
+              "recommended_semester": 1,
+              "parser_confidence": 0.98,
+              "source_location": { "page": 2, "line_start": 6, "line_end": 6 },
+              "raw_text": "ENG1001  大学英语I  3  考试  第1学期"
+            },
+            {
+              "node_type": "course_entry",
+              "course_name": "马克思主义基本原理",
+              "course_code": "POL1001",
+              "code_status": "confirmed",
+              "credits": 3.0,
+              "exam_type": "考试",
+              "recommended_semester": 2,
+              "parser_confidence": 0.98,
+              "source_location": { "page": 2, "line_start": 8, "line_end": 8 },
+              "raw_text": "POL1001  马克思主义基本原理  3  考试  第2学期"
+            }
+          ]
+        },
+        {
+          "node_type": "module_section",
+          "module_name": "公共选修",
+          "module_type": "elective",
+          "min_credits": 8.0,
+          "raw_text": "（二）公共选修课程  最低要求：8 学分",
+          "parser_confidence": 0.93,
+          "source_location": { "page": 3, "line_start": 1, "line_end": 1 },
+          "children": [
+            {
+              "node_type": "course_entry",
+              "course_name": "艺术鉴赏",
+              "course_code": "ART1001",
+              "code_status": "confirmed",
+              "credits": 2.0,
+              "exam_type": "考查",
+              "recommended_semester": 2,
+              "parser_confidence": 0.97,
+              "source_location": { "page": 3, "line_start": 3, "line_end": 3 },
+              "raw_text": "ART1001  艺术鉴赏  2  考查  第2学期"
+            },
+            {
+              "node_type": "course_entry",
+              "course_name": "大学生心理健康",
+              "course_code": "PSY1001",
+              "code_status": "confirmed",
+              "credits": 2.0,
+              "exam_type": "考查",
+              "recommended_semester": 1,
+              "parser_confidence": 0.97,
+              "source_location": { "page": 3, "line_start": 4, "line_end": 4 },
+              "raw_text": "PSY1001  大学生心理健康  2  考查  第1学期"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "node_type": "module_group",
+      "group_name": "专业教育课程",
+      "raw_text": "二、专业教育课程",
+      "parser_confidence": 0.95,
+      "source_location": { "page": 5, "line_start": 1, "line_end": 1 },
+      "children": [
+        {
+          "node_type": "module_section",
+          "module_name": "专业核心",
+          "module_type": "required",
+          "min_credits": 80.0,
+          "raw_text": "（一）专业核心课程  最低要求：80 学分",
+          "parser_confidence": 0.93,
+          "source_location": { "page": 5, "line_start": 3, "line_end": 3 },
+          "children": [
+            {
+              "node_type": "course_entry",
+              "course_name": "护理学基础",
+              "course_code": "NUR2001",
+              "code_status": "confirmed",
+              "credits": 8.0,
+              "exam_type": "考试",
+              "recommended_semester": 3,
+              "parser_confidence": 0.98,
+              "source_location": { "page": 5, "line_start": 5, "line_end": 5 },
+              "raw_text": "NUR2001  护理学基础  8  考试  第3学期"
+            },
+            {
+              "node_type": "course_entry",
+              "course_name": "内科护理学",
+              "course_code": "NUR3001",
+              "code_status": "confirmed",
+              "credits": 6.0,
+              "exam_type": "考试",
+              "recommended_semester": 5,
+              "parser_confidence": 0.98,
+              "source_location": { "page": 5, "line_start": 6, "line_end": 6 },
+              "raw_text": "NUR3001  内科护理学  6  考试  第5学期"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "node_type": "module_group",
+      "group_name": "实践教学",
+      "raw_text": "三、实践教学",
+      "parser_confidence": 0.95,
+      "source_location": { "page": 10, "line_start": 1, "line_end": 1 },
+      "children": [
+        {
+          "node_type": "module_section",
+          "module_name": "毕业实习",
+          "module_type": "practice",
+          "min_credits": 20.0,
+          "raw_text": "毕业实习  最低要求：20 学分",
+          "parser_confidence": 0.95,
+          "source_location": { "page": 10, "line_start": 3, "line_end": 3 },
+          "children": [
+            {
+              "node_type": "course_entry",
+              "course_name": "临床护理实习",
+              "course_code": "NUR4001",
+              "code_status": "confirmed",
+              "credits": 20.0,
+              "exam_type": "考查",
+              "recommended_semester": 8,
+              "parser_confidence": 0.98,
+              "source_location": { "page": 10, "line_start": 5, "line_end": 5 },
+              "raw_text": "NUR4001  临床护理实习  20  考查  第8学期"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "node_type": "special_requirement",
+      "req_name": "大学英语四级",
+      "req_detail": "CET-4 成绩 ≥ 425 分",
+      "raw_text": "毕业要求：大学英语四级成绩 ≥ 425 分",
+      "parser_confidence": 0.92,
+      "source_location": { "page": 12, "line_start": 5, "line_end": 5 }
+    },
+    {
+      "node_type": "special_requirement",
+      "req_name": "毕业论文",
+      "req_detail": "毕业论文通过答辩",
+      "raw_text": "毕业要求：完成毕业论文并通过答辩",
+      "parser_confidence": 0.95,
+      "source_location": { "page": 12, "line_start": 6, "line_end": 6 }
+    }
+  ]
+}

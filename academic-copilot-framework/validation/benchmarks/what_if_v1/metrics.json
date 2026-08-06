@@ -1,0 +1,129 @@
+{
+  "benchmark_id": "what-if-v1",
+  "case_count": 10,
+  "passed": 4,
+  "failed": 6,
+  "cases": [
+    {
+      "id": "33fe0b82e68c",
+      "status_change": [
+        "FAIL",
+        "PASS"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "46076e8bbdee2320ac25dcadf08fabb9d91dd1df9369de2044c9b894db33dac8"
+    },
+    {
+      "id": "80cd3eb2450a",
+      "status_change": [
+        "PASS",
+        "FAIL"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "32453abefbf1541b9e42eb0779199e0f1b17181fa222eab1974a86d2e4c15fde"
+    },
+    {
+      "id": "0508b7e4ed33",
+      "status_change": [
+        "FAIL",
+        "PASS"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "29f6e1a789dc8d97ec561b99b2e5c6c2e03da1238b062aa1ab85a7b94ddec172"
+    },
+    {
+      "id": "9743637ce7c7",
+      "status_change": [
+        "PASS",
+        "FAIL"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "2db7a0075251a6a0755092893c0055d05c4c66f258a8f205b7ce59dbe746b70b"
+    },
+    {
+      "id": "ab8a8854c493",
+      "status_change": [
+        "PASS",
+        "FAIL"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "dab46d1089c3d4fc8b16f28a5af53ea8be9afb202f83dc608e4d354eea0c6d71"
+    },
+    {
+      "id": "6b95e5a55c2c",
+      "status_change": [
+        "FAIL",
+        "PASS"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "7e088cb8cf29971ca0865e2b1286c6ef2a6af63d64cf7103ae616f9af2afd839"
+    },
+    {
+      "id": "090d49b27880",
+      "status_change": [
+        "PASS",
+        "FAIL"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "3aff961f8d43af6560825ec0a04bc5a3f29c7b1a92bf1916b546766d56bde0ca"
+    },
+    {
+      "id": "8b19dc3ca266",
+      "status_change": [
+        "FAIL",
+        "FAIL"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "10acae99bd3b3c66fc5e0ac06b00d663f5a554c92918cb54ee82c61fff4df1ed"
+    },
+    {
+      "id": "2a49692a544c",
+      "status_change": [
+        "PASS",
+        "FAIL"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "ae4cf88da837be8a8f4351e38944661803820837789283d176405fa07cd1ac28"
+    },
+    {
+      "id": "2ffeecb54156",
+      "status_change": [
+        "FAIL",
+        "PASS"
+      ],
+      "risk_change": [
+        "HIGH",
+        "HIGH"
+      ],
+      "simulation_hash": "2591d2329dc8db679b9ac3bb79f53f16279b3950b5cd6fbc3b8124fbe77c5a55"
+    }
+  ],
+  "replay_hash": "ce6478a0b23bad969f9be71fc4a9d31750347cff03189fbaff3a2d55aed9f734"
+}

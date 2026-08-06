@@ -1,0 +1,1 @@
+"""Transcript Adapter — convert raw student transcript data to ADE TranscriptSnapshot."""

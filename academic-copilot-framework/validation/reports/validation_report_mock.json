@@ -1,0 +1,661 @@
+{
+  "title": "ADE Validation Report — 护理学 2023 (Comparison-Only Mode)",
+  "generated_at": "2026-08-05T15:36:03.565858",
+  "version": "1.0.0",
+  "metrics": {
+    "total_cases": 5,
+    "overall_matches": 5,
+    "overall_mismatches": 0,
+    "overall_accuracy": 1.0,
+    "total_rule_comparisons": 50,
+    "matched_rules": 50,
+    "mismatched_rules": 0,
+    "rule_accuracy": 1.0,
+    "confusion_matrix": {
+      "true_positive": 2,
+      "true_negative": 3,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "per_case": [
+      {
+        "case_id": "nursing_case_001",
+        "student_id": "NUR2023001",
+        "overall_match": true,
+        "ade_overall": "PASS",
+        "manual_overall": "PASS",
+        "description": "完美通过案例：所有毕业要求均满足，含重症监护方向，总学分189",
+        "total_rules": 10,
+        "matched_rules": 10,
+        "mismatched_rules": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "rule_comparisons": [
+          {
+            "rule_name": "专业基础课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 45.0,
+            "notes": "专业基础课学分充足"
+          },
+          {
+            "rule_name": "专业课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 39.5,
+            "notes": "护理专业课学分充足"
+          },
+          {
+            "rule_name": "军事训练学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 2.0,
+            "notes": "军事训练2学分"
+          },
+          {
+            "rule_name": "实习学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 40.0,
+            "notes": "毕业实习40学分"
+          },
+          {
+            "rule_name": "总学分要求",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 189.0,
+            "notes": "总学分189≥185(189)，含重症监护方向4学分"
+          },
+          {
+            "rule_name": "毕业论文学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 8.0,
+            "notes": "毕业论文8学分"
+          },
+          {
+            "rule_name": "第二课堂成绩单",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": null,
+            "notes": "第二课堂合格"
+          },
+          {
+            "rule_name": "艺术类选修学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 4.0,
+            "notes": "艺术类选修4≥2"
+          },
+          {
+            "rule_name": "选修课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 14.5,
+            "notes": "选修课14.5≥12"
+          },
+          {
+            "rule_name": "通识公共课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 45.0,
+            "notes": "通识课程学分充足"
+          }
+        ],
+        "compared_at": "2026-08-05T15:36:03.565676"
+      },
+      {
+        "case_id": "nursing_case_002",
+        "student_id": "NUR2023002",
+        "overall_match": true,
+        "ade_overall": "FAIL",
+        "manual_overall": "FAIL",
+        "description": "学分不足案例：总学分仅175(缺10学分)，缺少毕业实习和方向课，应判定为FAIL",
+        "total_rules": 10,
+        "matched_rules": 10,
+        "mismatched_rules": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "rule_comparisons": [
+          {
+            "rule_name": "专业基础课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 45.0,
+            "notes": "专业基础课学分达标"
+          },
+          {
+            "rule_name": "专业课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 39.5,
+            "notes": "护理专业课完整"
+          },
+          {
+            "rule_name": "军事训练学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 2.0,
+            "notes": "军事训练已完成"
+          },
+          {
+            "rule_name": "实习学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 0.0,
+            "notes": "未修毕业实习"
+          },
+          {
+            "rule_name": "总学分要求",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 135.0,
+            "notes": "总学分仅135，远低于185要求，缺少毕业实习40分、毕业论文8分、方向课4分、选修课不足"
+          },
+          {
+            "rule_name": "毕业论文学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 0.0,
+            "notes": "未完成毕业论文"
+          },
+          {
+            "rule_name": "第二课堂成绩单",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": null,
+            "notes": "第二课堂未完成"
+          },
+          {
+            "rule_name": "艺术类选修学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 2.0,
+            "notes": "艺术类选修2学分刚好达标"
+          },
+          {
+            "rule_name": "选修课学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 2.0,
+            "notes": "选修课仅2学分，不足12学分要求"
+          },
+          {
+            "rule_name": "通识公共课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 45.0,
+            "notes": "通识课程基本完整"
+          }
+        ],
+        "compared_at": "2026-08-05T15:36:03.565728"
+      },
+      {
+        "case_id": "nursing_case_003",
+        "student_id": "NUR2023003",
+        "overall_match": true,
+        "ade_overall": "FAIL",
+        "manual_overall": "FAIL",
+        "description": "模块学分不足案例：专业课学分严重不足(部分核心课程挂科)，应判定为FAIL",
+        "total_rules": 10,
+        "matched_rules": 10,
+        "mismatched_rules": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "rule_comparisons": [
+          {
+            "rule_name": "专业基础课学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 24.5,
+            "notes": "人体解剖(5.5)、生理学(3.5)、药理学(4)挂科，专业基础有效学分约24.5＜45"
+          },
+          {
+            "rule_name": "专业课学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 12.0,
+            "notes": "基础护理学I/II(5.5)、护理教育学(1)、内科护理学(7.5)、外科护理学(6.5)挂科，专业课有效学分仅约12＜33"
+          },
+          {
+            "rule_name": "军事训练学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 2.0,
+            "notes": "军事训练已完成"
+          },
+          {
+            "rule_name": "实习学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 40.0,
+            "notes": "毕业实习已完成"
+          },
+          {
+            "rule_name": "总学分要求",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 169.0,
+            "notes": "总学分169≥185（含未通过课程学分），实际有效学分远低于此"
+          },
+          {
+            "rule_name": "毕业论文学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 8.0,
+            "notes": "毕业论文已完成"
+          },
+          {
+            "rule_name": "第二课堂成绩单",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": null,
+            "notes": "第二课堂未完成"
+          },
+          {
+            "rule_name": "艺术类选修学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 4.0,
+            "notes": "艺术类选修4≥2"
+          },
+          {
+            "rule_name": "选修课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 12.0,
+            "notes": "选修课12学分达标"
+          },
+          {
+            "rule_name": "通识公共课学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 39.0,
+            "notes": "医学人文英语(6分)挂科，通识有效学分约39＜45"
+          }
+        ],
+        "compared_at": "2026-08-05T15:36:03.565763"
+      },
+      {
+        "case_id": "nursing_case_004",
+        "student_id": "NUR2023004",
+        "overall_match": true,
+        "ade_overall": "PASS",
+        "manual_overall": "PASS",
+        "description": "边缘通过案例：总学分刚好185，各模块刚好达标，含养老护理方向，应判定为PASS",
+        "total_rules": 10,
+        "matched_rules": 10,
+        "mismatched_rules": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "rule_comparisons": [
+          {
+            "rule_name": "专业基础课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 45.0,
+            "notes": "专业基础学分刚好45"
+          },
+          {
+            "rule_name": "专业课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 39.5,
+            "notes": "专业课39.5≥33"
+          },
+          {
+            "rule_name": "军事训练学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 2.0,
+            "notes": "军事训练2学分"
+          },
+          {
+            "rule_name": "实习学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 40.0,
+            "notes": "毕业实习40学分"
+          },
+          {
+            "rule_name": "总学分要求",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 189.0,
+            "notes": "总学分189，刚好达标(≥185，含养老护理方向4学分→189)"
+          },
+          {
+            "rule_name": "毕业论文学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 8.0,
+            "notes": "毕业论文8学分"
+          },
+          {
+            "rule_name": "第二课堂成绩单",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": null,
+            "notes": "第二课堂合格"
+          },
+          {
+            "rule_name": "艺术类选修学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 3.5,
+            "notes": "艺术类3.5≥2"
+          },
+          {
+            "rule_name": "选修课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 12.5,
+            "notes": "选修课12.5≥12，含养老护理方向4学分"
+          },
+          {
+            "rule_name": "通识公共课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 45.0,
+            "notes": "通识学分刚好45"
+          }
+        ],
+        "compared_at": "2026-08-05T15:36:03.565792"
+      },
+      {
+        "case_id": "nursing_case_005",
+        "student_id": "NUR2023005",
+        "overall_match": true,
+        "ade_overall": "FAIL",
+        "manual_overall": "FAIL",
+        "description": "必修课挂科案例：内科护理学(7.5学分)挂科、实习未完成，应判定为FAIL",
+        "total_rules": 10,
+        "matched_rules": 10,
+        "mismatched_rules": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "rule_comparisons": [
+          {
+            "rule_name": "专业基础课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 45.0,
+            "notes": "专业基础课完整"
+          },
+          {
+            "rule_name": "专业课学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 32.0,
+            "notes": "内科护理学(7.5)挂科，专业课有效学分32＜33"
+          },
+          {
+            "rule_name": "军事训练学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 2.0,
+            "notes": "军事训练已完成"
+          },
+          {
+            "rule_name": "实习学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 0.0,
+            "notes": "未完成毕业实习"
+          },
+          {
+            "rule_name": "总学分要求",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 141.5,
+            "notes": "总学分不足：内科护理学(7.5)挂科不计入+缺实习(40)+缺论文(8)+缺方向课(4)=141.5＜185"
+          },
+          {
+            "rule_name": "毕业论文学分",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 0.0,
+            "notes": "未完成毕业论文"
+          },
+          {
+            "rule_name": "第二课堂成绩单",
+            "rule_id": "mock",
+            "ade_status": "FAIL",
+            "manual_status": "FAIL",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": null,
+            "notes": "第二课堂未完成"
+          },
+          {
+            "rule_name": "艺术类选修学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 4.0,
+            "notes": "艺术类选修4≥2"
+          },
+          {
+            "rule_name": "选修课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 12.0,
+            "notes": "选修课12≥12"
+          },
+          {
+            "rule_name": "通识公共课学分",
+            "rule_id": "mock",
+            "ade_status": "PASS",
+            "manual_status": "PASS",
+            "match": true,
+            "mismatch_type": "",
+            "ade_value": null,
+            "manual_value": 45.0,
+            "notes": "通识课程完整"
+          }
+        ],
+        "compared_at": "2026-08-05T15:36:03.565824"
+      }
+    ]
+  },
+  "metadata": {
+    "phase": "Phase 1",
+    "mode": "comparison_only",
+    "note": "ADE pipeline was not executed — mock results used"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "versions": {
+    "ade": "0.1.0",
+    "compiler": "M3.6",
+    "knowledge": "migrations=2",
+    "rule": "0.1.0",
+    "decision": "1.0.0",
+    "audit": "1.0.0",
+    "matcher": "1.0.0"
+  },
+  "checks": [
+    {
+      "name": "SQLite",
+      "status": "OK",
+      "detail": "tables=9 missing=none"
+    },
+    {
+      "name": "Repository",
+      "status": "OK",
+      "detail": "programs=5"
+    },
+    {
+      "name": "Projection Hash",
+      "status": "OK",
+      "detail": "8d29331a1e6c0f03..."
+    },
+    {
+      "name": "Ontology",
+      "status": "OK",
+      "detail": "canonical=61 alias=4"
+    },
+    {
+      "name": "Rule Bundle",
+      "status": "OK",
+      "detail": "rules=10"
+    },
+    {
+      "name": "Matcher",
+      "status": "OK",
+      "detail": "version=1.0.0"
+    },
+    {
+      "name": "Benchmark",
+      "status": "OK",
+      "detail": "rule_accuracy=95.0% cases=10"
+    },
+    {
+      "name": "Replay",
+      "status": "OK",
+      "detail": "saved=a1fd9939061333ee rerun=a1fd9939061333ee"
+    }
+  ],
+  "overall": "PASS"
+}
