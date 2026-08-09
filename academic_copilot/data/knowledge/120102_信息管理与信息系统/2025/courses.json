@@ -1,0 +1,521 @@
+{
+  "courses": [
+    {
+      "credits": 3.0,
+      "id": "POL001",
+      "module": "general_required",
+      "name": "思想道德与法治",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "POL002",
+      "module": "general_required",
+      "name": "中国近现代史纲要",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "POL003",
+      "module": "general_required",
+      "name": "马克思主义基本原理",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "POL004",
+      "module": "general_required",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "POL005",
+      "module": "general_required",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "POL006",
+      "module": "general_required",
+      "name": "形势与政策",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE001",
+      "module": "general_required",
+      "name": "体育（一）",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE002",
+      "module": "general_required",
+      "name": "体育（二）",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE003",
+      "module": "general_required",
+      "name": "体育（三）",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE004",
+      "module": "general_required",
+      "name": "体育（四）",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PSY001",
+      "module": "general_required",
+      "name": "大学生心理健康",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "MIL001",
+      "module": "general_required",
+      "name": "军事理论",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "ENG301",
+      "module": "general_required",
+      "name": "大学英语（一）",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "ENG302",
+      "module": "general_required",
+      "name": "大学英语（二）",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "INN001",
+      "module": "general_required",
+      "name": "创新创业基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "LAB001",
+      "module": "general_required",
+      "name": "劳动教育",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ART001",
+      "module": "general_optional",
+      "name": "艺术鉴赏",
+      "semester": 2,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "CUL001",
+      "module": "general_optional",
+      "name": "中国传统文化",
+      "semester": 3,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "SCI001",
+      "module": "general_optional",
+      "name": "自然科学概论",
+      "semester": 4,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "CAR001",
+      "module": "general_optional",
+      "name": "职业规划与就业指导",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 3.0,
+      "id": "MGT001",
+      "module": "major_basic",
+      "name": "管理学原理",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "ECO001",
+      "module": "major_basic",
+      "name": "经济学原理",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "MTH101",
+      "module": "major_basic",
+      "name": "高等数学（一）",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "MTH102",
+      "module": "major_basic",
+      "name": "高等数学（二）",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MTH103",
+      "module": "major_basic",
+      "name": "线性代数",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MTH104",
+      "module": "major_basic",
+      "name": "概率论与数理统计",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "ACC001",
+      "module": "major_basic",
+      "name": "会计学基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "STA001",
+      "module": "major_basic",
+      "name": "统计学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "CSE105",
+      "module": "major_basic",
+      "name": "程序设计基础",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "CSE101",
+      "module": "major_basic",
+      "name": "数据结构",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "CSE107",
+      "module": "major_basic",
+      "name": "数据库原理",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "CSE104",
+      "module": "major_basic",
+      "name": "计算机网络",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "MTH106",
+      "module": "major_basic",
+      "name": "运筹学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS001",
+      "module": "major_basic",
+      "name": "信息系统导论",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "IS101",
+      "module": "major_core",
+      "name": "管理信息系统",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IS102",
+      "module": "major_core",
+      "name": "信息系统分析与设计",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IS103",
+      "module": "major_core",
+      "name": "信息系统项目管理",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IS104",
+      "module": "major_core",
+      "name": "数据仓库与数据挖掘",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "IS105",
+      "module": "major_core",
+      "name": "信息资源管理",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "IS106",
+      "module": "major_core",
+      "name": "电子商务",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "IS107",
+      "module": "major_core",
+      "name": "商务智能",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IS108",
+      "module": "major_core",
+      "name": "企业资源规划",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "IS109",
+      "module": "major_core",
+      "name": "决策支持系统",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "IS110",
+      "module": "major_core",
+      "name": "IT服务管理",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "IS111",
+      "module": "major_core",
+      "name": "信息安全与保密",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IS112",
+      "module": "major_core",
+      "name": "数据分析与可视化",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IS113",
+      "module": "major_core",
+      "name": "大数据技术基础",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "IS114",
+      "module": "major_core",
+      "name": "信息化战略规划",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS201",
+      "module": "major_optional",
+      "name": "客户关系管理",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS202",
+      "module": "major_optional",
+      "name": "供应链管理",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS203",
+      "module": "major_optional",
+      "name": "移动商务",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS204",
+      "module": "major_optional",
+      "name": "电子政务",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS205",
+      "module": "major_optional",
+      "name": "社交媒体分析",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS206",
+      "module": "major_optional",
+      "name": "数字营销",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS207",
+      "module": "major_optional",
+      "name": "业务流程管理",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS208",
+      "module": "major_optional",
+      "name": "数据治理",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "IS209",
+      "module": "major_optional",
+      "name": "知识管理",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC001",
+      "module": "practice",
+      "name": "军事技能训练",
+      "semester": 1,
+      "type": "practice"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC002",
+      "module": "practice",
+      "name": "课程设计",
+      "semester": 4,
+      "type": "practice"
+    },
+    {
+      "credits": 3.0,
+      "id": "PRC003",
+      "module": "practice",
+      "name": "信息系统综合实训",
+      "semester": 5,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "PRC004",
+      "module": "practice",
+      "name": "专业实习",
+      "semester": 6,
+      "type": "practice"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC005",
+      "module": "practice",
+      "name": "社会实践",
+      "semester": 3,
+      "type": "practice"
+    },
+    {
+      "credits": 1.0,
+      "id": "PRC006",
+      "module": "practice",
+      "name": "毕业实习",
+      "semester": 7,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "THS001",
+      "module": "thesis",
+      "name": "毕业论文（设计）",
+      "semester": 8,
+      "type": "thesis"
+    }
+  ],
+  "major_code": "120102",
+  "major_name": "信息管理与信息系统",
+  "schema_version": "1.0",
+  "source_type": "imported",
+  "version": "2025"
+}

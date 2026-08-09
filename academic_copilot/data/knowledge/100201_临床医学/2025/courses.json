@@ -1,0 +1,681 @@
+{
+  "courses": [
+    {
+      "credits": 3.0,
+      "id": "POL001",
+      "module": "general_required",
+      "name": "思想道德与法治",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "POL002",
+      "module": "general_required",
+      "name": "中国近现代史纲要",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "POL003",
+      "module": "general_required",
+      "name": "马克思主义基本原理",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "POL004",
+      "module": "general_required",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "POL005",
+      "module": "general_required",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "POL006",
+      "module": "general_required",
+      "name": "形势与政策",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE001",
+      "module": "general_required",
+      "name": "体育（一）",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE002",
+      "module": "general_required",
+      "name": "体育（二）",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE003",
+      "module": "general_required",
+      "name": "体育（三）",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE004",
+      "module": "general_required",
+      "name": "体育（四）",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PSY001",
+      "module": "general_required",
+      "name": "大学生心理健康",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "MIL001",
+      "module": "general_required",
+      "name": "军事理论",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IT001",
+      "module": "general_required",
+      "name": "信息技术基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "INN001",
+      "module": "general_required",
+      "name": "创新创业基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "CHI001",
+      "module": "general_required",
+      "name": "大学语文",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "ETH001",
+      "module": "general_required",
+      "name": "医学伦理学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "COM001",
+      "module": "general_required",
+      "name": "医患沟通",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "LAB001",
+      "module": "general_required",
+      "name": "劳动教育",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ART001",
+      "module": "general_optional",
+      "name": "艺术鉴赏",
+      "semester": 2,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MED001",
+      "module": "general_optional",
+      "name": "医学史",
+      "semester": 3,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "SCI001",
+      "module": "general_optional",
+      "name": "自然科学专题",
+      "semester": 4,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "CAR001",
+      "module": "general_optional",
+      "name": "职业生涯规划",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 3.0,
+      "id": "PHY001",
+      "module": "major_basic",
+      "name": "医用物理学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "CHE001",
+      "module": "major_basic",
+      "name": "基础化学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "CHE002",
+      "module": "major_basic",
+      "name": "有机化学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 5.0,
+      "id": "ANA001",
+      "module": "major_basic",
+      "name": "系统解剖学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "HIS001",
+      "module": "major_basic",
+      "name": "组织学与胚胎学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "CEL001",
+      "module": "major_basic",
+      "name": "细胞生物学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "PHY002",
+      "module": "major_basic",
+      "name": "生理学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "BIO001",
+      "module": "major_basic",
+      "name": "生物化学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MIC001",
+      "module": "major_basic",
+      "name": "医学微生物学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "IMM001",
+      "module": "major_basic",
+      "name": "医学免疫学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PAR001",
+      "module": "major_basic",
+      "name": "人体寄生虫学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "PAT001",
+      "module": "major_basic",
+      "name": "病理学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PAT002",
+      "module": "major_basic",
+      "name": "病理生理学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "PHA001",
+      "module": "major_basic",
+      "name": "药理学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "GEN001",
+      "module": "major_basic",
+      "name": "医学遗传学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MOL001",
+      "module": "major_basic",
+      "name": "分子生物学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "FUN001",
+      "module": "major_basic",
+      "name": "机能实验学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "STA001",
+      "module": "major_basic",
+      "name": "医用统计学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PRE001",
+      "module": "major_basic",
+      "name": "预防医学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 5.0,
+      "id": "DIA001",
+      "module": "major_core",
+      "name": "诊断学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IMA001",
+      "module": "major_core",
+      "name": "医学影像学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "SUR001",
+      "module": "major_core",
+      "name": "外科学总论",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "TCM001",
+      "module": "major_core",
+      "name": "中医学基础",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "FOR001",
+      "module": "major_core",
+      "name": "法医学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 8.0,
+      "id": "INT001",
+      "module": "major_core",
+      "name": "内科学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 8.0,
+      "id": "SUR002",
+      "module": "major_core",
+      "name": "外科学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "OBG001",
+      "module": "major_core",
+      "name": "妇产科学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "PED001",
+      "module": "major_core",
+      "name": "儿科学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "NEU001",
+      "module": "major_core",
+      "name": "神经病学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PSY002",
+      "module": "major_core",
+      "name": "精神病学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "INF001",
+      "module": "major_core",
+      "name": "传染病学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "DER001",
+      "module": "major_core",
+      "name": "皮肤性病学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "OPH001",
+      "module": "major_core",
+      "name": "眼科学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENT001",
+      "module": "major_core",
+      "name": "耳鼻咽喉科学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ORA001",
+      "module": "major_core",
+      "name": "口腔科学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUC001",
+      "module": "major_core",
+      "name": "核医学",
+      "semester": 7,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "EME001",
+      "module": "major_core",
+      "name": "急诊医学",
+      "semester": 7,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "GEN002",
+      "module": "major_core",
+      "name": "全科医学",
+      "semester": 7,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "REH001",
+      "module": "major_core",
+      "name": "康复医学",
+      "semester": 7,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "CLS001",
+      "module": "major_core",
+      "name": "临床技能学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "EBM001",
+      "module": "major_core",
+      "name": "循证医学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "EPI001",
+      "module": "major_core",
+      "name": "临床流行病学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ONC001",
+      "module": "major_core",
+      "name": "肿瘤学概论",
+      "semester": 7,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "GER001",
+      "module": "major_core",
+      "name": "老年医学",
+      "semester": 7,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "MED002",
+      "module": "major_core",
+      "name": "医学心理学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "ULT001",
+      "module": "major_core",
+      "name": "超声医学",
+      "semester": 7,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "MEL001",
+      "module": "major_optional",
+      "name": "医学英语",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "CHS001",
+      "module": "major_optional",
+      "name": "社区卫生服务",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "HOS001",
+      "module": "major_optional",
+      "name": "医院管理学",
+      "semester": 7,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MIN001",
+      "module": "major_optional",
+      "name": "医学信息学",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "TCM002",
+      "module": "major_optional",
+      "name": "中医养生",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUT001",
+      "module": "major_optional",
+      "name": "临床营养学",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "SLP001",
+      "module": "major_optional",
+      "name": "睡眠医学",
+      "semester": 7,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PAM001",
+      "module": "major_optional",
+      "name": "疼痛医学",
+      "semester": 7,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "RES001",
+      "module": "major_optional",
+      "name": "医学科研设计",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MHU001",
+      "module": "major_optional",
+      "name": "医学人文",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC001",
+      "module": "practice",
+      "name": "军事技能训练",
+      "semester": 1,
+      "type": "practice"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC002",
+      "module": "practice",
+      "name": "早期临床实践",
+      "semester": 2,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "PRC003",
+      "module": "practice",
+      "name": "临床见习",
+      "semester": 6,
+      "type": "practice"
+    },
+    {
+      "credits": 12.0,
+      "id": "PRC004",
+      "module": "practice",
+      "name": "毕业实习",
+      "semester": 9,
+      "type": "practice"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC005",
+      "module": "practice",
+      "name": "社会实践",
+      "semester": 4,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "THS001",
+      "module": "thesis",
+      "name": "毕业论文（设计）",
+      "semester": 8,
+      "type": "thesis"
+    }
+  ],
+  "major_code": "100201",
+  "major_name": "临床医学",
+  "schema_version": "1.0",
+  "source_type": "imported",
+  "version": "2025"
+}

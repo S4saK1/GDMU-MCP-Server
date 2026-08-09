@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://academic-copilot.local/schema/major.schema.json",
+  "title": "Academic Knowledge Dataset — Major",
+  "description": "专业（培养方案）元数据。source_type: official=真实来源（注明来源），imported=导入待核验（不得伪造官方声明）。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "name",
+    "major_code",
+    "college",
+    "degree",
+    "duration",
+    "version",
+    "academic_year",
+    "total_credits",
+    "source_type",
+    "source_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "专业名（如 医学影像技术）。"
+    },
+    "major_code": {
+      "type": "string",
+      "pattern": "^([0-9]{6}|[0-9]{6}T)$",
+      "description": "教育部专业代码（GB/T 13745 风格：6 位数字，或 6 位数字+T 特设专业，如 101003 / 080910T）。"
+    },
+    "college": {
+      "type": "string",
+      "minLength": 1
+    },
+    "degree": {
+      "type": "string",
+      "minLength": 1,
+      "description": "学位类型，如 理学学士 / 工学学士 / 医学学士。"
+    },
+    "duration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "description": "学制（年）。"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$",
+      "description": "数据集版本年（如 2025）。"
+    },
+    "academic_year": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$",
+      "description": "培养方案学年（如 2025）。"
+    },
+    "total_credits": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "毕业总学分。与 graduation.json 各模块 required_credits 之和在容差内一致（validator 校验，真实方案允许 max(1.0, 1%) 漂移）。"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["official", "imported"],
+      "description": "official=真实来源整理（source_note 注明来源文件）；imported=公开资料导入待核验（不构成官方依据）。"
+    },
+    "source_note": {
+      "type": "string",
+      "minLength": 1,
+      "description": "来源说明（official 注明来源文件；imported 声明待官方文档核验）。"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "溯源信息（学校 / 数据类别 / 来源文件引用）。",
+      "properties": {
+        "school": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "code": { "type": "string" }
+          }
+        },
+        "data_class": { "type": "string" },
+        "source_file": { "type": "string" },
+        "source_plan_grade": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

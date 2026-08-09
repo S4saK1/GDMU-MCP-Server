@@ -1,0 +1,323 @@
+{
+  "academic_year": "2025",
+  "courses": [
+    {
+      "course_id": "ENG001",
+      "course_name": "中国文化概要",
+      "credits": 2.0,
+      "grade": 65,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG002",
+      "course_name": "中国近现代史纲要",
+      "credits": 2.5,
+      "grade": 68,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG003",
+      "course_name": "体育",
+      "credits": 4.0,
+      "grade": 71,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG004",
+      "course_name": "信息技术基础",
+      "credits": 3.0,
+      "grade": 74,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG005",
+      "course_name": "劳动教育",
+      "credits": 1.5,
+      "grade": 77,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG006",
+      "course_name": "基础英语写作（Ⅰ）",
+      "credits": 2.0,
+      "grade": 80,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG007",
+      "course_name": "基础英语写作（Ⅱ）",
+      "credits": 2.0,
+      "grade": 83,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG008",
+      "course_name": "大学生心理健康",
+      "credits": 2.0,
+      "grade": 86,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG009",
+      "course_name": "形势与政策",
+      "credits": 2.0,
+      "grade": 89,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG010",
+      "course_name": "思想政治实践",
+      "credits": 2.0,
+      "grade": 92,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG011",
+      "course_name": "思想道德与法治",
+      "credits": 2.5,
+      "grade": 95,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG012",
+      "course_name": "日语（Ⅰ）",
+      "credits": 2.0,
+      "grade": 64,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG013",
+      "course_name": "日语（Ⅱ）",
+      "credits": 2.0,
+      "grade": 67,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG014",
+      "course_name": "日语（Ⅲ）",
+      "credits": 2.0,
+      "grade": 70,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG015",
+      "course_name": "研究方法与学术写作",
+      "credits": 2.0,
+      "grade": 73,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG016",
+      "course_name": "综合英语（Ⅰ）",
+      "credits": 3.5,
+      "grade": 76,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG017",
+      "course_name": "综合英语（Ⅱ）",
+      "credits": 4.0,
+      "grade": 79,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG018",
+      "course_name": "综合英语（Ⅲ）",
+      "credits": 4.0,
+      "grade": 82,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG019",
+      "course_name": "综合英语（Ⅳ）",
+      "credits": 4.0,
+      "grade": 85,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG020",
+      "course_name": "英汉/汉英口译",
+      "credits": 2.0,
+      "grade": 88,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG022",
+      "course_name": "英汉/汉英笔译（Ⅰ）",
+      "credits": 2.0,
+      "grade": 91,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG023",
+      "course_name": "英汉/汉英笔译（Ⅱ）",
+      "credits": 2.0,
+      "grade": 94,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG024",
+      "course_name": "英语口语",
+      "credits": 1.5,
+      "grade": 63,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG025",
+      "course_name": "英语文学导论",
+      "credits": 2.0,
+      "grade": 66,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG026",
+      "course_name": "英语演讲与辩论",
+      "credits": 1.5,
+      "grade": 69,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG027",
+      "course_name": "英语视听说（Ⅰ）",
+      "credits": 1.5,
+      "grade": 72,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG036",
+      "course_name": "中国文学经典导读",
+      "credits": 2.0,
+      "grade": 75,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG042",
+      "course_name": "文学翻译",
+      "credits": 2.0,
+      "grade": 78,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG056",
+      "course_name": "英语词汇学",
+      "credits": 2.0,
+      "grade": 81,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG062",
+      "course_name": "英语语音学",
+      "credits": 2.0,
+      "grade": 84,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG045",
+      "course_name": "美国文学史",
+      "credits": 2.0,
+      "grade": 87,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG047",
+      "course_name": "英国文学史",
+      "credits": 2.0,
+      "grade": 90,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG051",
+      "course_name": "英语国家社会与文化",
+      "credits": 2.0,
+      "grade": 93,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG066",
+      "course_name": "高级英语听力",
+      "credits": 2.0,
+      "grade": 62,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG106",
+      "course_name": "实践内容 军事训练 军事训练",
+      "credits": 2.0,
+      "grade": 65,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG109",
+      "course_name": "社会与科学实践",
+      "credits": 4.0,
+      "grade": 68,
+      "semester": null,
+      "status": "PASSED"
+    },
+    {
+      "course_id": "ENG029",
+      "course_name": "英语语法",
+      "credits": 2.0,
+      "grade": 48,
+      "semester": null,
+      "status": "FAILED"
+    },
+    {
+      "course_id": "ENG108",
+      "course_name": "毕业论文（设计）",
+      "credits": 6.0,
+      "grade": null,
+      "semester": null,
+      "status": "IN_PROGRESS"
+    },
+    {
+      "course_id": "EXT001",
+      "course_name": "大学英语",
+      "credits": 4.0,
+      "grade": 88.0,
+      "semester": 1,
+      "status": "PASSED"
+    }
+  ],
+  "grade": "2023",
+  "major": "英语",
+  "major_code": "050201",
+  "name": "演示学生",
+  "schema_version": "1.0",
+  "student_id": "e3b8bdfe1d68a13a"
+}

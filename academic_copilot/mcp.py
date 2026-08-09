@@ -1,0 +1,733 @@
+"""Academic 决策工具 MCP 层 — student_hash 输入 → CopilotKernel → {ok, data}。
+
+暴露 22 个工具（覆盖用户故事六要素 + 语义层 + 对账 + 评估 + 接入状态 + 发布 + 闸门 + 审计 + 溯源 + 学业智能 + 专业知识展示 + Academic View + 学生学业进度）：
+  academic.get_status         — 毕业状态 + 缺失项 + 证据链
+  academic.check_risk         — 风险等级 + 评分 + 证据原因
+  academic.plan_recovery      — 补救行动
+  academic.get_profile        — 学生画像快照
+  academic.explain_decision   — 毕业解释
+  academic.get_curriculum     — 培养方案语义视图
+  academic.get_attribution    — 成绩归属报告
+  academic.get_knowledge_gap  — 培养方案知识缺口
+  academic.get_reconciliation — 毕业审核对账（Copilot vs 教务人工录入）
+  academic.get_accuracy_report — Golden Dataset 准确率报告（只读，无需 student_hash）
+  academic.get_knowledge_pipeline_status — 培养方案接入状态（只读，无需 student_hash）
+  academic.get_knowledge_registry — 知识资产注册表（只读，无需 student_hash）
+  academic.get_knowledge_release — 知识发布视图（只读，无需 student_hash）
+  academic.check_knowledge_gate — 知识编译闸门（只读，需 major/version）
+  academic.enforce_knowledge_gate — 强制知识闸门（Runtime 强制边界，需 major/version）
+  academic.get_knowledge_audit — 知识审计日志（Gate/Accuracy/Release 事件，只读，无需 student_hash）
+  academic.get_knowledge_provenance — 知识溯源图（审计事件流只读聚合 + 确定性 provenance_hash，需 major/version）
+  academic.analyze_academic_state — 学业智能分析（GPA + 毕业风险 + 建议，确定性 insight_hash）
+
+本层只做参数解析与结果包装；不包含任何毕业判定逻辑，不修改 CopilotResponse。
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from copilot.response import CopilotResponse
+
+from academic_copilot.kernel import CopilotKernel
+from academic_copilot.knowledge_dataset import DatasetLoadError
+from academic_copilot.knowledge_gate.exceptions import KnowledgeGateError
+from academic_copilot.student_profile import StudentNotFoundError
+from academic_copilot.validation import ProfileValidationError
+
+ACADEMIC_TOOL_SPECS = (
+    {
+        "name": "academic.get_status",
+        "description": "查询当前毕业状态（PASS/FAIL + 缺失项 + 证据链）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.check_risk",
+        "description": "解释当前学业风险（风险等级 + 评分 + 证据原因）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.plan_recovery",
+        "description": "生成补救行动（约束搜索，确定性）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_profile",
+        "description": "学生画像快照（snapshot + 学生信息 + 学业状态）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.explain_decision",
+        "description": "毕业解释（为什么不能毕业：原因 + 缺失项 + 建议行动）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_curriculum",
+        "description": "培养方案语义视图（模块类型 + 要求学分 + 完成学分）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_attribution",
+        "description": "成绩归属报告（课程 → 语义模块 / 未归属 + 覆盖率）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_knowledge_gap",
+        "description": "培养方案知识缺口（未覆盖课程 + 类别建议，人工确认后补方案）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_reconciliation",
+        "description": "毕业审核对账（Copilot 预测 vs 教务人工录入 → MATCH/DIFFERENT/PENDING）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_accuracy_report",
+        "description": "Golden Dataset 准确率报告（total_cases + agreement_rate + 差异分布；只读，无需 student_hash）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+        },
+    },
+    {
+        "name": "academic.get_knowledge_pipeline_status",
+        "description": "培养方案接入状态（majors 专业列表 + versions 方案版本 + coverage 语义元数据覆盖率；只读，无需 student_hash）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+        },
+    },
+    {
+        "name": "academic.get_knowledge_registry",
+        "description": "知识资产注册表（artifact 版本/状态/哈希 + 按专业与状态分组；只读，无需 student_hash）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+        },
+    },
+    {
+        "name": "academic.get_knowledge_release",
+        "description": "知识发布视图（release 记录 + 最新生效发布 + 统计；可选 release_id/major/version 过滤；只读，无需 student_hash）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "release_id": {"type": "string"},
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+            },
+        },
+    },
+    {
+        "name": "academic.check_knowledge_gate",
+        "description": "知识编译闸门（校验 major:version 的发布可消费性：release 存在 + RELEASED + 必需资产齐全 + 资产 APPROVED + 哈希一致；只读，无需 student_hash）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+                "release_id": {"type": "string"},
+            },
+            "required": ["major", "version"],
+        },
+    },
+    {
+        "name": "academic.enforce_knowledge_gate",
+        "description": "强制知识编译闸门（Runtime 强制边界：未通过 Gate 的知识版本不允许加载；fail-fast，未通过返回结构化错误；检查接口，非修改接口）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+                "release_id": {"type": "string"},
+            },
+            "required": ["major", "version"],
+        },
+    },
+    {
+        "name": "academic.get_knowledge_audit",
+        "description": "知识审计日志（不可变事件：GATE_CHECK / ACCURACY_EVALUATION / RELEASE_PUBLISH；可选按 major/version/release_id 过滤；只读，无需 student_hash）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+                "release_id": {"type": "string"},
+            },
+        },
+    },
+    {
+        "name": "academic.get_knowledge_provenance",
+        "description": "知识溯源图（审计事件流只读聚合：release + artifacts + gate + compile + load + accuracy + 确定性 provenance_hash；需 major/version；只读，无需 student_hash）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+                "release_id": {"type": "string"},
+            },
+            "required": ["major", "version"],
+        },
+    },
+    {
+        "name": "academic.get_major_knowledge",
+        "description": "专业知识展示（查询接口，非 Agent）：major + version → {major, college, degree, total_credit, modules, course_count, graduation_requirements}；只读数据集，无 LLM / 无 Agent",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+            },
+            "required": ["major", "version"],
+        },
+    },
+    {
+        "name": "academic.get_major_profile",
+        "description": "专业概览（Academic View，Commit 24）：major + version → {profile: 专业/学院/学位/总学分/模块摘要/课程数/毕业要求, release: 只读发布状态}；查询接口，非 Agent",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+            },
+            "required": ["major", "version"],
+        },
+    },
+    {
+        "name": "academic.list_courses",
+        "description": "课程列表（Academic View，Commit 24）：major + version + 可选 module（模块标识或显示名）→ 课程清单 {courses, count}；查询接口，非 Agent",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "major": {"type": "string"},
+                "module": {"type": "string"},
+                "version": {"type": "string"},
+            },
+            "required": ["major", "version"],
+        },
+    },
+    {
+        "name": "academic.get_student_progress",
+        "description": "学生学业进度（Personal Academic Knowledge，Commit 25）：student（fixture 标识）+ 可选 major/version → {major, credits, progress, missing, completed}；只读，无 Agent / 无 LLM",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student": {"type": "string"},
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+            },
+            "required": ["student"],
+        },
+    },
+    {
+        "name": "academic.analyze_academic_state",
+        "description": "学业智能分析（GPA + 学分进度 + 毕业风险 + 建议；确定性 insight_hash；只读）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+)
+
+_ACADEMIC_NAMES = frozenset(spec["name"] for spec in ACADEMIC_TOOL_SPECS)
+
+
+def _as_bool(value: Any) -> bool:
+    """宽松布尔解析：JSON 可能传 bool 或字符串。"""
+    return value in (True, "true", "1", 1)
+
+
+def _wrap(response: CopilotResponse) -> dict:
+    """CopilotResponse → {ok, data}，保留全部现有字段，不改动 response 本身。"""
+    return {
+        "ok": True,
+        "data": {
+            "summary": response.summary,
+            "facts": list(response.facts),
+            "evidence": list(response.evidence),
+            "actions": list(response.actions),
+            "decision": dict(response.decision),
+            "hash": response.response_hash,
+        },
+    }
+
+
+class AcademicToolHandler:
+    """academic.* 工具处理器：student_hash → CopilotKernel → {ok, data}。"""
+
+    def __init__(self, kernel: CopilotKernel):
+        self._kernel = kernel
+
+    def call(self, name: str, arguments: dict, session: Any = None) -> dict:
+        """按工具名分发（MCP call_tool 入口）。
+
+        get_accuracy_report 是数据集级只读报告，不要求 student_hash。
+        """
+        if name == "academic.get_accuracy_report":
+            return self.get_accuracy_report()
+        if name == "academic.get_knowledge_pipeline_status":
+            return self.get_knowledge_pipeline_status()
+        if name == "academic.get_knowledge_registry":
+            return self.get_knowledge_registry()
+        if name == "academic.get_knowledge_release":
+            return self.get_knowledge_release(
+                str(arguments.get("release_id", "")),
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+            )
+        if name == "academic.check_knowledge_gate":
+            return self.check_knowledge_gate(
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+                str(arguments.get("release_id", "")),
+            )
+        if name == "academic.enforce_knowledge_gate":
+            return self.enforce_knowledge_gate(
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+                str(arguments.get("release_id", "")),
+            )
+        if name == "academic.get_knowledge_audit":
+            return self.get_knowledge_audit(
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+                str(arguments.get("release_id", "")),
+            )
+        if name == "academic.get_knowledge_provenance":
+            return self.get_knowledge_provenance(
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+                str(arguments.get("release_id", "")),
+            )
+        if name == "academic.get_major_knowledge":
+            return self.get_major_knowledge(
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+            )
+        if name == "academic.get_major_profile":
+            return self.get_major_profile(
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+            )
+        if name == "academic.list_courses":
+            return self.list_courses(
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+                str(arguments.get("module", "")),
+            )
+        if name == "academic.get_student_progress":
+            return self.get_student_progress(
+                str(arguments.get("student", "")),
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+            )
+        student_hash = str(arguments.get("student_hash", "")).strip()
+        if not student_hash:
+            return {"ok": False, "error": "missing required argument: student_hash"}
+        refresh = _as_bool(arguments.get("refresh", False))
+        try:
+            if name == "academic.get_status":
+                return self.get_status(student_hash, refresh=refresh, session=session)
+            if name == "academic.check_risk":
+                return self.check_risk(student_hash, refresh=refresh, session=session)
+            if name == "academic.plan_recovery":
+                return self.plan_recovery(student_hash, refresh=refresh, session=session)
+            if name == "academic.get_profile":
+                return self.get_profile(student_hash, refresh=refresh, session=session)
+            if name == "academic.explain_decision":
+                return self.explain_decision(student_hash, refresh=refresh, session=session)
+            if name == "academic.get_curriculum":
+                return self.get_curriculum(student_hash, refresh=refresh, session=session)
+            if name == "academic.get_attribution":
+                return self.get_attribution(student_hash, refresh=refresh, session=session)
+            if name == "academic.get_knowledge_gap":
+                return self.get_knowledge_gap(student_hash, refresh=refresh, session=session)
+            if name == "academic.get_reconciliation":
+                return self.get_reconciliation(student_hash, refresh=refresh, session=session)
+            if name == "academic.analyze_academic_state":
+                return self.analyze_academic_state(
+                    student_hash, refresh=refresh, session=session
+                )
+        except ProfileValidationError as e:
+            # 数据质量不合格：统一错误契约 {ok:false, error:{code, detail}}
+            return {"ok": False, "error": e.to_dict()}
+        except ValueError as e:
+            if "training program not found" in str(e):
+                # 专业未接入 ADE 知识库：干净拒绝，不做任何推测性判定
+                return {
+                    "ok": False,
+                    "error": {"code": "PROGRAM_NOT_FOUND", "detail": str(e)},
+                }
+            raise
+        return {"ok": False, "error": f"unknown academic tool: {name}"}
+
+    def get_status(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        response = self._kernel.get_status(student_hash, refresh=refresh, session=session)
+        return _wrap(response)
+
+    def check_risk(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        result = self._kernel.check_risk(student_hash, refresh=refresh, session=session)
+        return {
+            "ok": True,
+            "data": {
+                "risk_level": result["risk_level"],
+                "risk_score": result["risk_score"],
+                "evidence": list(result.get("evidence", ())),
+            },
+        }
+
+    def plan_recovery(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        actions = self._kernel.plan_recovery(student_hash, refresh=refresh, session=session)
+        return {"ok": True, "data": {"actions": list(actions)}}
+
+    def get_profile(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        return {"ok": True, "data": self._kernel.get_profile(student_hash, refresh=refresh, session=session)}
+
+    def explain_decision(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        return {"ok": True, "data": self._kernel.explain_decision(student_hash, refresh=refresh, session=session)}
+
+    def get_curriculum(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        return {"ok": True, "data": self._kernel.get_curriculum(student_hash, refresh=refresh, session=session)}
+
+    def get_attribution(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        return {"ok": True, "data": self._kernel.get_attribution(student_hash, refresh=refresh, session=session)}
+
+    def get_knowledge_gap(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        return {"ok": True, "data": self._kernel.get_knowledge_gap(student_hash, refresh=refresh, session=session)}
+
+    def get_reconciliation(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        """毕业审核对账：{copilot, official, comparison}（Commit 10 Step 5）。
+
+        只读对账结果；不修改任何判定。
+        """
+        return {
+            "ok": True,
+            "data": self._kernel.get_audit_reconciliation(
+                student_hash, refresh=refresh, session=session
+            ),
+        }
+
+    def get_accuracy_report(self) -> dict:
+        """Golden Dataset 准确率报告（Commit 11 Step 6）。
+
+        {total_cases, agreement_rate, differences}；只读评估仓库，无副作用。
+        """
+        report = self._kernel.get_accuracy_report()
+        return {
+            "ok": True,
+            "data": {
+                "total_cases": report["total_cases"],
+                "agreement_rate": report["agreement_rate"],
+                "differences": report["difference_distribution"],
+            },
+        }
+
+    def get_knowledge_pipeline_status(self) -> dict:
+        """培养方案接入状态（Commit 12 Step 5 / 12.4）。
+
+        {majors, versions, coverage, program_count, programs:[...]}：
+        - majors：已接入专业列表（确定性排序）
+        - versions：major → 方案版本（grade）
+        - coverage：major → 语义元数据覆盖率
+        只读 plan 文件元数据，无副作用，不参与任何毕业判断。
+        """
+        status = self._kernel.get_pipeline_status()
+        return {"ok": True, "data": status}
+
+    def get_knowledge_registry(self) -> dict:
+        """知识资产注册表（Commit 13 Step 7）。
+
+        {stats, artifacts, by_major, by_status}；只读 registry sqlite，
+        无副作用，不参与任何毕业判断。
+        """
+        registry = self._kernel.get_knowledge_registry()
+        return {"ok": True, "data": registry}
+
+    def get_knowledge_release(
+        self, release_id: str = "", major: str = "", version: str = ""
+    ) -> dict:
+        """知识发布视图（Commit 14 Step 7）。
+
+        {releases, latest, stats}（release_id 给定 → {release, latest, stats}）；
+        只读 release sqlite，无副作用，不参与任何毕业判断。
+        """
+        view = self._kernel.get_knowledge_release(release_id, major, version)
+        return {"ok": True, "data": view}
+
+    def check_knowledge_gate(
+        self, major: str, version: str, release_id: str = ""
+    ) -> dict:
+        """知识编译闸门（Commit 16 Step 6）。
+
+        输入 major/version（必填）+ 可选 release_id，输出 GateResult
+        {ok, release_id, release_status, checks, gate_hash}。
+
+        只读校验；data.ok = 闸门是否通过（MCP 层 ok 恒 True = 调用成功）。
+        """
+        if not major or not version:
+            return {
+                "ok": False,
+                "error": "missing required argument: major/version",
+            }
+        result = self._kernel.get_knowledge_gate(major, version, release_id)
+        return {"ok": True, "data": result}
+
+    def enforce_knowledge_gate(
+        self, major: str, version: str, release_id: str = ""
+    ) -> dict:
+        """强制知识闸门（Commit 17 Step 5，检查接口，非修改接口）。
+
+        输入 major/version（必填）+ 可选 release_id；通过 → GateResult；
+        未通过 → 结构化错误（KNOWLEDGE_GATE_FAILED + 完整 GateResult），
+        **不吞异常**：非闸门异常原样抛出。
+        """
+        if not major or not version:
+            return {
+                "ok": False,
+                "error": "missing required argument: major/version",
+            }
+        try:
+            result = self._kernel.enforce_knowledge_gate(major, version, release_id)
+        except KnowledgeGateError as e:
+            # 结构化失败契约：未通过闸门 = 明确的错误，不吞
+            return {"ok": False, "error": e.to_dict()}
+        return {"ok": True, "data": result}
+
+    def get_knowledge_audit(
+        self, major: str = "", version: str = "", release_id: str = ""
+    ) -> dict:
+        """知识审计日志（Commit 18 Step 9）。
+
+        {release_id, events:[...]}；可选按 major/version/release_id 过滤；
+        只读 audit sqlite，无副作用，不参与任何毕业判断。
+        """
+        view = self._kernel.get_knowledge_audit(release_id, major, version)
+        return {"ok": True, "data": view}
+
+    def get_knowledge_provenance(
+        self, major: str = "", version: str = "", release_id: str = ""
+    ) -> dict:
+        """知识溯源图（Commit 22 Step 6）。
+
+        {major, version, release_id, release, artifacts, gate, compile,
+         load, accuracy, provenance_hash}；需 major/version；
+        只读 audit/registry/release 三层（零写入），无副作用，
+        不参与任何毕业判断。
+        """
+        if not major or not version:
+            return {
+                "ok": False,
+                "error": "missing required argument: major/version",
+            }
+        view = self._kernel.get_knowledge_provenance(major, version, release_id)
+        return {"ok": True, "data": view}
+
+    def get_major_knowledge(self, major: str, version: str) -> dict:
+        """专业知识展示（Commit 23 修正 Step 8）——**查询接口，非 Agent**。
+
+        major + version → {major, major_code, college, degree, duration,
+        total_credit, version, academic_year, source_type, modules,
+        course_count, graduation_requirements}。
+
+        只读 data/knowledge 数据集（零写入、零状态流转），无 LLM / 无 Agent，
+        不参与任何毕业判断。
+        """
+        if not major or not version:
+            return {
+                "ok": False,
+                "error": "missing required argument: major/version",
+            }
+        try:
+            data = self._kernel.get_major_knowledge(major, version)
+        except DatasetLoadError as e:
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
+        return {"ok": True, "data": data}
+
+    def get_major_profile(self, major: str, version: str) -> dict:
+        """专业概览（Academic View，Commit 24 Step 7）——**查询接口，非 Agent**。
+
+        {profile: AcademicProfile, release: 只读发布状态}。
+        只读数据集 + 只读 release 反射；零写入、零状态流转。
+        """
+        if not major or not version:
+            return {
+                "ok": False,
+                "error": "missing required argument: major/version",
+            }
+        try:
+            view = self._kernel.get_academic_view(major, version)
+        except DatasetLoadError as e:
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
+        return {
+            "ok": True,
+            "data": {
+                "profile": view["profile"],
+                "release": view["release"],
+            },
+        }
+
+    def list_courses(
+        self, major: str, version: str, module: str = ""
+    ) -> dict:
+        """课程列表（Academic View，Commit 24 Step 7）——**查询接口，非 Agent**。
+
+        {courses: [CourseView], count, module}；module 可选（标识或显示名）。
+        只读数据集；零写入、零状态流转。
+        """
+        if not major or not version:
+            return {
+                "ok": False,
+                "error": "missing required argument: major/version",
+            }
+        try:
+            data = self._kernel.get_academic_courses(major, version, module)
+        except DatasetLoadError as e:
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
+        return {"ok": True, "data": data}
+
+    def get_student_progress(
+        self, student: str, major: str = "", version: str = ""
+    ) -> dict:
+        """学生学业进度（Commit 25 Step 8）——**查询接口，非 Agent**。
+
+        {major, credits(已获学分), progress(完成率), missing(缺口要求),
+         completed(已修课程), profile}；只读 fixture 数据。
+        """
+        if not student:
+            return {
+                "ok": False,
+                "error": "missing required argument: student",
+            }
+        try:
+            view = self._kernel.get_student_profile(student, major, version)
+        except StudentNotFoundError as e:
+            return {
+                "ok": False,
+                "error": {"code": "STUDENT_NOT_FOUND", "detail": str(e)},
+            }
+        except DatasetLoadError as e:
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
+        progress = view["progress"]
+        return {
+            "ok": True,
+            "data": {
+                "major": progress["major"],
+                "credits": progress["earned_credit"],
+                "progress": progress["completion_rate"],
+                "missing": progress["missing_requirements"],
+                "completed": view["completed_courses"],
+                "profile": view["profile"],
+            },
+        }
+
+    def analyze_academic_state(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        """学业智能分析（Commit 23 Step 5）。
+
+        {student_hash, gpa, gpa_class, credit_progress, graduation_status,
+         risks, recommendations, risk_level, insight_hash}；
+        只读（零写入、零状态流转），无副作用，不参与任何毕业判断。
+        """
+        return {
+            "ok": True,
+            "data": self._kernel.analyze_academic_state(
+                student_hash, refresh=refresh, session=session
+            ),
+        }

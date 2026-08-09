@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "description": "课程类别推断关键词表（Commit 9 Step 3）—— 数据驱动，禁止写死在代码",
+  "confidence": {
+    "exact": 0.95,
+    "keyword": 0.7,
+    "unknown": 0.0
+  },
+  "exact": {
+    "习近平新时代中国特色社会主义思想概论": "POLITICAL",
+    "毛泽东思想和中国特色社会主义理论体系概论": "POLITICAL",
+    "马克思主义基本原理": "POLITICAL",
+    "马克思主义中国化进程与青年学生使命担当": "POLITICAL",
+    "军事理论": "MILITARY",
+    "大学数学（一）精讲": "GENERAL_EDUCATION",
+    "科学技术史": "GENERAL_EDUCATION",
+    "英语阅读(Ⅰ)": "MAJOR",
+    "创新创业实践课程（一）": "PRACTICE"
+  },
+  "keywords": {
+    "POLITICAL": ["马克思主义", "毛泽东思想", "习近平", "思政", "思想理论", "道德与法治", "近现代史"],
+    "MILITARY": ["军事", "国防"],
+    "PRACTICE": ["实践", "实习", "实训", "论文", "毕业设计"],
+    "GENERAL_EDUCATION": ["通识", "拓展", "科学史", "数学精讲"],
+    "PUBLIC_BASIC": ["体育", "大学英语", "心理健康", "信息技术", "就业创业"]
+  }
+}

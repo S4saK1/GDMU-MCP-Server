@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "major": "英语(050201)",
+  "grade": "2023",
+  "description": "English 2023 ontology seed: generated from real transcript (2026-08-08).",
+  "canonical_extra": [],
+  "aliases": [
+    {
+      "alias": "体育(一)",
+      "canonical_course": "体育",
+      "confidence": 0.9,
+      "source": "real_transcript",
+      "reason": "真实成绩单名称变体（半角括号/序号/空格）→ 方案课程"
+    },
+    {
+      "alias": "体育(二)",
+      "canonical_course": "体育",
+      "confidence": 0.9,
+      "source": "real_transcript",
+      "reason": "真实成绩单名称变体（半角括号/序号/空格）→ 方案课程"
+    },
+    {
+      "alias": "大学生就业创业教育(一)",
+      "canonical_course": "大学生就业创业教育",
+      "confidence": 0.9,
+      "source": "real_transcript",
+      "reason": "真实成绩单名称变体（半角括号/序号/空格）→ 方案课程"
+    },
+    {
+      "alias": "英汉/汉英口译  ( Ⅰ )",
+      "canonical_course": "英汉/汉英口译",
+      "confidence": 0.9,
+      "source": "real_transcript",
+      "reason": "真实成绩单名称变体（半角括号/序号/空格）→ 方案课程"
+    }
+  ],
+  "equivalents": [],
+  "dependencies": [],
+  "alternatives": []
+}

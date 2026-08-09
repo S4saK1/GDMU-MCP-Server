@@ -1,0 +1,143 @@
+{
+  "major_code": "101101",
+  "major_name": "护理学",
+  "modules": [
+    {
+      "module": "通识教育课程_人文素养",
+      "name": "人文素养",
+      "required_credits": 42.0,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "通识教育课程_自然科学",
+      "name": "自然科学",
+      "required_credits": 3.0,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "专业教育课程_生物医学",
+      "name": "生物医学",
+      "required_credits": 23.5,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "专业教育课程_公共卫生",
+      "name": "公共卫生",
+      "required_credits": 1.5,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "专业教育课程_护理学",
+      "name": "护理学",
+      "required_credits": 39.5,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "专业教育课程_临床医学",
+      "name": "临床医学",
+      "required_credits": 3.5,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "专业教育课程_科学素养",
+      "name": "科学素养",
+      "required_credits": 2.0,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "专业教育课程_人文素养",
+      "name": "人文素养",
+      "required_credits": 2.0,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "专业教育课程_管理学",
+      "name": "管理学",
+      "required_credits": 1.5,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "选修课程_人文素养",
+      "name": "人文素养",
+      "required_credits": 5.5,
+      "rules": [],
+      "type": "OPTIONAL"
+    },
+    {
+      "module": "选修课程_护理学",
+      "name": "护理学",
+      "required_credits": 2.5,
+      "rules": [],
+      "type": "OPTIONAL"
+    },
+    {
+      "module": "选修课程_任意选修课",
+      "name": "任意选修课",
+      "required_credits": 2.5,
+      "rules": [],
+      "type": "OPTIONAL"
+    },
+    {
+      "module": "专业方向课程_护理学",
+      "name": "护理学",
+      "required_credits": 4.0,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "专业方向课程_管理学",
+      "name": "管理学",
+      "required_credits": 1.0,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "实践教学_实习",
+      "name": "实习",
+      "required_credits": 40.0,
+      "rules": [],
+      "type": "PRACTICE"
+    },
+    {
+      "module": "实践教学_毕业论文",
+      "name": "毕业论文",
+      "required_credits": 8.0,
+      "rules": [],
+      "type": "PRACTICE"
+    },
+    {
+      "module": "实践教学_军事训练",
+      "name": "军事训练",
+      "required_credits": 2.0,
+      "rules": [],
+      "type": "PRACTICE"
+    }
+  ],
+  "requirements": {
+    "elective": {
+      "credits": 10.5
+    },
+    "practice": {
+      "credits": 50.0
+    },
+    "required": {
+      "credits": 123.5
+    },
+    "thesis": {
+      "credits": 8.0
+    }
+  },
+  "schema_version": "1.0",
+  "source_type": "official",
+  "total_credits": 185.0,
+  "version": "2025"
+}

@@ -1,0 +1,23 @@
+{
+  "academic_year": "2025",
+  "college": "外国语学院",
+  "degree": "文学学士",
+  "duration": 4,
+  "major_code": "050201",
+  "name": "英语",
+  "provenance": {
+    "data_class": "official",
+    "generated_by": "scripts/derive_dataset_from_plan.py",
+    "school": {
+      "code": "gdmru",
+      "name": "广东医科大学"
+    },
+    "source_file": "D:\\06_Work\\gdmu_reverse\\gdmu_mcp\\academic_copilot\\tests\\fixtures\\program\\english_2023.json",
+    "source_plan_grade": "2023"
+  },
+  "schema_version": "1.0",
+  "source_note": "广东医科大学公开培养方案整理（来源：english_2023.json，源方案年级 2023）",
+  "source_type": "official",
+  "total_credits": 124.0,
+  "version": "2025"
+}

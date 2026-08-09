@@ -1,0 +1,881 @@
+{
+  "courses": [
+    {
+      "credits": 2.0,
+      "id": "ENG001",
+      "module": "必修课",
+      "name": "中国文化概要",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "ENG002",
+      "module": "必修课",
+      "name": "中国近现代史纲要",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "ENG003",
+      "module": "必修课",
+      "name": "体育",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "ENG004",
+      "module": "必修课",
+      "name": "信息技术基础",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "ENG005",
+      "module": "必修课",
+      "name": "劳动教育",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG006",
+      "module": "必修课",
+      "name": "基础英语写作（Ⅰ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG007",
+      "module": "必修课",
+      "name": "基础英语写作（Ⅱ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG008",
+      "module": "必修课",
+      "name": "大学生心理健康",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG009",
+      "module": "必修课",
+      "name": "形势与政策",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG010",
+      "module": "必修课",
+      "name": "思想政治实践",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "ENG011",
+      "module": "必修课",
+      "name": "思想道德与法治",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG012",
+      "module": "必修课",
+      "name": "日语（Ⅰ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG013",
+      "module": "必修课",
+      "name": "日语（Ⅱ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG014",
+      "module": "必修课",
+      "name": "日语（Ⅲ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG015",
+      "module": "必修课",
+      "name": "研究方法与学术写作",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "ENG016",
+      "module": "必修课",
+      "name": "综合英语（Ⅰ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "ENG017",
+      "module": "必修课",
+      "name": "综合英语（Ⅱ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "ENG018",
+      "module": "必修课",
+      "name": "综合英语（Ⅲ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "ENG019",
+      "module": "必修课",
+      "name": "综合英语（Ⅳ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG020",
+      "module": "必修课",
+      "name": "英汉/汉英口译",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG021",
+      "module": "必修课",
+      "name": "英汉/汉英口译（Ⅱ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG022",
+      "module": "必修课",
+      "name": "英汉/汉英笔译（Ⅰ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG023",
+      "module": "必修课",
+      "name": "英汉/汉英笔译（Ⅱ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "ENG024",
+      "module": "必修课",
+      "name": "英语口语",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG025",
+      "module": "必修课",
+      "name": "英语文学导论",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "ENG026",
+      "module": "必修课",
+      "name": "英语演讲与辩论",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "ENG027",
+      "module": "必修课",
+      "name": "英语视听说（Ⅰ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "ENG028",
+      "module": "必修课",
+      "name": "英语视听说（Ⅱ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG029",
+      "module": "必修课",
+      "name": "英语语法",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG030",
+      "module": "必修课",
+      "name": "英语阅读（Ⅱ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG031",
+      "module": "必修课",
+      "name": "西方文明史",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG032",
+      "module": "必修课",
+      "name": "语言学导论",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG033",
+      "module": "必修课",
+      "name": "跨文化交际",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG034",
+      "module": "必修课",
+      "name": "高级英语写作",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG035",
+      "module": "选修课",
+      "name": "中国文化经典导读",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG036",
+      "module": "选修课",
+      "name": "中国文学经典导读",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG037",
+      "module": "选修课",
+      "name": "典籍翻译",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG038",
+      "module": "选修课",
+      "name": "大学生就业创业教育",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG039",
+      "module": "选修课",
+      "name": "希腊神话与圣经",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG040",
+      "module": "选修课",
+      "name": "应用文写作",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG041",
+      "module": "选修课",
+      "name": "形式逻辑",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG042",
+      "module": "选修课",
+      "name": "文学翻译",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 1.0,
+      "id": "ENG043",
+      "module": "选修课",
+      "name": "新生教育",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG044",
+      "module": "选修课",
+      "name": "标准普通话",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG045",
+      "module": "选修课",
+      "name": "美国文学史",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG046",
+      "module": "选修课",
+      "name": "职业与技术写作",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG047",
+      "module": "选修课",
+      "name": "英国文学史",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG048",
+      "module": "选修课",
+      "name": "英汉语言对比",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG049",
+      "module": "选修课",
+      "name": "英语句法学",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG050",
+      "module": "选修课",
+      "name": "英语史",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG051",
+      "module": "选修课",
+      "name": "英语国家社会与文化",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG052",
+      "module": "选修课",
+      "name": "英语影视文学",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG053",
+      "module": "选修课",
+      "name": "英语报刊阅读",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG054",
+      "module": "选修课",
+      "name": "英语文学作品选读",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG055",
+      "module": "选修课",
+      "name": "英语短篇小说选读",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG056",
+      "module": "选修课",
+      "name": "英语词汇学",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG057",
+      "module": "选修课",
+      "name": "英语诗歌赏析",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG058",
+      "module": "选修课",
+      "name": "英语语义学",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG059",
+      "module": "选修课",
+      "name": "英语语用学",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG060",
+      "module": "选修课",
+      "name": "英语语篇分析",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG061",
+      "module": "选修课",
+      "name": "英语语音",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG062",
+      "module": "选修课",
+      "name": "英语语音学",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG063",
+      "module": "选修课",
+      "name": "西方哲学史",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG064",
+      "module": "选修课",
+      "name": "语言研究方法论",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 8.0,
+      "id": "ENG065",
+      "module": "选修课",
+      "name": "选修 其他自选选修课程",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG066",
+      "module": "选修课",
+      "name": "高级英语听力",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG067",
+      "module": "专业方向选修课",
+      "name": "中医翻译",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG068",
+      "module": "专业方向选修课",
+      "name": "中国英语教育史",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG069",
+      "module": "专业方向选修课",
+      "name": "中外教育简史",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 3.0,
+      "id": "ENG070",
+      "module": "专业方向选修课",
+      "name": "临床医学概论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG071",
+      "module": "专业方向选修课",
+      "name": "医学翻译与实践",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG072",
+      "module": "专业方向选修课",
+      "name": "医学英语写作",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG073",
+      "module": "专业方向选修课",
+      "name": "医学英语口译",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG074",
+      "module": "专业方向选修课",
+      "name": "医学英语术语学",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG075",
+      "module": "专业方向选修课",
+      "name": "医学英语视听说",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG076",
+      "module": "专业方向选修课",
+      "name": "医学英语阅读",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG077",
+      "module": "专业方向选修课",
+      "name": "医药国际贸易",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG078",
+      "module": "专业方向选修课",
+      "name": "叙事医学",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 1.5,
+      "id": "ENG079",
+      "module": "专业方向选修课",
+      "name": "商务导论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG080",
+      "module": "专业方向选修课",
+      "name": "商务翻译与实践",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG081",
+      "module": "专业方向选修课",
+      "name": "商务英语写作",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG082",
+      "module": "专业方向选修课",
+      "name": "商务英语口译",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG083",
+      "module": "专业方向选修课",
+      "name": "商务英语视听说",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG084",
+      "module": "专业方向选修课",
+      "name": "商务英语阅读",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 1.5,
+      "id": "ENG085",
+      "module": "专业方向选修课",
+      "name": "国际商务导论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG086",
+      "module": "专业方向选修课",
+      "name": "国际商务谈判",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG087",
+      "module": "专业方向选修课",
+      "name": "国际商法导论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 3.0,
+      "id": "ENG088",
+      "module": "专业方向选修课",
+      "name": "国际贸易实务",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 3.0,
+      "id": "ENG089",
+      "module": "专业方向选修课",
+      "name": "心理学导论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG090",
+      "module": "专业方向选修课",
+      "name": "教育哲学",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG091",
+      "module": "专业方向选修课",
+      "name": "教育学原理",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 3.0,
+      "id": "ENG092",
+      "module": "专业方向选修课",
+      "name": "教育心理学",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG093",
+      "module": "专业方向选修课",
+      "name": "现代教育技术",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG094",
+      "module": "专业方向选修课",
+      "name": "科技翻译",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG095",
+      "module": "专业方向选修课",
+      "name": "第二语言习得",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG096",
+      "module": "专业方向选修课",
+      "name": "管理学导论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG097",
+      "module": "专业方向选修课",
+      "name": "组织行为学",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG098",
+      "module": "专业方向选修课",
+      "name": "经济学导论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG099",
+      "module": "专业方向选修课",
+      "name": "翻译技术",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 4.0,
+      "id": "ENG100",
+      "module": "专业方向选修课",
+      "name": "英语教学法",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG101",
+      "module": "专业方向选修课",
+      "name": "英语测试与评估",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 3.0,
+      "id": "ENG102",
+      "module": "专业方向选修课",
+      "name": "英语课程与教学论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG103",
+      "module": "专业方向选修课",
+      "name": "药品商贸英语",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 3.0,
+      "id": "ENG104",
+      "module": "专业方向选修课",
+      "name": "药学概论",
+      "semester": null,
+      "type": "track"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG105",
+      "module": "实践课程",
+      "name": "国际交流",
+      "semester": null,
+      "type": "practice"
+    },
+    {
+      "credits": 2.0,
+      "id": "ENG106",
+      "module": "实践课程",
+      "name": "实践内容 军事训练 军事训练",
+      "semester": null,
+      "type": "practice"
+    },
+    {
+      "credits": 12.0,
+      "id": "ENG107",
+      "module": "实践课程",
+      "name": "毕业实习",
+      "semester": null,
+      "type": "practice"
+    },
+    {
+      "credits": 6.0,
+      "id": "ENG108",
+      "module": "实践课程",
+      "name": "毕业论文（设计）",
+      "semester": null,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "ENG109",
+      "module": "实践课程",
+      "name": "社会与科学实践",
+      "semester": null,
+      "type": "practice"
+    }
+  ],
+  "major_code": "050201",
+  "major_name": "英语",
+  "schema_version": "1.0",
+  "source_type": "official",
+  "version": "2025"
+}

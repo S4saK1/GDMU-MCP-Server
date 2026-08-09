@@ -1,0 +1,505 @@
+{
+  "courses": [
+    {
+      "credits": 3.0,
+      "id": "POL001",
+      "module": "general_required",
+      "name": "思想道德与法治",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "POL002",
+      "module": "general_required",
+      "name": "中国近现代史纲要",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "POL003",
+      "module": "general_required",
+      "name": "马克思主义基本原理",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "POL004",
+      "module": "general_required",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "POL005",
+      "module": "general_required",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "POL006",
+      "module": "general_required",
+      "name": "形势与政策",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE001",
+      "module": "general_required",
+      "name": "体育（一）",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE002",
+      "module": "general_required",
+      "name": "体育（二）",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE003",
+      "module": "general_required",
+      "name": "体育（三）",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE004",
+      "module": "general_required",
+      "name": "体育（四）",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PSY001",
+      "module": "general_required",
+      "name": "大学生心理健康",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "MIL001",
+      "module": "general_required",
+      "name": "军事理论",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IT001",
+      "module": "general_required",
+      "name": "信息技术基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "INN001",
+      "module": "general_required",
+      "name": "创新创业基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "CHI001",
+      "module": "general_required",
+      "name": "大学语文",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "LAB001",
+      "module": "general_required",
+      "name": "劳动教育",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ART001",
+      "module": "general_optional",
+      "name": "艺术鉴赏",
+      "semester": 2,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "CUL001",
+      "module": "general_optional",
+      "name": "中国传统文化",
+      "semester": 3,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "SCI001",
+      "module": "general_optional",
+      "name": "自然科学概论",
+      "semester": 4,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "CAR001",
+      "module": "general_optional",
+      "name": "职业规划与就业指导",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 3.5,
+      "id": "MTH101",
+      "module": "major_basic",
+      "name": "高等数学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "PHY101",
+      "module": "major_basic",
+      "name": "大学物理",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "CHE101",
+      "module": "major_basic",
+      "name": "基础化学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "ANA001",
+      "module": "major_basic",
+      "name": "人体解剖学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "PHY102",
+      "module": "major_basic",
+      "name": "生理学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PAT001",
+      "module": "major_basic",
+      "name": "病理学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "MRT001",
+      "module": "major_basic",
+      "name": "医学影像解剖学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "ELE001",
+      "module": "major_basic",
+      "name": "电路基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "ELE002",
+      "module": "major_basic",
+      "name": "电子技术",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "MRT002",
+      "module": "major_basic",
+      "name": "医学影像设备学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "MRT003",
+      "module": "major_basic",
+      "name": "医学影像信息学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "MRT004",
+      "module": "major_basic",
+      "name": "医学影像技术导论",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "MRT005",
+      "module": "major_basic",
+      "name": "断层解剖学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "STA001",
+      "module": "major_basic",
+      "name": "医学统计",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "MRT101",
+      "module": "major_core",
+      "name": "医学影像检查技术学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "MRT102",
+      "module": "major_core",
+      "name": "X线摄影技术",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "MRT103",
+      "module": "major_core",
+      "name": "CT检查技术",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "MRT104",
+      "module": "major_core",
+      "name": "MRI检查技术",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "MRT105",
+      "module": "major_core",
+      "name": "超声检查技术",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MRT106",
+      "module": "major_core",
+      "name": "核医学检查技术",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MRT107",
+      "module": "major_core",
+      "name": "介入放射学技术",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "MRT108",
+      "module": "major_core",
+      "name": "医学影像诊断学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MRT109",
+      "module": "major_core",
+      "name": "影像质量控制",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MRT110",
+      "module": "major_core",
+      "name": "放射治疗技术",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "MRT111",
+      "module": "major_core",
+      "name": "医学图像处理",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "MRT112",
+      "module": "major_core",
+      "name": "影像设备维修",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "MRT113",
+      "module": "major_core",
+      "name": "放射防护",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MRT114",
+      "module": "major_core",
+      "name": "影像诊断学基础",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "MRT115",
+      "module": "major_core",
+      "name": "数字影像技术",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "MRT201",
+      "module": "major_optional",
+      "name": "医学影像英语",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MRT202",
+      "module": "major_optional",
+      "name": "影像后处理技术",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MRT203",
+      "module": "major_optional",
+      "name": "医学3D打印",
+      "semester": 7,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MRT204",
+      "module": "major_optional",
+      "name": "人工智能影像",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MRT205",
+      "module": "major_optional",
+      "name": "分子影像",
+      "semester": 7,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MRT206",
+      "module": "major_optional",
+      "name": "功能影像",
+      "semester": 7,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "MRT207",
+      "module": "major_optional",
+      "name": "医学影像科研方法",
+      "semester": 7,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC001",
+      "module": "practice",
+      "name": "军事技能训练",
+      "semester": 1,
+      "type": "practice"
+    },
+    {
+      "credits": 3.0,
+      "id": "PRC002",
+      "module": "practice",
+      "name": "影像技术综合实训",
+      "semester": 5,
+      "type": "practice"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC003",
+      "module": "practice",
+      "name": "临床见习",
+      "semester": 6,
+      "type": "practice"
+    },
+    {
+      "credits": 8.0,
+      "id": "PRC004",
+      "module": "practice",
+      "name": "毕业实习",
+      "semester": 7,
+      "type": "practice"
+    },
+    {
+      "credits": 1.0,
+      "id": "PRC005",
+      "module": "practice",
+      "name": "社会实践",
+      "semester": 4,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "THS001",
+      "module": "thesis",
+      "name": "毕业论文（设计）",
+      "semester": 8,
+      "type": "thesis"
+    }
+  ],
+  "major_code": "101003",
+  "major_name": "医学影像技术",
+  "schema_version": "1.0",
+  "source_type": "imported",
+  "version": "2025"
+}

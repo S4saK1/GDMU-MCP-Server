@@ -1,0 +1,521 @@
+{
+  "courses": [
+    {
+      "credits": 3.0,
+      "id": "POL001",
+      "module": "general_required",
+      "name": "思想道德与法治",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "POL002",
+      "module": "general_required",
+      "name": "中国近现代史纲要",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "POL003",
+      "module": "general_required",
+      "name": "马克思主义基本原理",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "POL004",
+      "module": "general_required",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "POL005",
+      "module": "general_required",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "POL006",
+      "module": "general_required",
+      "name": "形势与政策",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE001",
+      "module": "general_required",
+      "name": "体育（一）",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE002",
+      "module": "general_required",
+      "name": "体育（二）",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE003",
+      "module": "general_required",
+      "name": "体育（三）",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "PE004",
+      "module": "general_required",
+      "name": "体育（四）",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PSY001",
+      "module": "general_required",
+      "name": "大学生心理健康",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "MIL001",
+      "module": "general_required",
+      "name": "军事理论",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "IT001",
+      "module": "general_required",
+      "name": "信息技术基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "INN001",
+      "module": "general_required",
+      "name": "创新创业基础",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "LAB001",
+      "module": "general_required",
+      "name": "劳动教育",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "CHI001",
+      "module": "general_required",
+      "name": "大学语文",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "ART001",
+      "module": "general_optional",
+      "name": "艺术鉴赏",
+      "semester": 2,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "CUL001",
+      "module": "general_optional",
+      "name": "中国传统文化",
+      "semester": 3,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "SCI001",
+      "module": "general_optional",
+      "name": "自然科学概论",
+      "semester": 4,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "CAR001",
+      "module": "general_optional",
+      "name": "职业规划与就业指导",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 4.0,
+      "id": "CHE101",
+      "module": "major_basic",
+      "name": "无机化学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "CHE102",
+      "module": "major_basic",
+      "name": "有机化学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "CHE103",
+      "module": "major_basic",
+      "name": "分析化学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "CHE104",
+      "module": "major_basic",
+      "name": "物理化学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "ANA001",
+      "module": "major_basic",
+      "name": "人体解剖生理学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "BIO001",
+      "module": "major_basic",
+      "name": "生物化学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "MIC001",
+      "module": "major_basic",
+      "name": "微生物学与免疫学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "BOT001",
+      "module": "major_basic",
+      "name": "药用植物学",
+      "semester": 2,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "MTH001",
+      "module": "major_basic",
+      "name": "高等数学",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PHY001",
+      "module": "major_basic",
+      "name": "大学物理",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "STA001",
+      "module": "major_basic",
+      "name": "数理统计",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA002",
+      "module": "major_basic",
+      "name": "药学导论",
+      "semester": 1,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "SPE001",
+      "module": "major_basic",
+      "name": "波谱解析",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "INS001",
+      "module": "major_basic",
+      "name": "仪器分析",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 5.0,
+      "id": "PHA101",
+      "module": "major_core",
+      "name": "药理学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "PHA102",
+      "module": "major_core",
+      "name": "药物化学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 5.0,
+      "id": "PHA103",
+      "module": "major_core",
+      "name": "药剂学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "PHA104",
+      "module": "major_core",
+      "name": "药物分析",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PHA105",
+      "module": "major_core",
+      "name": "生药学",
+      "semester": 3,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "PHA106",
+      "module": "major_core",
+      "name": "天然药物化学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "PHA107",
+      "module": "major_core",
+      "name": "药事管理学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PHA108",
+      "module": "major_core",
+      "name": "生物药剂学与药代动力学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA109",
+      "module": "major_core",
+      "name": "药物毒理学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PHA110",
+      "module": "major_core",
+      "name": "临床药学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "PHA111",
+      "module": "major_core",
+      "name": "中药学",
+      "semester": 4,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "PHA112",
+      "module": "major_core",
+      "name": "药物合成反应",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA113",
+      "module": "major_core",
+      "name": "药学研究方法",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PHA114",
+      "module": "major_core",
+      "name": "生物药物学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA115",
+      "module": "major_core",
+      "name": "医院药学",
+      "semester": 6,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "PHA116",
+      "module": "major_core",
+      "name": "调剂学",
+      "semester": 5,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA201",
+      "module": "major_optional",
+      "name": "药物经济学",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA202",
+      "module": "major_optional",
+      "name": "医药市场营销",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA203",
+      "module": "major_optional",
+      "name": "药学英语",
+      "semester": 5,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA204",
+      "module": "major_optional",
+      "name": "药物设计学",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA205",
+      "module": "major_optional",
+      "name": "制药工艺学",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA206",
+      "module": "major_optional",
+      "name": "药品质量管理",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA207",
+      "module": "major_optional",
+      "name": "医药物流",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PHA208",
+      "module": "major_optional",
+      "name": "药源性疾病",
+      "semester": 6,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC001",
+      "module": "practice",
+      "name": "军事技能训练",
+      "semester": 1,
+      "type": "practice"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC002",
+      "module": "practice",
+      "name": "药学实验综合",
+      "semester": 3,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "PRC003",
+      "module": "practice",
+      "name": "药厂实习",
+      "semester": 6,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "PRC004",
+      "module": "practice",
+      "name": "毕业实习",
+      "semester": 7,
+      "type": "practice"
+    },
+    {
+      "credits": 2.0,
+      "id": "PRC005",
+      "module": "practice",
+      "name": "社会实践",
+      "semester": 4,
+      "type": "practice"
+    },
+    {
+      "credits": 4.0,
+      "id": "THS001",
+      "module": "thesis",
+      "name": "毕业论文（设计）",
+      "semester": 8,
+      "type": "thesis"
+    }
+  ],
+  "major_code": "100701",
+  "major_name": "药学",
+  "schema_version": "1.0",
+  "source_type": "imported",
+  "version": "2025"
+}

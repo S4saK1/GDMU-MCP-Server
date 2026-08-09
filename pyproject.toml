@@ -78,6 +78,6 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 minversion = "8.0"
-testpaths = ["tests"]
+testpaths = ["tests", "academic_copilot/tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers --cov=server --cov-report=term-missing:skip-covered"

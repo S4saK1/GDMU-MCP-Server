@@ -1,0 +1,59 @@
+{
+  "major_code": "050201",
+  "major_name": "英语",
+  "modules": [
+    {
+      "module": "必修课",
+      "name": "必修课",
+      "required_credits": 90.0,
+      "rules": [],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "选修课",
+      "name": "选修课",
+      "required_credits": 34.0,
+      "rules": [],
+      "type": "OPTIONAL"
+    },
+    {
+      "module": "专业方向选修课",
+      "name": "专业方向选修课",
+      "required_credits": 0.0,
+      "rules": [],
+      "type": "TRACK"
+    },
+    {
+      "module": "实践课程",
+      "name": "实践课程",
+      "required_credits": 0.0,
+      "rules": [],
+      "type": "PRACTICE"
+    },
+    {
+      "module": "证书",
+      "name": "证书",
+      "required_credits": 0.0,
+      "rules": [],
+      "type": "CERTIFICATE"
+    }
+  ],
+  "requirements": {
+    "elective": {
+      "credits": 34.0
+    },
+    "practice": {
+      "credits": 0.0
+    },
+    "required": {
+      "credits": 90.0
+    },
+    "thesis": {
+      "credits": 0
+    }
+  },
+  "schema_version": "1.0",
+  "source_type": "official",
+  "total_credits": 124.0,
+  "version": "2025"
+}

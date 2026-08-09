@@ -1,0 +1,114 @@
+{
+  "_note": "真实账号验收产出 v2（英语专业；学号/姓名已掩码；课程与成绩为教务真实数据）",
+  "tool": "academic.get_status",
+  "student": {
+    "xh": "2321****",
+    "major": "英语(050201)",
+    "grade": "2023"
+  },
+  "student_hash": "da7c6c2d8a876909faf16393b2c49486d8a1ea3cebca4c1fc3b7e7fe6d012cad",
+  "response": {
+    "response_id": "c3c561c6e23e53c6",
+    "type": "GRADUATION_STATUS",
+    "summary": "当前无法毕业",
+    "facts": [
+      "毕业状态：FAIL",
+      "缺少：总学分要求"
+    ],
+    "evidence": [
+      {
+        "type": "audit_status",
+        "source": "audit_snapshot",
+        "id": "f4b37ee507f9333f",
+        "detail": "FAIL"
+      },
+      {
+        "type": "credit_gap",
+        "source": "risk_assessment",
+        "id": "aacadc23b256",
+        "detail": "学分缺口：14.5"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "04952afb8666",
+        "detail": "缺少课程：中医翻译"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "a6d8653f46de",
+        "detail": "缺少课程：中国英语教育史"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "16efcab40bc8",
+        "detail": "缺少课程：中外教育简史"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "62a15fbb4f15",
+        "detail": "缺少课程：临床医学概论"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "95d03c9cccd5",
+        "detail": "缺少课程：典籍翻译"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "4d6d41b6df22",
+        "detail": "缺少课程：医学翻译与实践"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "05f0a7802dc5",
+        "detail": "缺少课程：医学英语写作"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "e4226e2bfa86",
+        "detail": "缺少课程：医学英语口译"
+      },
+      {
+        "type": "missing_required_course",
+        "source": "risk_assessment",
+        "id": "be1f34db345a",
+        "detail": "缺少课程：医学英语术语学"
+      }
+    ],
+    "actions": [],
+    "sources": [
+      {
+        "kind": "audit_snapshot",
+        "id": "f4b37ee507f9333f"
+      },
+      {
+        "kind": "risk_assessment",
+        "id": "3846ed014f9cf3bd"
+      }
+    ],
+    "decision": {
+      "status": "FAIL",
+      "snapshot_id": "f4b37ee507f9333f",
+      "risk_level": "HIGH"
+    },
+    "query_id": "kernel-ac5e770f",
+    "response_hash": "c3c561c6e23e53c601605ce711e6a9e254f2f54085f4bd0d139180215ace8e97"
+  },
+  "risk": {
+    "risk_level": "HIGH",
+    "risk_score": 139.0
+  },
+  "timings_ms": {
+    "data_fetch": 3919.4,
+    "ade_analysis": 18.5,
+    "total": 3937.9
+  }
+}

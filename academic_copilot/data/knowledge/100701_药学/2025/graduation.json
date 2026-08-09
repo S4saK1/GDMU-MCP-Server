@@ -1,0 +1,108 @@
+{
+  "major_code": "100701",
+  "major_name": "药学",
+  "modules": [
+    {
+      "module": "general_required",
+      "name": "通识必修课",
+      "required_credits": 34.0,
+      "rules": [
+        {
+          "type": "minimum_course_count",
+          "value": 10
+        }
+      ],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "general_optional",
+      "name": "通识选修课",
+      "required_credits": 8.0,
+      "rules": [
+        {
+          "type": "minimum_course_count",
+          "value": 3
+        }
+      ],
+      "type": "OPTIONAL"
+    },
+    {
+      "module": "major_basic",
+      "name": "学科基础课",
+      "required_credits": 44.0,
+      "rules": [
+        {
+          "type": "minimum_course_count",
+          "value": 10
+        }
+      ],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "major_core",
+      "name": "专业核心课",
+      "required_credits": 50.0,
+      "rules": [
+        {
+          "type": "minimum_course_count",
+          "value": 12
+        }
+      ],
+      "type": "MANDATORY"
+    },
+    {
+      "module": "major_optional",
+      "name": "专业选修课",
+      "required_credits": 16.0,
+      "rules": [
+        {
+          "type": "minimum_course_count",
+          "value": 5
+        }
+      ],
+      "type": "OPTIONAL"
+    },
+    {
+      "module": "practice",
+      "name": "实践教学环节",
+      "required_credits": 14.0,
+      "rules": [
+        {
+          "type": "minimum_course_count",
+          "value": 3
+        }
+      ],
+      "type": "PRACTICE"
+    },
+    {
+      "module": "thesis",
+      "name": "毕业论文（设计）",
+      "required_credits": 4.0,
+      "rules": [
+        {
+          "type": "minimum_course_count",
+          "value": 1
+        }
+      ],
+      "type": "PRACTICE"
+    }
+  ],
+  "requirements": {
+    "elective": {
+      "credits": 24.0
+    },
+    "practice": {
+      "credits": 18.0
+    },
+    "required": {
+      "credits": 128.0
+    },
+    "thesis": {
+      "credits": 4.0
+    }
+  },
+  "schema_version": "1.0",
+  "source_type": "imported",
+  "total_credits": 170.0,
+  "version": "2025"
+}

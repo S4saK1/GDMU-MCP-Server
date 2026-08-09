@@ -1,0 +1,449 @@
+{
+  "courses": [
+    {
+      "credits": 2.5,
+      "id": "NUR001",
+      "module": "通识教育课程_人文素养",
+      "name": "军事理论",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "NUR002",
+      "module": "通识教育课程_人文素养",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "NUR003",
+      "module": "通识教育课程_人文素养",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "NUR004",
+      "module": "通识教育课程_人文素养",
+      "name": "中国近现代史纲要",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "NUR005",
+      "module": "通识教育课程_人文素养",
+      "name": "马克思主义基本原理",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.5,
+      "id": "NUR006",
+      "module": "通识教育课程_人文素养",
+      "name": "思想道德与法治",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUR007",
+      "module": "通识教育课程_人文素养",
+      "name": "形势与政策",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUR008",
+      "module": "通识教育课程_人文素养",
+      "name": "思想政治实践",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "NUR009",
+      "module": "通识教育课程_人文素养",
+      "name": "体育",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 6.0,
+      "id": "NUR010",
+      "module": "通识教育课程_人文素养",
+      "name": "大学英语",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 6.0,
+      "id": "NUR011",
+      "module": "通识教育课程_人文素养",
+      "name": "医学人文英语",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR012",
+      "module": "通识教育课程_人文素养",
+      "name": "劳动教育",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUR013",
+      "module": "通识教育课程_人文素养",
+      "name": "大学生心理健康",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR014",
+      "module": "通识教育课程_人文素养",
+      "name": "护士人文修养",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR015",
+      "module": "通识教育课程_人文素养",
+      "name": "护理伦理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "NUR016",
+      "module": "通识教育课程_自然科学",
+      "name": "信息技术基础",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 5.5,
+      "id": "NUR017",
+      "module": "专业教育课程_生物医学",
+      "name": "人体解剖与组织胚胎学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "NUR018",
+      "module": "专业教育课程_生物医学",
+      "name": "生理学(Ⅲ)",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "NUR019",
+      "module": "专业教育课程_生物医学",
+      "name": "微生物与免疫学(Ⅰ)",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "NUR020",
+      "module": "专业教育课程_生物医学",
+      "name": "病理学(Ⅱ)",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "NUR021",
+      "module": "专业教育课程_生物医学",
+      "name": "病理生理学(Ⅱ)",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 4.0,
+      "id": "NUR022",
+      "module": "专业教育课程_生物医学",
+      "name": "药理学(Ⅱ)",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR023",
+      "module": "专业教育课程_生物医学",
+      "name": "预防医学（Ⅲ）",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR024",
+      "module": "专业教育课程_公共卫生",
+      "name": "卫生统计学(Ⅰ)",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR025",
+      "module": "专业教育课程_护理学",
+      "name": "护理学导论",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUR026",
+      "module": "专业教育课程_护理学",
+      "name": "基础护理学(Ⅰ)",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "NUR027",
+      "module": "专业教育课程_护理学",
+      "name": "基础护理学(Ⅱ)",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR028",
+      "module": "专业教育课程_护理学",
+      "name": "护理教育学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR029",
+      "module": "专业教育课程_护理学",
+      "name": "护理心理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 7.5,
+      "id": "NUR030",
+      "module": "专业教育课程_护理学",
+      "name": "内科护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 6.5,
+      "id": "NUR031",
+      "module": "专业教育课程_护理学",
+      "name": "外科护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR032",
+      "module": "专业教育课程_护理学",
+      "name": "眼耳鼻咽喉口腔科护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "NUR033",
+      "module": "专业教育课程_护理学",
+      "name": "妇产科护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.0,
+      "id": "NUR034",
+      "module": "专业教育课程_护理学",
+      "name": "儿科护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR035",
+      "module": "专业教育课程_护理学",
+      "name": "急危重症护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR036",
+      "module": "专业教育课程_护理学",
+      "name": "精神科护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR037",
+      "module": "专业教育课程_护理学",
+      "name": "老年护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR038",
+      "module": "专业教育课程_护理学",
+      "name": "社区护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR039",
+      "module": "专业教育课程_护理学",
+      "name": "中医护理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR040",
+      "module": "专业教育课程_护理学",
+      "name": "护理综合实训",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 3.5,
+      "id": "NUR041",
+      "module": "专业教育课程_临床医学",
+      "name": "健康评估",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUR042",
+      "module": "专业教育课程_科学素养",
+      "name": "护理研究",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUR043",
+      "module": "专业教育课程_人文素养",
+      "name": "护理英语",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR044",
+      "module": "专业教育课程_管理学",
+      "name": "护理管理学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR045",
+      "module": "选修课程_人文素养",
+      "name": "新生教育",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR046",
+      "module": "选修课程_人文素养",
+      "name": "马克思主义中国化进程与青年学生使命担当",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUR047",
+      "module": "选修课程_人文素养",
+      "name": "大学生就业创业教育",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR048",
+      "module": "选修课程_人文素养",
+      "name": "社会医学（Ⅰ）",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR049",
+      "module": "选修课程_护理学",
+      "name": "康复护理学",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 1.5,
+      "id": "NUR050",
+      "module": "选修课程_护理学",
+      "name": "护理职业防护",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.5,
+      "id": "NUR051",
+      "module": "选修课程_任意选修课",
+      "name": "其他自选选修课程",
+      "semester": null,
+      "type": "elective"
+    },
+    {
+      "credits": 2.0,
+      "id": "NUR052",
+      "module": "专业方向课程_护理学",
+      "name": "重症监护学",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR053",
+      "module": "专业方向课程_护理学",
+      "name": "急救仪器的使用和维护",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR054",
+      "module": "专业方向课程_护理学",
+      "name": "老年护理沟通技能",
+      "semester": null,
+      "type": "required"
+    },
+    {
+      "credits": 1.0,
+      "id": "NUR055",
+      "module": "专业方向课程_管理学",
+      "name": "养老机构服务与管理",
+      "semester": null,
+      "type": "required"
+    }
+  ],
+  "major_code": "101101",
+  "major_name": "护理学",
+  "schema_version": "1.0",
+  "source_type": "official",
+  "version": "2025"
+}

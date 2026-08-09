@@ -1,0 +1,23 @@
+{
+  "academic_year": "2025",
+  "college": "护理学院",
+  "degree": "理学学士",
+  "duration": 4,
+  "major_code": "101101",
+  "name": "护理学",
+  "provenance": {
+    "data_class": "official",
+    "generated_by": "scripts/derive_dataset_from_plan.py",
+    "school": {
+      "code": "gdmru",
+      "name": "广东医科大学"
+    },
+    "source_file": "D:\\06_Work\\gdmu_reverse\\gdmu_mcp\\academic-copilot-framework\\data\\plans\\gdmru\\护理学_2023_v1.json",
+    "source_plan_grade": "2023"
+  },
+  "schema_version": "1.0",
+  "source_note": "广东医科大学公开培养方案整理（来源：护理学_2023_v1.json，源方案年级 2023）",
+  "source_type": "official",
+  "total_credits": 185.0,
+  "version": "2025"
+}

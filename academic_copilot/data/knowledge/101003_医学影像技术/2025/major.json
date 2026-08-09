@@ -1,0 +1,21 @@
+{
+  "academic_year": "2025",
+  "college": "医学技术学院",
+  "degree": "理学学士",
+  "duration": 4,
+  "major_code": "101003",
+  "name": "医学影像技术",
+  "provenance": {
+    "data_class": "imported",
+    "generated_by": "scripts/generate_academic_dataset.py",
+    "school": {
+      "code": "gdmru",
+      "name": "广东医科大学"
+    }
+  },
+  "schema_version": "1.0",
+  "source_note": "广东医科大学公开资料整理导入（专业与课程结构）；未与官方培养方案文档逐门核验，不构成任何官方依据。",
+  "source_type": "imported",
+  "total_credits": 170.0,
+  "version": "2025"
+}

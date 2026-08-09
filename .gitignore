@@ -44,6 +44,10 @@ cap.png
 
 # Local agent cache
 .workbuddy/
+.reasonix/
+
+# Temp
+orig_svc_tmp.py
 
 # Logs
 *.log

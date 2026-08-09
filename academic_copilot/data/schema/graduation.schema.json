@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://academic-copilot.local/schema/graduation.schema.json",
+  "title": "Academic Knowledge Dataset — Graduation Requirements",
+  "description": "毕业要求：总学分 + 模块要求 + 必修/选修/实践/论文要求。modules 为毕业学分分解；requirements 为模块学分的聚合口径（validator 校验一致）。",
+  "type": "object",
+  "required": ["schema_version", "major_code", "major_name", "version", "total_credits", "modules"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "major_code": {
+      "type": "string",
+      "pattern": "^([0-9]{6}|[0-9]{6}T)$"
+    },
+    "major_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$",
+      "description": "与 major.json version 一致（validator 校验）。"
+    },
+    "total_credits": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "冗余声明：必须等于 major.json total_credits（validator 校验）。"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["official", "imported"]
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/requirement_module"
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "description": "毕业要求聚合：必修/选修/实践/论文学分（与 modules 学分和一致，validator 校验）。",
+      "properties": {
+        "required": { "$ref": "#/definitions/credit_item" },
+        "elective": { "$ref": "#/definitions/credit_item" },
+        "practice": { "$ref": "#/definitions/credit_item" },
+        "thesis": { "$ref": "#/definitions/credit_item" }
+      }
+    }
+  },
+  "definitions": {
+    "requirement_module": {
+      "type": "object",
+      "required": ["module", "name", "required_credits", "rules"],
+      "properties": {
+        "module": {
+          "type": "string",
+          "minLength": 1,
+          "description": "模块标识，与 courses[].module 一一对应（validator 校验）。真实方案可含中文/下划线（如 通识教育课程_人文素养）。"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "模块显示名（如 专业核心课 / 人文素养）。"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["MANDATORY", "OPTIONAL", "PRACTICE", "TRACK", "CERTIFICATE", ""],
+          "description": "语义层模块类型；空=按模块标识兜底映射。"
+        },
+        "required_credits": {
+          "type": "number",
+          "minimum": 0,
+          "description": "该模块毕业所需学分。"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/rule"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "credit_item": {
+      "type": "object",
+      "properties": {
+        "credits": {
+          "type": "number",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "rule": {
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "minimum_course_count",
+            "minimum_credits",
+            "must_complete_course"
+          ],
+          "description": "规则类型：minimum_course_count=最低课程门数；minimum_credits=最低学分；must_complete_course=指定课程必须修读（value 为课程 id）。"
+        },
+        "value": {
+          "type": ["number", "string"],
+          "description": "规则参数：minimum_course_count/minimum_credits 为数值；must_complete_course 为课程 id（字符串）。"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
