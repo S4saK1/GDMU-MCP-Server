@@ -961,12 +961,15 @@ class CopilotKernel:
             "courses": courses,
         }
 
-    # ── 学生学业画像（Commit 25）：只读 Personal Academic Knowledge ──
+    # ── 学生学业画像（Commit 25 视图 + Commit 24 Layer）──
 
-    def get_student_profile(
+    def get_student_academic_view(
         self, student: str, major: str = "", version: str = ""
     ) -> dict:
         """学生学业画像视图（Commit 25 Step 7）——**只读**。
+
+        （Commit 24：原 get_student_profile 改名至此——student_hash 形态的
+        `kernel.get_student_profile` 交给 Student Academic Profile Layer。）
 
         StudentProfileService（data/students/ fixture + 知识包）→
         StudentAcademicView：{profile, progress, missing_courses, completed_courses}。
@@ -986,6 +989,111 @@ class CopilotKernel:
         service = StudentProfileService()
         view = service.build_view(student, major, version)
         return view.to_dict()
+
+    # ── Academic Copilot Context（Commit 25）：三层只读组合 ──
+
+    def get_academic_context(
+        self, student: str, major: str = "", version: str = ""
+    ) -> dict:
+        """Academic Copilot Context 只读查询（Commit 25）——**查询接口，非 Agent**。
+
+        Student Profile + Academic Knowledge + Academic Intelligence →
+        AcademicCopilotContext：{student, knowledge, intelligence,
+        created_at, context_hash}。
+
+        - student：StudentAcademicProfile（脱敏哈希 student_id_hash；gpa /
+          credits / graduation_progress / risk_level / profile_hash）；
+        - knowledge：AcademicProfile 只读视图（专业 / 模块 / 毕业要求 /
+          数据集校验，Commit 24 展示层投影）；
+        - intelligence：AcademicInsight（GPA / 学分进度 / 毕业风险 / 建议 /
+          insight_hash，Commit 23 规则引擎）；
+        - context_hash：SHA256(student_hash, profile_hash, knowledge,
+          insight_hash)——时间无关、可复现。
+
+        保证：
+        - **只读**：fixture 学生 + 知识数据集，零写入（不写 state / registry /
+          release / audit / gate / evaluation）；不 import ADE、不调用
+          answer 链路（get_status 完全不受影响）；
+        - **不参与毕业判定**：intelligence 段 graduation_status.status 沿用
+          画像层 UNKNOWN 声明（毕业判定只回声 ADE，本层不独立判定）；
+        - 无 Agent / 无 LLM：纯结构化数据装配（查询接口，非 Agent）。
+        """
+        from academic_copilot.context.builder import AcademicContextBuilder
+
+        return AcademicContextBuilder().build_for_student(
+            student, major, version
+        ).to_dict()
+
+    def get_student_profile(
+        self,
+        student_hash: str,
+        refresh: bool = False,
+        session: Any = None,
+    ) -> dict:
+        """学生学业画像（Commit 24 Step 5）——**只读**组合查询。
+
+        Student Transcript + Knowledge Dataset → Academic Profile
+        → Academic Insight（ProfileBuilder，复用 Commit 23 AcademicAnalyzer）：
+
+        {student, major, progress, gpa, risk, insight}：
+        - student：StudentAcademicProfile（student_id_hash 脱敏哈希；无敏感信息；
+          credits_completed / credits_required / gpa / gpa_level /
+          graduation_progress / risk_level / created_at / profile_hash）；
+        - major：专业名（知识数据集口径）；
+        - progress：{completed_credits, required_credits, completion_rate}；
+        - gpa：学分加权 GPA（4.0 标尺；无数值成绩为 None）；
+        - risk：整体风险等级（LOW/MEDIUM/HIGH，AcademicInsight）；
+        - insight：完整 AcademicInsight（risks / recommendations / insight_hash）。
+
+        保证：
+        - **只读**：复用 profile 缓存（refresh=False 命中 state 缓存；未命中
+          走 bridge 只读抓取），知识包为只读数据集加载——**不写数据库**、
+          不修改 audit / release / registry / gate / state；
+        - **不参与毕业判定**：不调用 ADE answer 链路（毕业判定只回声 ADE，
+          本层 graduation_status=UNKNOWN 如实声明）；
+        - 确定性：同输入同输出（insight_hash / profile_hash 可复现）。
+        """
+        profile = self._resolve_profile(student_hash, refresh, session)
+        package = self._load_profile_package(profile)
+        from academic_copilot.student_profile.builder import ProfileBuilder
+
+        result = ProfileBuilder().build_with_insight(profile, package)
+        academic_profile = result["profile"]
+        insight = result["insight"]
+        return {
+            "student": academic_profile.to_dict(),
+            "major": academic_profile.major,
+            "progress": {
+                "completed_credits": academic_profile.credits_completed,
+                "required_credits": academic_profile.credits_required,
+                "completion_rate": academic_profile.graduation_progress,
+            },
+            "gpa": insight.gpa,
+            "risk": insight.risk_level.value,
+            "insight": insight.to_dict(),
+        }
+
+    def _load_profile_package(self, profile: StudentProfile) -> Any:
+        """学生档案 → 知识数据集包（只读加载；版本兜底 2025）。
+
+        优先用学生入学年级（grade）匹配数据集版本；数据集未收录该版本时
+        兜底 DEFAULT_VERSION（与 StudentProfileService 同口径）。失败抛
+        DatasetLoadError（fail-fast，不静默补全）。
+        """
+        from academic_copilot.knowledge_dataset.loader import (
+            DatasetLoader,
+            DatasetLoadError,
+        )
+        from academic_copilot.student_profile.service import DEFAULT_VERSION
+
+        loader = DatasetLoader()
+        version = str(getattr(profile, "grade", "") or "").strip() or DEFAULT_VERSION
+        try:
+            return loader.load_major_any(str(profile.major), version)
+        except DatasetLoadError:
+            if version == DEFAULT_VERSION:
+                raise
+            return loader.load_major_any(str(profile.major), DEFAULT_VERSION)
 
     # ── 知识审计（Commit 18）：不可变事件日志只读视图 ────
 

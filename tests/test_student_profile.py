@@ -6,7 +6,8 @@
 - Matcher 15：AcademicProgressAnalyzer（匹配 / 学分 / 完成率 / 缺口）；
 - Progress 10：StudentAcademicView（get_profile/get_progress/get_missing_courses/
   get_completed_courses）；
-- Kernel 5：CopilotKernel.get_student_profile（只读）；
+- Kernel 5：CopilotKernel.get_student_academic_view（只读；Commit 24 起视图方法改名，
+  `get_student_profile` 交给 Student Academic Profile Layer 的 student_hash 契约）；
 - MCP 5：academic.get_student_progress（schema + 调用 + 错误契约）；
 - Security 5：无写入 / 无敏感数据 / 不修改 audit / 纯函数。
 
@@ -459,7 +460,7 @@ def test_list_students(service):
 
 
 def test_kernel_get_student_profile(kernel_env):
-    view = kernel_env["kernel"].get_student_profile("demo_student")
+    view = kernel_env["kernel"].get_student_academic_view("demo_student")
     assert view["profile"]["name"] == "演示学生"
     assert view["progress"]["earned_credit"] == 87.5
     assert view["progress"]["completion_rate"] == 0.7056
@@ -467,7 +468,7 @@ def test_kernel_get_student_profile(kernel_env):
 
 
 def test_kernel_get_student_profile_explicit_major(kernel_env):
-    view = kernel_env["kernel"].get_student_profile("demo_student", major="药学")
+    view = kernel_env["kernel"].get_student_academic_view("demo_student", major="药学")
     assert view["progress"]["major"] == "药学"
     assert view["progress"]["total_credit"] == 170.0
 
@@ -476,14 +477,14 @@ def test_kernel_get_student_profile_missing_student(kernel_env):
     from academic_copilot.student_profile import StudentNotFoundError
 
     with pytest.raises(StudentNotFoundError):
-        kernel_env["kernel"].get_student_profile("no_such_student")
+        kernel_env["kernel"].get_student_academic_view("no_such_student")
 
 
 def test_kernel_get_student_profile_missing_major(kernel_env):
     from academic_copilot.knowledge_dataset import DatasetLoadError
 
     with pytest.raises(DatasetLoadError):
-        kernel_env["kernel"].get_student_profile("demo_student", major="不存在专业")
+        kernel_env["kernel"].get_student_academic_view("demo_student", major="不存在专业")
 
 
 def test_kernel_get_student_profile_read_only(kernel_env):
@@ -491,8 +492,8 @@ def test_kernel_get_student_profile_read_only(kernel_env):
     base = kernel_env["base"]
     hashes = {name: _db_hash(base / name) for name in
               ("audit.sqlite", "registry.sqlite", "release.sqlite")}
-    kernel_env["kernel"].get_student_profile("demo_student")
-    kernel_env["kernel"].get_student_profile("student_complete", major="英语(050201)")
+    kernel_env["kernel"].get_student_academic_view("demo_student")
+    kernel_env["kernel"].get_student_academic_view("student_complete", major="英语(050201)")
     for name, before in hashes.items():
         assert _db_hash(base / name) == before, f"{name} 被修改"
 
@@ -507,7 +508,8 @@ def test_mcp_spec_present():
 
     names = {spec["name"] for spec in ACADEMIC_TOOL_SPECS}
     assert "academic.get_student_progress" in names
-    assert len(ACADEMIC_TOOL_SPECS) == 22
+    assert "academic.get_student_profile" in names  # Commit 24 Layer 查询
+    assert len(ACADEMIC_TOOL_SPECS) == 24  # Commit 25 Context Layer 新增 get_academic_context
 
 
 def test_mcp_get_student_progress(kernel_env):

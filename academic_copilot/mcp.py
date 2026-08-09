@@ -1,6 +1,6 @@
 """Academic 决策工具 MCP 层 — student_hash 输入 → CopilotKernel → {ok, data}。
 
-暴露 22 个工具（覆盖用户故事六要素 + 语义层 + 对账 + 评估 + 接入状态 + 发布 + 闸门 + 审计 + 溯源 + 学业智能 + 专业知识展示 + Academic View + 学生学业进度）：
+暴露 24 个工具（覆盖用户故事六要素 + 语义层 + 对账 + 评估 + 接入状态 + 发布 + 闸门 + 审计 + 溯源 + 学业智能 + 专业知识展示 + Academic View + 学生学业进度 + 学生学业画像 + Academic Copilot Context）：
   academic.get_status         — 毕业状态 + 缺失项 + 证据链
   academic.check_risk         — 风险等级 + 评分 + 证据原因
   academic.plan_recovery      — 补救行动
@@ -19,6 +19,10 @@
   academic.get_knowledge_audit — 知识审计日志（Gate/Accuracy/Release 事件，只读，无需 student_hash）
   academic.get_knowledge_provenance — 知识溯源图（审计事件流只读聚合 + 确定性 provenance_hash，需 major/version）
   academic.analyze_academic_state — 学业智能分析（GPA + 毕业风险 + 建议，确定性 insight_hash）
+  academic.get_student_profile — 学生学业画像（Transcript + Knowledge Dataset →
+                Academic Profile + Academic Insight；查询接口，非 Agent，只读）
+  academic.get_academic_context — 学业上下文（Student Profile + Academic Knowledge
+                + Academic Intelligence → 单一确定性 context_hash；查询接口，非 Agent）
 
 本层只做参数解析与结果包装；不包含任何毕业判定逻辑，不修改 CopilotResponse。
 """
@@ -282,8 +286,33 @@ ACADEMIC_TOOL_SPECS = (
         },
     },
     {
+        "name": "academic.get_academic_context",
+        "description": "学生学业上下文（Academic Copilot Context Layer）：student（fixture 标识）+ 可选 major/version → {student, knowledge, intelligence, created_at, context_hash}；Student Profile + Academic Knowledge + Academic Intelligence 单一确定性上下文；查询接口，非 Agent，只读",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student": {"type": "string"},
+                "major": {"type": "string"},
+                "version": {"type": "string"},
+            },
+            "required": ["student"],
+        },
+    },
+    {
         "name": "academic.analyze_academic_state",
         "description": "学业智能分析（GPA + 学分进度 + 毕业风险 + 建议；确定性 insight_hash；只读）",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_student_profile",
+        "description": "学生学业画像（Student Academic Profile Layer，Commit 24）：student_hash → {student, major, progress, gpa, risk, insight}；Transcript + Knowledge Dataset → Academic Profile + Academic Insight；查询接口，非 Agent，只读",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -387,6 +416,12 @@ class AcademicToolHandler:
                 str(arguments.get("major", "")),
                 str(arguments.get("version", "")),
             )
+        if name == "academic.get_academic_context":
+            return self.get_academic_context(
+                str(arguments.get("student", "")),
+                str(arguments.get("major", "")),
+                str(arguments.get("version", "")),
+            )
         student_hash = str(arguments.get("student_hash", "")).strip()
         if not student_hash:
             return {"ok": False, "error": "missing required argument: student_hash"}
@@ -412,6 +447,10 @@ class AcademicToolHandler:
                 return self.get_reconciliation(student_hash, refresh=refresh, session=session)
             if name == "academic.analyze_academic_state":
                 return self.analyze_academic_state(
+                    student_hash, refresh=refresh, session=session
+                )
+            if name == "academic.get_student_profile":
+                return self.get_student_profile(
                     student_hash, refresh=refresh, session=session
                 )
         except ProfileValidationError as e:
@@ -692,7 +731,7 @@ class AcademicToolHandler:
                 "error": "missing required argument: student",
             }
         try:
-            view = self._kernel.get_student_profile(student, major, version)
+            view = self._kernel.get_student_academic_view(student, major, version)
         except StudentNotFoundError as e:
             return {
                 "ok": False,
@@ -716,6 +755,37 @@ class AcademicToolHandler:
             },
         }
 
+    def get_academic_context(
+        self, student: str, major: str = "", version: str = ""
+    ) -> dict:
+        """学生学业上下文（Academic Copilot Context Layer）——**查询接口，非 Agent**。
+
+        {student, knowledge, intelligence, created_at, context_hash}：
+        Student Profile + Academic Knowledge + Academic Intelligence
+        单一确定性上下文（context_hash 时间无关、可复现）。
+
+        只读 fixture 数据 + 知识数据集；零写入、零状态流转；
+        无 Agent / 无 LLM；不参与任何毕业判断。
+        """
+        if not student:
+            return {
+                "ok": False,
+                "error": "missing required argument: student",
+            }
+        try:
+            context = self._kernel.get_academic_context(student, major, version)
+        except StudentNotFoundError as e:
+            return {
+                "ok": False,
+                "error": {"code": "STUDENT_NOT_FOUND", "detail": str(e)},
+            }
+        except DatasetLoadError as e:
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
+        return {"ok": True, "data": context}
+
     def analyze_academic_state(
         self, student_hash: str, refresh: bool = False, session: Any = None
     ) -> dict:
@@ -731,3 +801,26 @@ class AcademicToolHandler:
                 student_hash, refresh=refresh, session=session
             ),
         }
+
+    def get_student_profile(
+        self, student_hash: str, refresh: bool = False, session: Any = None
+    ) -> dict:
+        """学生学业画像（Commit 24 Step 6）——**查询接口，非 Agent**。
+
+        {student, major, progress, gpa, risk, insight}；
+        Transcript + Knowledge Dataset → Academic Profile + Academic Insight；
+        只读（零写入、零状态流转），无 LLM / 无自动决策。
+        """
+        try:
+            return {
+                "ok": True,
+                "data": self._kernel.get_student_profile(
+                    student_hash, refresh=refresh, session=session
+                ),
+            }
+        except DatasetLoadError as e:
+            # 知识数据集未收录该专业/版本：干净拒绝（不臆造画像）
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
