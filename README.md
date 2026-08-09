@@ -152,20 +152,17 @@ CI 流水线（[ade-release.yml](.github/workflows/ade-release.yml)）：`push �
 
 欢迎贡献！请先阅读 [CONTRIBUTING](academic-copilot-framework/docs/CONTRIBUTING.md) 与 [ADR 索引](academic-copilot-framework/docs/adr/README.md)，保持核心管线确定性与 Repository 边界。
 
----
-
-## 免责声明
+## ⚖️ 免责声明
 
 > 本工具面向**个人学业数据分析与研究**场景设计。
 
 - **仅限本人账号使用**：禁止用于分析他人数据、批量采集或任何未经授权的访问。
 - **仅限学习与研究用途**：使用者须遵守所在高校的学生管理规定与相关法律法规。
 - **不构成毕业建议**：分析结果仅供辅助参考，正式毕业判定以学校教务处出具的文件为准。
+- **功能边界**：本仓库不含自动化选课/抢课功能，也不鼓励将其扩展用于干扰教务系统正常运行。
 - **作者不承担他人滥用责任**：使用者对自身行为负全部责任。
 
-使用本工具即表示你已阅读、理解并同意上述条款。
-
----
+完整条款见 [DISCLAIMER.md](DISCLAIMER.md)。使用本工具即表示你已阅读、理解并同意上述条款。
 
 ## 📄 许可
 
