@@ -12,7 +12,7 @@
       "code": "gdmru",
       "name": "广东医科大学"
     },
-    "source_file": "D:\\06_Work\\gdmu_reverse\\gdmu_mcp\\academic_copilot\\tests\\fixtures\\program\\english_2023.json",
+    "source_file": "tests/fixtures/program/english_2023.json",
     "source_plan_grade": "2023"
   },
   "schema_version": "1.0",

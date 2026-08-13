@@ -65,6 +65,9 @@ from academic_copilot.reconciliation.service import (
 )
 from academic_copilot.snapshot import StudentSnapshot
 from academic_copilot.state import StateRepository, StudentState
+from academic_copilot.student_source import StudentSourceRegistry
+from academic_copilot.student_source.errors import StudentNotFoundError
+from academic_copilot.student_source.factory import create_default_registry
 from academic_copilot.validation import ProfileValidationError, validate_profile
 
 _ACF_ROOT = Path(__file__).resolve().parents[1] / "academic-copilot-framework"
@@ -230,6 +233,10 @@ class CopilotKernel:
         audit_repo: AuditRepository | None = None,
         gate_status: dict | None = None,
         plans_dir: str = "",
+        student_source: Any | None = None,
+        student_source_registry: Any | None = None,
+        snapshot_repo: Any | None = None,
+        snapshot_db: str | Path | None = None,
     ):
         self._application = application
         self._state_repo = state_repo
@@ -258,6 +265,30 @@ class CopilotKernel:
         self._gate_status = dict(gate_status or {})
         # 培养方案目录（Commit 12）：pipeline status 只读扫描，不参与判定
         self._plans_dir = plans_dir
+        # 学生数据源注册表（Commit 33）：多数据源按名调度
+        # - 显式 registry → 直接使用（与旧 student_source 参数互斥）；
+        # - 旧 student_source（Commit 31/32 兼容）→ 包装为单源注册表（名 default）；
+        # - 缺省 → create_default_registry()（fixture 默认 + imported）。
+        if student_source_registry is not None:
+            if student_source is not None:
+                raise ValueError(
+                    "不能同时指定 student_source 与 student_source_registry"
+                )
+            self._student_source_registry = student_source_registry
+        elif student_source is not None:
+            legacy_registry = StudentSourceRegistry()
+            legacy_registry.register("default", student_source)
+            self._student_source_registry = legacy_registry
+        else:
+            self._student_source_registry = create_default_registry()
+        self._student_source = self._student_source_registry.default()
+        # 快照历史（Commit 38）：懒装配——裸 kernel 构造不写默认库，
+        # 首次调用快照 API 时才创建 ImmutableSnapshotRepository / Service
+        # （复用 kernel 的 source registry，refresh 走同一数据源边界）。
+        self._snapshot_repo = snapshot_repo
+        self._snapshot_db = snapshot_db
+        self._snapshot_service_instance = None
+        self._timeline_service_instance = None
 
     # ── 组合根 ─────────────────────────────────────────────
 
@@ -277,6 +308,9 @@ class CopilotKernel:
         cj_tool: Any = None,
         grxx_tool: Any = None,
         enforce_knowledge_gate: bool = True,
+        student_source: Any = None,
+        student_source_registry: Any = None,
+        snapshot_db: str | Path | None = None,
     ) -> CopilotKernel:
         """装配：知识闸门（Commit 17，默认开启）→ 知识库 → 本体 → 匹配器 → Application → State。
 
@@ -292,6 +326,13 @@ class CopilotKernel:
           （release 存在 / RELEASED / 必需资产齐全 / APPROVED / 哈希一致）；
           未通过 → KnowledgeGateError（"knowledge release cannot be loaded"），
           内核初始化失败（fail-fast，禁止 bypass）。
+        - student_source：学生数据源（Commit 31 兼容；缺省经 registry 装配，
+          见 student_source_registry）。
+        - student_source_registry：学生数据源注册表（Commit 33，缺省
+          create_default_registry()——fixture 默认 + imported；与
+          student_source 互斥，同时给出 → ValueError）。
+        - snapshot_db：快照历史库路径（Commit 38，缺省
+          data/academic_snapshots.sqlite；懒装配——首次调用快照 API 才创建）。
         """
         plans_dir = Path(plans_dir or _ADE_ROOT / "data" / "plans" / "gdmru")
         seed = Path(
@@ -380,6 +421,9 @@ class CopilotKernel:
             audit_repo=audit_repo,
             gate_status=gate_status,
             plans_dir=str(plans_dir),
+            student_source=student_source,
+            student_source_registry=student_source_registry,
+            snapshot_db=snapshot_db,
         )
 
     # ── 状态解析（缓存优先；refresh 强制重抓）───────────────
@@ -410,6 +454,29 @@ class CopilotKernel:
             session, grade_year=grxx.get("nj", ""), source=self._cj_source
         )
         return build_student_profile(courses, grxx)
+
+    def _source_profile_or_resolve(
+        self,
+        student_hash: str,
+        refresh: bool,
+        session: Any = None,
+        source: str | None = None,
+    ) -> Any:
+        """Source-first 学生解析（Commit 31 Source Chaining）。
+
+        StudentDataSource 命中（fixture 学生）→ StudentDataSnapshot 鸭子
+        （student_id_hash / grade / completed_courses 契约满足 ProfileBuilder）；
+        Source 未收录（StudentNotFoundError——EAMS 64-hex 命名空间）→ 回退
+        既有 _resolve_profile（state 缓存 → bridge 抓取）。
+
+        source：数据源名称（Commit 33，None → 默认；指定 → 注册表查找）。
+        只对 StudentNotFoundError 回退（明确的 Source Chaining，非吞异常）：
+        INVALID_STUDENT_HASH / SOURCE_UNAVAILABLE 直接传播。
+        """
+        try:
+            return self.get_student_source(source).get_snapshot(student_hash)
+        except StudentNotFoundError:
+            return self._resolve_profile(student_hash, refresh, session)
 
     def _save_state(
         self, profile: StudentProfile, context: CopilotContext, response=None
@@ -961,10 +1028,325 @@ class CopilotKernel:
             "courses": courses,
         }
 
+    # ── 学生数据源（Commit 31/33）：Source Boundary ───────
+
+    @property
+    def student_source(self) -> Any:
+        """默认学生数据源公开访问器（Commit 32）。
+
+        WebUI 等上层经 Kernel → StudentDataSource 同一边界读取学生数据
+        （registry 默认 source；可注入任意 StudentDataSource adapter）。
+        """
+        return self._student_source
+
+    @property
+    def student_source_registry(self) -> Any:
+        """学生数据源注册表公开访问器（Commit 33）。
+
+        多数据源按名调度的唯一入口；Kernel 只经
+        get_student_source(name) / 默认 source 消费，不感知具体类型。
+        """
+        return self._student_source_registry
+
+    def get_student_source(self, name: str | None = None) -> Any:
+        """按名称获取 StudentDataSource（Commit 33）——只读调度。
+
+        - None / 空串 → 默认 source（registry.default()）；
+        - 指定名称 → 对应 source（未知 → SourceRegistryError，不吞异常）；
+        - **Kernel 不感知具体 source 类型**：只经 StudentDataSource 契约
+          （get_snapshot / list_students）消费，具体实现由 registry 装配
+          （缺省 fixture / imported，未来 gdmu 等一行注册即可接入）。
+        """
+        name = str(name or "").strip()
+        if not name:
+            return self._student_source_registry.default()
+        return self._student_source_registry.get(name)
+
+    def get_student_snapshot(
+        self, student_hash: str, source: str | None = None
+    ) -> dict:
+        """学生数据快照（Commit 31 Source Boundary）——只读。
+
+        Kernel → StudentDataSource（registry 按名调度）→ StudentDataSnapshot：
+        返回结构化只读学业数据快照（student_hash / major / major_code /
+        grade / academic_year / completed_courses / credits_earned /
+        current_status；**无 PII、无时间字段**）。
+
+        - student_hash：学生标识（fixture stem 或确定性脱敏哈希，
+          StudentDataSource 同口径）；
+        - source：数据源名称（None → 默认；指定 → 注册表查找，
+          未知 → SourceRegistryError）；
+        - 学生不存在 → StudentNotFoundError；标识非法 →
+          InvalidStudentHashError；数据源损坏 → SourceUnavailableError
+          （不吞异常，由上层按 code 契约映射）；
+        - 只读：零写入、零网络；不触碰 Registry / Release / Audit / Gate；
+        - Source 层不计算 GPA / 风险 / 毕业判定——业务语义仍在
+          ProfileBuilder / Intelligence 层。
+        """
+        return self.get_student_source(source).get_snapshot(
+            student_hash
+        ).to_dict()
+
+    def create_academic_session(
+        self, student_hash: str, source: str | None = None
+    ) -> Any:
+        """创建只读 AcademicSession（Commit 37）——Identity + Session 边界。
+
+        Kernel → StudentSourceRegistry → StudentDataSource.get_snapshot()
+        → StudentDataSnapshot → StudentIdentity → AcademicSession：
+        返回 immutable 的 AcademicSession（identity / snapshot_digest /
+        确定性 session_id）。
+
+        - student_hash：学生标识（确定性脱敏哈希，StudentDataSource 同口径）；
+        - source：数据源名称（None → 默认 source；未知 → SourceRegistryError）；
+        - 学生不存在 → StudentNotFoundError；标识非法 → InvalidStudentHashError；
+        - 一致性（fail-fast，不依赖调用者自己保证）：identity.student_hash
+          == snapshot.student_hash 与 identity.source_name == 实际 source
+          由 AcademicSession.create 校验；
+        - **零全局状态**：不保存 self._current_session / global / singleton
+          （Kernel 可能服务多个学生，本方法只返回 immutable session）；
+        - 只读：零网络、零数据库、零写入；不 import Academic Core /
+          Intelligence；session 不计算 GPA / risk / graduation / planning。
+
+        Academic Core 无感知：session_id / identity / snapshot_digest 不进入
+        profile_hash / context_hash / plan_hash / explanation_hash /
+        dashboard_hash（既有 Academic hash 零漂移）。
+        """
+        from academic_copilot.identity import AcademicSession, StudentIdentity
+
+        name = str(source or "").strip()
+        source_obj = self.get_student_source(name)
+        if name:
+            source_name = name.lower()
+        else:
+            source_name = self._student_source_registry.default_name()
+        snapshot = source_obj.get_snapshot(student_hash)
+        identity = StudentIdentity(
+            student_hash=snapshot.student_hash,
+            source_name=source_name,
+        )
+        return AcademicSession.create(
+            identity, snapshot, source_name=source_name
+        )
+
+    # ── Snapshot History（Commit 38）：不可变历史 + Refresh + Diff ──
+
+    def _snapshot_service(self) -> Any:
+        """懒装配 AcademicSnapshotService（Commit 38）。
+
+        - 复用 kernel 的 source registry（refresh 走同一数据源边界）；
+        - repository：显式 snapshot_repo（测试注入）或 snapshot_db /
+          默认 data/academic_snapshots.sqlite；
+        - 首次调用快照 API 才创建——裸 kernel 构造不写默认库。
+        """
+        if self._snapshot_service_instance is None:
+            from academic_copilot.snapshot_history import (
+                AcademicSnapshotService,
+                ImmutableSnapshotRepository,
+            )
+
+            repo = self._snapshot_repo or ImmutableSnapshotRepository(
+                self._snapshot_db
+            )
+            self._snapshot_service_instance = AcademicSnapshotService(
+                repository=repo,
+                source_registry=self._student_source_registry,
+            )
+        return self._snapshot_service_instance
+
+    def get_snapshot_history(self, student_hash: str) -> dict:
+        """快照历史（Commit 38）——**只读**。
+
+        返回该学生全部不可变 Academic Snapshot 历史（capture order ASC）：
+        {student_hash, count, snapshots:[{student_hash, source_name,
+        snapshot_digest, session_id, captured_at, seq, academic_snapshot,
+        profile_hash, context_hash, plan_hash, explanation_hash,
+        dashboard_hash}]}。
+
+        - student_hash：学生标识（确定性脱敏哈希）；
+        - 无历史学生 → count=0、snapshots=[]（**不是错误**）；
+        - 只读：零写入、零网络；不触碰 Registry / Release / Audit / Gate；
+        - 历史层只是 persistence——**不污染 Academic Core 任何 hash**。
+        """
+        service = self._snapshot_service()
+        records = service.get_history(student_hash)
+        return {
+            "student_hash": student_hash,
+            "count": len(records),
+            "snapshots": [r.to_dict() for r in records],
+        }
+
+    def get_latest_snapshot(self, student_hash: str) -> dict | None:
+        """最近一次快照（Commit 38）——**只读**。
+
+        返回该学生 capture order 最新的 AcademicSnapshotRecord dict；
+        无历史 → None。只读：零写入、零网络。
+        """
+        record = self._snapshot_service().get_latest(student_hash)
+        return record.to_dict() if record is not None else None
+
+    def get_snapshot_diff(
+        self,
+        student_hash: str,
+        before_digest: str = "",
+        after_digest: str = "",
+    ) -> dict:
+        """快照差异（Commit 38）——**只读、纯数据层比较**。
+
+        规则：
+        - after_digest 缺省 → 该学生最新快照（capture order 最后一条）；
+        - before_digest 缺省 → after 的前一条快照（capture order 中
+          紧邻的前一条；若 after 是首快照 → before 为 None，diff 只含
+          added courses）；
+        - before_digest / after_digest 指定 → 必须存在（否则
+          SnapshotNotFoundError，不吞异常）；
+        - 学生无任何历史 → SnapshotNotFoundError（"无历史快照"）。
+
+        输出 AcademicSnapshotDiff dict：{student_hash, before_digest,
+        after_digest, before_snapshot, after_snapshot, added_courses,
+        removed_courses, changed_courses, credits_before, credits_after,
+        credit_delta, status_before, status_after, major_before,
+        major_after, snapshot_changed, diff_hash}。
+
+        保证：
+        - **纯数据层差异**：不重新计算 GPA / Risk / Graduation / Planning
+          （需要前后指标时使用历史记录的 derived hashes / Academic Core，
+          本接口不重复实现任何 Intelligence）；
+        - diff_hash 确定性、时间无关；只读、零写入。
+        """
+        from academic_copilot.snapshot_history import compute_snapshot_diff
+
+        service = self._snapshot_service()
+        if after_digest:
+            after_record = service.get_snapshot(student_hash, after_digest)
+            if after_record is None:
+                from academic_copilot.snapshot_history.errors import (
+                    SnapshotNotFoundError,
+                )
+
+                raise SnapshotNotFoundError(
+                    f"快照不存在: student={student_hash} digest={after_digest}"
+                )
+        else:
+            after_record = service.get_latest(student_hash)
+            if after_record is None:
+                from academic_copilot.snapshot_history.errors import (
+                    SnapshotNotFoundError,
+                )
+
+                raise SnapshotNotFoundError(
+                    f"学生无历史快照: {student_hash}"
+                )
+        if before_digest:
+            before_record = service.get_snapshot(student_hash, before_digest)
+            if before_record is None:
+                from academic_copilot.snapshot_history.errors import (
+                    SnapshotNotFoundError,
+                )
+
+                raise SnapshotNotFoundError(
+                    f"快照不存在: student={student_hash} digest={before_digest}"
+                )
+        else:
+            before_record = service.repository.get_history_before(
+                student_hash, after_record.seq
+            )
+        before_snapshot = (
+            service.resolve_student_snapshot(
+                student_hash, before_record.snapshot_digest
+            )
+            if before_record is not None
+            else None
+        )
+        after_snapshot = service.resolve_student_snapshot(
+            student_hash, after_record.snapshot_digest
+        )
+        return compute_snapshot_diff(before_snapshot, after_snapshot).to_dict()
+
+    def refresh_student_snapshot(
+        self, student_hash: str, source: str | None = None
+    ) -> dict:
+        """显式刷新快照历史（Commit 38）——**状态变更操作，必须显式调用**。
+
+        流程：student_hash → source registry（source 或默认）→
+        StudentDataSource.get_snapshot() → 与 latest digest 比较 →
+        相同：{status: "unchanged"}；不同：capture 保存新历史记录
+        {status: "captured"}。
+
+        返回：{student_hash, source_name, status, snapshot_digest,
+        session_id, previous_digest, captured_at, seq, history_count}。
+
+        保证：
+        - **只做 Source → Snapshot → History**：不计算 GPA / Risk /
+          Graduation / Planning，不自动重新规划 / 不通知 / 不选课
+          （Read-only Academic Core，Commit 39 之前不引入趋势/推荐）；
+        - 学生不存在 / Source 不可用 → StudentSourceError 体系向上传播；
+        - **不会自动触发**：任何调用路径都不隐式 refresh（MCP 不暴露
+          refresh 工具；CLI 需显式子命令）。
+        """
+        return self._snapshot_service().refresh(student_hash, source=source)
+
+    # ── Academic Timeline（Commit 39）：只读派生视图 ──────
+
+    def _timeline_service(self) -> Any:
+        """懒装配 AcademicTimelineService（Commit 39）。
+
+        - 复用 snapshot history 的同一 ImmutableSnapshotRepository
+          （Source of Truth 单例，Timeline 只读它）；
+        - 懒装配：裸 kernel 构造不创建任何 DB。
+        """
+        if self._timeline_service_instance is None:
+            from academic_copilot.timeline import AcademicTimelineService
+
+            self._timeline_service_instance = AcademicTimelineService(
+                repository=self._snapshot_service().repository
+            )
+        return self._timeline_service_instance
+
+    def get_academic_timeline(self, student_hash: str) -> dict:
+        """学业时间线（Commit 39）——**只读派生视图**。
+
+        Snapshot History（Source of Truth）→ diff(A,B) → Timeline Events：
+        {student_hash, event_count, events:[{event_id, seq,
+        snapshot_digest, session_id, event_type, title, summary, details,
+        before, after, captured_at, event_hash}], timeline_hash}。
+
+        - 事件类型：SNAPSHOT_CAPTURED / COURSE_ADDED / COURSE_REMOVED /
+          COURSE_CHANGED / CREDIT_CHANGED / STATUS_CHANGED / MAJOR_CHANGED；
+        - 事件按 capture order（seq）排列；首快照只生成 SNAPSHOT_CAPTURED
+          （基线）；
+        - 无历史学生 → event_count=0、events=[]（**不是错误**）；
+        - **Derived Read Model**：从历史动态构建，零持久化、零写入；
+          不修改 snapshot_history DB、不 refresh、不 acquisition；
+        - **不计算 GPA / Risk / Graduation / Planning**——事件只是
+          diff 数据的模板化呈现；timeline_hash 时间无关、可复现；
+        - Timeline 不进 dashboard_hash / 任何 Academic Core hash。
+        """
+        return self._timeline_service().get_timeline(student_hash).to_dict()
+
+    def get_recent_academic_events(
+        self, student_hash: str, limit: int = 10
+    ) -> dict:
+        """最近 N 条时间线事件（Commit 39）——**只读**。
+
+        limit 缺省 10；取完整 Timeline 的时间尾部（保持生成顺序）；
+        limit 非法（< 1）→ InvalidTimelineError。返回结构同
+        get_academic_timeline（timeline_hash 为子集哈希）。
+        """
+        return (
+            self._timeline_service()
+            .get_recent_events(student_hash, limit=limit)
+            .to_dict()
+        )
+
     # ── 学生学业画像（Commit 25 视图 + Commit 24 Layer）──
 
     def get_student_academic_view(
-        self, student: str, major: str = "", version: str = ""
+        self,
+        student: str,
+        major: str = "",
+        version: str = "",
+        source: str | None = None,
     ) -> dict:
         """学生学业画像视图（Commit 25 Step 7）——**只读**。
 
@@ -986,14 +1368,18 @@ class CopilotKernel:
         """
         from academic_copilot.student_profile import StudentProfileService
 
-        service = StudentProfileService()
+        service = StudentProfileService(source=self.get_student_source(source))
         view = service.build_view(student, major, version)
         return view.to_dict()
 
     # ── Academic Copilot Context（Commit 25）：三层只读组合 ──
 
     def get_academic_context(
-        self, student: str, major: str = "", version: str = ""
+        self,
+        student: str,
+        major: str = "",
+        version: str = "",
+        source: str | None = None,
     ) -> dict:
         """Academic Copilot Context 只读查询（Commit 25）——**查询接口，非 Agent**。
 
@@ -1020,8 +1406,130 @@ class CopilotKernel:
         """
         from academic_copilot.context.builder import AcademicContextBuilder
 
-        return AcademicContextBuilder().build_for_student(
-            student, major, version
+        return AcademicContextBuilder(
+            source=self.get_student_source(source)
+        ).build_for_student(student, major, version).to_dict()
+
+    # ── Academic Planning（Commit 26）：确定性学业规划 ──
+
+    def get_academic_plan(
+        self, student_hash: str, source: str | None = None
+    ) -> dict:
+        """学业规划只读查询（Commit 26 Step 6）——**查询接口，非 Agent**。
+
+        AcademicContext（Commit 25 组合）→ AcademicPlanner → AcademicPlan：
+        {student_hash, major, completed_credits, required_credits,
+         remaining_credits, missing_courses, risk_level,
+         recommended_actions, plan_hash}。
+
+        - student_hash：脱敏学生标识（fixture student_id 哈希或 stem，
+          StudentProfileService 同口径）；
+        - remaining_credits = max(0, required - completed)（clamp 0）；
+        - missing_courses = intelligence 段缺失核心课程（确定性排序）；
+        - risk_level 由**本层规则**计算（缺核心课或剩余>=20 → HIGH；
+          10<=剩余<20 → MEDIUM；剩余<10 → LOW），不等同 ADE 判定；
+        - recommended_actions 为**只读建议**（不自动选课、不修改任何数据）。
+
+        保证：
+        - **只读**：仅读 fixture + 知识数据集（零写入 state / registry /
+          release / audit / gate / evaluation）；不 import ADE、不调用
+          answer 链路（get_status 完全不受影响）；
+        - **不参与毕业判定**：本层只输出规划建议，毕业判定仍只回声 ADE；
+        - 无 Agent / 无 LLM：纯结构化规则装配（查询接口，非 Agent）。
+        """
+        from academic_copilot.context.builder import AcademicContextBuilder
+        from academic_copilot.planning import AcademicPlanner
+
+        context = AcademicContextBuilder(
+            source=self.get_student_source(source)
+        ).build_for_student(student_hash)
+        return AcademicPlanner().plan(context).to_dict()
+
+    # ── Academic Explanation（Commit 27）：确定性解释层 ──
+
+    def get_academic_explanation(
+        self, student_hash: str, source: str | None = None
+    ) -> dict:
+        """学业解释只读查询（Commit 27 Step 6）——**查询接口，非 Agent**。
+
+        AcademicPlan（Commit 26）→ AcademicExplanationBuilder →
+        AcademicExplanation：{student_hash, major, risk_level,
+        explanations, summary, explanation_hash}。
+
+        - explanations：结构化解释项 [{type, title, description,
+          evidence, rule}]（确定性排序；无触发 → 单条 KEEP_PACE）；
+        - summary：一段话总结（确定性模板）；
+        - explanation_hash：SHA256(稳定字段)——**无时间 / 随机 / PII**。
+
+        保证：
+        - **只读**：仅读 fixture + 知识数据集（**禁止写** state / registry /
+          release / audit / gate / evaluation）；不 import ADE、不调用
+          answer 链路（get_status 完全不受影响）；
+        - **不参与毕业判定**：解释只回声 plan 风险分级，毕业判定仍只回声 ADE；
+        - 无 Agent / 无 LLM：纯结构化规则生成（查询接口，非 Agent）。
+        """
+        from academic_copilot.context.builder import AcademicContextBuilder
+        from academic_copilot.explanation import AcademicExplanationBuilder
+        from academic_copilot.planning import AcademicPlanner
+
+        context = AcademicContextBuilder(
+            source=self.get_student_source(source)
+        ).build_for_student(student_hash)
+        plan = AcademicPlanner().plan(context)
+        return AcademicExplanationBuilder().build(plan, context).to_dict()
+
+    # ── Academic Dashboard（Commit 28）：综合展示层 ──
+
+    def get_academic_dashboard(
+        self,
+        student_hash: str,
+        refresh: bool = False,
+        version: str = "",
+        source: str | None = None,
+    ) -> dict:
+        """Academic Dashboard 只读查询（Commit 28 Step 5）——**查询接口，非 Agent**。
+
+        组合 StudentProfile + AcademicContext + AcademicPlan +
+        AcademicExplanation → AcademicDashboard：
+        {student_hash, major, academic_status, credits, gpa, risk_level,
+         risk_summary, plan_summary, explanations, recommendations,
+         dashboard_hash}。
+
+        流程（全部只读组合，零重新计算）：
+            student_hash → build_for_student（context）
+            → AcademicPlanner.plan（plan）
+            → AcademicExplanationBuilder.build（explanation）
+            → AcademicDashboardBuilder.build(context.student, context, plan,
+              explanation) → to_dict
+
+        - version 可选：知识数据集版本（缺省 2025，透传 build_for_student）；
+        - GPA / 风险 / 毕业状态等指标全部**回声既有层**，Dashboard 不重算；
+        - dashboard_hash = SHA256(student_hash, profile_hash, context_hash,
+          plan_hash, explanation_hash)——无时间 / 随机 / PII；
+        - refresh 参数兼容保留（fixture 路径无缓存语义，恒为最新只读视图）。
+
+        保证：
+        - **只读**：仅读 fixture + 知识数据集（**禁止写** registry / release /
+          audit / sqlite / state / gate / evaluation）；不 import ADE、
+          不调用 answer 链路；
+        - **不参与毕业判定**：academic_status 回声 intelligence 段
+          （UNKNOWN 如实声明），毕业判定仍只回声 ADE；
+        - 无 Agent / 无 LLM / 无自动决策 / 无自动选课（查询接口，非 Agent）。
+        """
+        from academic_copilot.context.builder import AcademicContextBuilder
+        from academic_copilot.dashboard import AcademicDashboardBuilder
+        from academic_copilot.explanation import AcademicExplanationBuilder
+        from academic_copilot.planning import AcademicPlanner
+
+        context = AcademicContextBuilder(
+            source=self.get_student_source(source)
+        ).build_for_student(
+            student_hash, version=version
+        )
+        plan = AcademicPlanner().plan(context)
+        explanation = AcademicExplanationBuilder().build(plan, context)
+        return AcademicDashboardBuilder().build(
+            context.student, context, plan, explanation
         ).to_dict()
 
     def get_student_profile(
@@ -1029,10 +1537,12 @@ class CopilotKernel:
         student_hash: str,
         refresh: bool = False,
         session: Any = None,
+        source: str | None = None,
     ) -> dict:
         """学生学业画像（Commit 24 Step 5）——**只读**组合查询。
 
-        Student Transcript + Knowledge Dataset → Academic Profile
+        Student Data（Source-first：StudentDataSource 快照 /
+        state 缓存 / bridge） + Knowledge Dataset → Academic Profile
         → Academic Insight（ProfileBuilder，复用 Commit 23 AcademicAnalyzer）：
 
         {student, major, progress, gpa, risk, insight}：
@@ -1046,14 +1556,19 @@ class CopilotKernel:
         - insight：完整 AcademicInsight（risks / recommendations / insight_hash）。
 
         保证：
-        - **只读**：复用 profile 缓存（refresh=False 命中 state 缓存；未命中
-          走 bridge 只读抓取），知识包为只读数据集加载——**不写数据库**、
+        - **只读**：Source-first（Commit 31）——fixture 学生经
+          StudentDataSource 快照直进 ProfileBuilder；EAMS 学生（Source
+          未收录，StudentNotFoundError）回退既有缓存/bridge 路径（复用
+          profile 缓存；refresh=False 命中 state 缓存；未命中走 bridge
+          只读抓取），知识包为只读数据集加载——**不写数据库**、
           不修改 audit / release / registry / gate / state；
         - **不参与毕业判定**：不调用 ADE answer 链路（毕业判定只回声 ADE，
           本层 graduation_status=UNKNOWN 如实声明）；
         - 确定性：同输入同输出（insight_hash / profile_hash 可复现）。
         """
-        profile = self._resolve_profile(student_hash, refresh, session)
+        profile = self._source_profile_or_resolve(
+            student_hash, refresh, session, source
+        )
         package = self._load_profile_package(profile)
         from academic_copilot.student_profile.builder import ProfileBuilder
 
@@ -1073,12 +1588,14 @@ class CopilotKernel:
             "insight": insight.to_dict(),
         }
 
-    def _load_profile_package(self, profile: StudentProfile) -> Any:
+    def _load_profile_package(self, profile: Any) -> Any:
         """学生档案 → 知识数据集包（只读加载；版本兜底 2025）。
 
-        优先用学生入学年级（grade）匹配数据集版本；数据集未收录该版本时
-        兜底 DEFAULT_VERSION（与 StudentProfileService 同口径）。失败抛
-        DatasetLoadError（fail-fast，不静默补全）。
+        专业键：major_code 优先（StudentDataSnapshot 口径），major 兜底
+        （ADE StudentProfile 口径，同既有行为）；版本优先用学生入学年级
+        （grade），数据集未收录该版本时兜底 DEFAULT_VERSION（与
+        StudentProfileService 同口径）。失败抛 DatasetLoadError（fail-fast，
+        不静默补全）。
         """
         from academic_copilot.knowledge_dataset.loader import (
             DatasetLoader,
@@ -1088,12 +1605,16 @@ class CopilotKernel:
 
         loader = DatasetLoader()
         version = str(getattr(profile, "grade", "") or "").strip() or DEFAULT_VERSION
+        major_key = (
+            str(getattr(profile, "major_code", "") or "").strip()
+            or str(getattr(profile, "major", "") or "").strip()
+        )
         try:
-            return loader.load_major_any(str(profile.major), version)
+            return loader.load_major_any(major_key, version)
         except DatasetLoadError:
             if version == DEFAULT_VERSION:
                 raise
-            return loader.load_major_any(str(profile.major), DEFAULT_VERSION)
+            return loader.load_major_any(major_key, DEFAULT_VERSION)
 
     # ── 知识审计（Commit 18）：不可变事件日志只读视图 ────
 

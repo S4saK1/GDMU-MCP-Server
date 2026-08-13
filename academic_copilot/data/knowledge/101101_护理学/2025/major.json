@@ -12,7 +12,7 @@
       "code": "gdmru",
       "name": "广东医科大学"
     },
-    "source_file": "D:\\06_Work\\gdmu_reverse\\gdmu_mcp\\academic-copilot-framework\\data\\plans\\gdmru\\护理学_2023_v1.json",
+    "source_file": "academic-copilot-framework/data/plans/gdmru/护理学_2023_v1.json",
     "source_plan_grade": "2023"
   },
   "schema_version": "1.0",

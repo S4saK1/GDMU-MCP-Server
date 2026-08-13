@@ -7,7 +7,7 @@
   "rules_version": "planner_v1-rules-v1",
   "program_version": "nursing_2023-v1",
   "program_id": "nursing_2023",
-  "rules_file": "D:\\06_Work\\gdmu_reverse\\gdmu_mcp\\academic-copilot-framework\\validation\\benchmarks\\planner_v1\\rules.json",
+  "rules_file": "academic-copilot-framework/validation/benchmarks/planner_v1/rules.json",
   "case_count": 10,
   "case_ids": [
     "planner_case_01",

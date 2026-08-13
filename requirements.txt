@@ -9,8 +9,8 @@ mcp>=1.0.0,<2.0.0
 # 浏览器自动化（仅 browser_login.py 需要）
 playwright>=1.45.0
 
-# 核心库 gdmu-agent —— 本地开发安装（gdmu_mcp 与 gdmu_agent 同仓布局）
-# gdmu_mcp/ 位于 gdmu_reverse 仓库子目录，父目录即 gdmu-agent 包根（含 pyproject.toml + src/）
-# 开发模式: -e .. 会以 editable 方式安装 ../（gdmu_reverse 根）→ 提供 gdmu_agent 模块
-# 发布模式: 替换为 PyPI 引用 `gdmu-agent>=0.1.0`（需先将 gdmu-agent 发布到 PyPI，且包含 F13–F16 综合工具）
--e ..
+# 核心库 gdmu-agent —— 开发期由私有仓库（gdmu_reverse 父目录）以 editable 方式安装
+# 开源发布后不再指向外部仓库；实时采集（server.py / kernel_server.py 数据工具）依赖
+# gdmu-agent 包，按需自行安装：`pip install gdmu-agent`（PyPI 发布后）或使用 `[agent]` extra。
+# 知识库 / 决策内核 / WebUI 不依赖 gdmu-agent，可跳过本行直接使用。
+# -e ..

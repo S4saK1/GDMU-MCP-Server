@@ -1,0 +1,418 @@
+/* ══════════════════════════════════════════════════════════════════
+   ACADEMIC COPILOT — Pages（Commit 30 Web Application）
+   在 Commit 29 视觉语言内新增页面组件：
+   中文为主 + 小型 HUD secondary label；deep navy / cyan glow /
+   细边框 / HUD 括号 / monospace 技术标签 / 锐利矩形面板。
+   不引入普通 SaaS / Material / Bootstrap 风格。
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 页面容器 ── */
+.page[hidden] {
+  display: none;
+}
+
+.page-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-head h1 {
+  font-family: var(--font-ui);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: var(--chrome-light);
+  font-weight: 600;
+}
+
+.page-head h1::before {
+  content: "//";
+  color: var(--cyan);
+  margin-right: var(--space-2);
+  font-family: var(--font-mono);
+  text-shadow: 0 0 12px var(--glow);
+}
+
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  letter-spacing: var(--letter-space-tech);
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: var(--space-2);
+}
+
+.page-section {
+  margin: var(--space-5) 0 var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+
+.page-section::before {
+  content: "▮";
+  color: var(--cyan);
+  margin-right: var(--space-2);
+  font-size: 0.85em;
+  text-shadow: 0 0 10px var(--glow);
+}
+
+/* ── 数据表（课程 / 模块）── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  font-size: var(--fs-body);
+}
+
+.data-table th {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  letter-spacing: var(--letter-space-tech);
+  color: var(--electric-blue);
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, rgba(18, 29, 50, 0.9), rgba(10, 16, 29, 0.7));
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid rgba(83, 168, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.data-table tbody tr:hover {
+  background: rgba(35, 213, 244, 0.05);
+}
+
+/* 课程行（键盘可访问：整行按钮） */
+.course-row {
+  transition: background 160ms ease;
+}
+
+.course-open {
+  font: inherit;
+  color: var(--cyan);
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.course-open:hover {
+  text-shadow: 0 0 12px var(--glow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── 课程工具栏（搜索 + 过滤）── */
+.course-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  background: rgba(10, 16, 29, 0.6);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-field label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  letter-spacing: var(--letter-space-tech);
+  color: var(--text-muted);
+}
+
+.search-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.course-search {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+}
+
+.course-search:focus-visible {
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px var(--glow);
+}
+
+.course-count {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  margin-bottom: var(--space-2);
+}
+
+.course-list-wrap {
+  margin-bottom: var(--space-4);
+}
+
+/* ── 课程详情面板 ── */
+.course-detail {
+  border: 1px solid var(--border-strong);
+  background: rgba(8, 13, 24, 0.8);
+  box-shadow: 0 0 24px rgba(35, 213, 244, 0.12);
+  margin-bottom: var(--space-4);
+}
+
+.course-detail .panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-close {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.detail-close:hover {
+  color: var(--cyan);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* ── 毕业要求 ── */
+.grad-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.grad-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(20, 32, 56, 0.85), rgba(9, 14, 26, 0.9));
+  box-shadow: var(--shadow-panel);
+}
+
+.requirement-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.requirement-item {
+  border: 1px solid var(--border);
+  background: var(--surface-glass);
+}
+
+.requirement-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: linear-gradient(180deg, rgba(18, 29, 50, 0.9), rgba(10, 16, 29, 0.7));
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.requirement-toggle .chevron {
+  margin-left: auto;
+}
+
+.requirement-body {
+  padding: var(--space-3) var(--space-4);
+}
+
+.requirement-credits {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+}
+
+/* ── 系统页 ── */
+.arch-chain {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  counter-reset: arch;
+}
+
+.arch-node {
+  position: relative;
+  counter-increment: arch;
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  letter-spacing: 0.04em;
+  color: var(--chrome-light);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(20, 32, 56, 0.8), rgba(9, 14, 26, 0.6));
+  max-width: 420px;
+}
+
+.arch-node::before {
+  content: counter(arch, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  color: var(--cyan);
+  margin-right: var(--space-3);
+  text-shadow: 0 0 8px var(--glow);
+}
+
+.arch-node:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  left: var(--space-4);
+  bottom: -14px;
+  color: var(--blue);
+  font-size: var(--fs-small);
+}
+
+.major-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-2);
+}
+
+.major-item {
+  border: 1px solid rgba(83, 168, 255, 0.14);
+  background: rgba(10, 16, 29, 0.6);
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+}
+
+.source-note {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--fs-tiny);
+}
+
+/* ── 导航 HUD 副标签 + 品牌副标题 + 状态芯片 ── */
+.nav-item .nav-hud {
+  display: block;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.nav-item.is-active .nav-hud {
+  color: var(--cyan);
+  opacity: 1;
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.status-chip {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+/* ── 响应式：课程表 → 卡片（Mobile，禁止整页横滚）── */
+@media (max-width: 767px) {
+  .course-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grad-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  /* 课程表在 Mobile 改为卡片（硬缩放 Table 会破坏可读性） */
+  .course-table,
+  .course-table thead,
+  .course-table tbody,
+  .course-table tr,
+  .course-table th,
+  .course-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .course-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .course-table tbody {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .course-table .course-row {
+    border: 1px solid var(--border);
+    background: rgba(10, 16, 29, 0.6);
+    padding: var(--space-2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .course-table .course-row td {
+    border: none;
+    padding: 2px var(--space-2);
+    font-size: var(--fs-small);
+  }
+
+  .course-table .course-row td:first-child {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    color: var(--cyan);
+    border-bottom: 1px dashed rgba(83, 168, 255, 0.25);
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-1);
+  }
+}

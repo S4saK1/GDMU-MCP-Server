@@ -1,6 +1,6 @@
 """Academic 决策工具 MCP 层 — student_hash 输入 → CopilotKernel → {ok, data}。
 
-暴露 24 个工具（覆盖用户故事六要素 + 语义层 + 对账 + 评估 + 接入状态 + 发布 + 闸门 + 审计 + 溯源 + 学业智能 + 专业知识展示 + Academic View + 学生学业进度 + 学生学业画像 + Academic Copilot Context）：
+暴露 30 个工具（覆盖用户故事六要素 + 语义层 + 对账 + 评估 + 接入状态 + 发布 + 闸门 + 审计 + 溯源 + 学业智能 + 专业知识展示 + Academic View + 学生学业进度 + 学生学业画像 + Academic Copilot Context + Academic Planning + Academic Explanation + Academic Dashboard + Snapshot History + Academic Timeline）：
   academic.get_status         — 毕业状态 + 缺失项 + 证据链
   academic.check_risk         — 风险等级 + 评分 + 证据原因
   academic.plan_recovery      — 补救行动
@@ -23,6 +23,22 @@
                 Academic Profile + Academic Insight；查询接口，非 Agent，只读）
   academic.get_academic_context — 学业上下文（Student Profile + Academic Knowledge
                 + Academic Intelligence → 单一确定性 context_hash；查询接口，非 Agent）
+  academic.get_academic_plan — 学业规划（Context → AcademicPlan：学分缺口 + 缺失
+                课程 + 风险分级 + 建议，确定性 plan_hash；查询接口，非 Agent）
+  academic.get_academic_explanation — 学业解释（Plan → AcademicExplanation：
+                结构化解释项 + summary，确定性 explanation_hash；查询接口，非 Agent）
+  academic.get_dashboard — 学业总览（Context + Plan + Explanation → AcademicDashboard：
+                学分 + GPA + 风险 + 问题 + 建议，确定性 dashboard_hash；查询接口，非 Agent）
+  academic.get_snapshot_history — 不可变快照历史（Commit 38：capture order ASC，
+                只读展示，含 digest / session_id / derived hashes）
+  academic.get_snapshot_diff — 快照差异（Commit 38：added/removed/changed courses +
+                学分/状态/专业变化，纯数据层比较，确定性 diff_hash）
+  academic.get_academic_timeline — 学业时间线（Commit 39：Snapshot History →
+                Timeline Events，7 种数据层事件 + 确定性 timeline_hash；
+                可选 limit 返回最近 N 条；只读派生视图，无 Intelligence）
+
+**不暴露 refresh / source switching / write action**：refresh 是状态变更
+操作（写入历史），MCP 默认只读展示（Kernel / CLI 提供显式 refresh）。
 
 本层只做参数解析与结果包装；不包含任何毕业判定逻辑，不修改 CopilotResponse。
 """
@@ -36,7 +52,9 @@ from copilot.response import CopilotResponse
 from academic_copilot.kernel import CopilotKernel
 from academic_copilot.knowledge_dataset import DatasetLoadError
 from academic_copilot.knowledge_gate.exceptions import KnowledgeGateError
+from academic_copilot.snapshot_history import SnapshotHistoryError
 from academic_copilot.student_profile import StudentNotFoundError
+from academic_copilot.timeline import TimelineError
 from academic_copilot.validation import ProfileValidationError
 
 ACADEMIC_TOOL_SPECS = (
@@ -299,6 +317,40 @@ ACADEMIC_TOOL_SPECS = (
         },
     },
     {
+        "name": "academic.get_academic_plan",
+        "description": "学业规划（Academic Planning Layer，Commit 26）：student_hash → {student_hash, major, completed_credits, required_credits, remaining_credits, missing_courses, risk_level, recommended_actions, plan_hash}；Context → AcademicPlan 确定性规则装配，只读建议（不自动选课）；查询接口，非 Agent",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_academic_explanation",
+        "description": "学业解释（Academic Explanation Layer，Commit 27）：student_hash → {student_hash, major, risk_level, explanations, summary, explanation_hash}；Plan → AcademicExplanation 确定性结构化解释（每条含 type/title/description/evidence/rule）；查询接口，非 Agent，只读",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_dashboard",
+        "description": "学业总览（Academic Dashboard View Layer，Commit 28）：student_hash + 可选 version → {major, credits, gpa, risk, summary, recommendations}；Context + Plan + Explanation 组合的学生视角综合展示，确定性 dashboard_hash；查询接口，非 Agent，只读",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "version": {"type": "string"},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
         "name": "academic.analyze_academic_state",
         "description": "学业智能分析（GPA + 学分进度 + 毕业风险 + 建议；确定性 insight_hash；只读）",
         "inputSchema": {
@@ -318,6 +370,42 @@ ACADEMIC_TOOL_SPECS = (
             "properties": {
                 "student_hash": {"type": "string"},
                 "refresh": {"type": "boolean", "default": False},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_snapshot_history",
+        "description": "快照历史（Snapshot History Layer，Commit 38）：student_hash → {count, snapshots:[{snapshot_digest, session_id, source_name, captured_at, seq, academic_snapshot, profile_hash, ...}]}；不可变 capture order，只读",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_snapshot_diff",
+        "description": "快照差异（Snapshot History Layer，Commit 38）：student_hash + 可选 before_digest/after_digest → {added_courses, removed_courses, changed_courses, credits_before/after/delta, status_before/after, major_before/after, snapshot_changed, diff_hash}；纯数据层比较（不重算 GPA/风险/毕业/规划），只读",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "before_digest": {"type": "string"},
+                "after_digest": {"type": "string"},
+            },
+            "required": ["student_hash"],
+        },
+    },
+    {
+        "name": "academic.get_academic_timeline",
+        "description": "学业时间线（Timeline Layer，Commit 39）：student_hash + 可选 limit → {event_count, events:[{event_type, title, summary, details, seq, snapshot_digest, event_hash, ...}], timeline_hash}；Snapshot History → Timeline Events（SNAPSHOT_CAPTURED/COURSE_ADDED/COURSE_REMOVED/COURSE_CHANGED/CREDIT_CHANGED/STATUS_CHANGED/MAJOR_CHANGED）；只读派生视图，无 Intelligence / 无 refresh / 无 write",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "student_hash": {"type": "string"},
+                "limit": {"type": "integer"},
             },
             "required": ["student_hash"],
         },
@@ -453,8 +541,34 @@ class AcademicToolHandler:
                 return self.get_student_profile(
                     student_hash, refresh=refresh, session=session
                 )
+            if name == "academic.get_academic_plan":
+                return self.get_academic_plan(student_hash)
+            if name == "academic.get_academic_explanation":
+                return self.get_academic_explanation(student_hash)
+            if name == "academic.get_dashboard":
+                return self.get_dashboard(
+                    student_hash, str(arguments.get("version", ""))
+                )
+            if name == "academic.get_snapshot_history":
+                return self.get_snapshot_history(student_hash)
+            if name == "academic.get_snapshot_diff":
+                return self.get_snapshot_diff(
+                    student_hash,
+                    str(arguments.get("before_digest", "")),
+                    str(arguments.get("after_digest", "")),
+                )
+            if name == "academic.get_academic_timeline":
+                return self.get_academic_timeline(
+                    student_hash, arguments.get("limit")
+                )
         except ProfileValidationError as e:
             # 数据质量不合格：统一错误契约 {ok:false, error:{code, detail}}
+            return {"ok": False, "error": e.to_dict()}
+        except SnapshotHistoryError as e:
+            # 快照历史错误（未知 digest / 无历史）：统一错误契约
+            return {"ok": False, "error": e.to_dict()}
+        except TimelineError as e:
+            # Timeline 错误（非法 limit / start/end）：统一错误契约
             return {"ok": False, "error": e.to_dict()}
         except ValueError as e:
             if "training program not found" in str(e):
@@ -786,6 +900,86 @@ class AcademicToolHandler:
             }
         return {"ok": True, "data": context}
 
+    def get_academic_plan(self, student_hash: str) -> dict:
+        """学业规划（Commit 26 Step 7）——**查询接口，非 Agent**。
+
+        {student_hash, major, completed_credits, required_credits,
+         remaining_credits, missing_courses, risk_level,
+         recommended_actions, plan_hash}；
+        Context → AcademicPlan 确定性规则装配；只读建议（不自动选课）；
+        零写入、零状态流转；不参与任何毕业判断。
+        """
+        try:
+            plan = self._kernel.get_academic_plan(student_hash)
+        except StudentNotFoundError as e:
+            return {
+                "ok": False,
+                "error": {"code": "STUDENT_NOT_FOUND", "detail": str(e)},
+            }
+        except DatasetLoadError as e:
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
+        return {"ok": True, "data": plan}
+
+    def get_academic_explanation(self, student_hash: str) -> dict:
+        """学业解释（Commit 27 Step 7）——**查询接口，非 Agent**。
+
+        {student_hash, major, risk_level, explanations, summary,
+         explanation_hash}；Plan → AcademicExplanation 确定性结构化解释；
+        只读 fixture + 知识数据集；零写入、零状态流转；不参与任何毕业判断。
+        """
+        try:
+            explanation = self._kernel.get_academic_explanation(student_hash)
+        except StudentNotFoundError as e:
+            return {
+                "ok": False,
+                "error": {"code": "STUDENT_NOT_FOUND", "detail": str(e)},
+            }
+        except DatasetLoadError as e:
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
+        return {"ok": True, "data": explanation}
+
+    def get_dashboard(self, student_hash: str, version: str = "") -> dict:
+        """学业总览（Commit 28 Step 6）——**查询接口，非 Agent**。
+
+        {major, credits, gpa, risk, summary, recommendations}：
+        Context + Plan + Explanation 组合的学生视角综合展示
+        （确定性 dashboard_hash 保证同输入同输出）。
+
+        只读 fixture + 知识数据集；零写入、零状态流转；
+        不参与任何毕业判断。
+        """
+        try:
+            dashboard = self._kernel.get_academic_dashboard(
+                student_hash, version=version
+            )
+        except StudentNotFoundError as e:
+            return {
+                "ok": False,
+                "error": {"code": "STUDENT_NOT_FOUND", "detail": str(e)},
+            }
+        except DatasetLoadError as e:
+            return {
+                "ok": False,
+                "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
+            }
+        return {
+            "ok": True,
+            "data": {
+                "major": dashboard["major"],
+                "credits": dashboard["credits"],
+                "gpa": dashboard["gpa"],
+                "risk": dashboard["risk_level"],
+                "summary": dashboard["risk_summary"],
+                "recommendations": dashboard["recommendations"],
+            },
+        }
+
     def analyze_academic_state(
         self, student_hash: str, refresh: bool = False, session: Any = None
     ) -> dict:
@@ -824,3 +1018,58 @@ class AcademicToolHandler:
                 "ok": False,
                 "error": {"code": "MAJOR_NOT_FOUND", "detail": str(e)},
             }
+
+    def get_snapshot_history(self, student_hash: str) -> dict:
+        """快照历史（Commit 38 Step 9）——**只读**。
+
+        {student_hash, count, snapshots:[{snapshot_digest, session_id,
+        source_name, captured_at, seq, academic_snapshot, profile_hash,
+        context_hash, plan_hash, explanation_hash, dashboard_hash}]}。
+
+        capture order ASC（不可变历史）；无历史学生 → count=0（不是错误）。
+        只读展示；MCP 不提供 refresh（状态变更操作，默认只读）。
+        """
+        return {
+            "ok": True,
+            "data": self._kernel.get_snapshot_history(student_hash),
+        }
+
+    def get_snapshot_diff(
+        self,
+        student_hash: str,
+        before_digest: str = "",
+        after_digest: str = "",
+    ) -> dict:
+        """快照差异（Commit 38 Step 9）——**只读**。
+
+        {student_hash, added_courses, removed_courses, changed_courses,
+        credits_before/after/delta, status_before/after, major_before/after,
+        snapshot_changed, diff_hash}。
+
+        纯数据层比较（不重算 GPA / 风险 / 毕业 / 规划）；diff_hash
+        确定性、时间无关；未知 digest → {ok:false, SNAPSHOT_NOT_FOUND}。
+        """
+        return {
+            "ok": True,
+            "data": self._kernel.get_snapshot_diff(
+                student_hash, before_digest, after_digest
+            ),
+        }
+
+    def get_academic_timeline(self, student_hash: str, limit: Any = None) -> dict:
+        """学业时间线（Commit 39 Step 7）——**只读**。
+
+        {student_hash, event_count, events:[...], timeline_hash}；
+        limit 缺省 → 完整 Timeline；limit 给定 → 最近 N 条事件
+        （limit 非法：非正整数 → {ok:false, INVALID_TIMELINE}，不静默）。
+
+        只读派生视图：无 refresh / 无 source switching / 无 write action；
+        事件只有 7 种数据层类型，无 GPA/风险/趋势/推荐。
+        """
+        if limit is None:
+            data = self._kernel.get_academic_timeline(student_hash)
+        else:
+            data = self._kernel.get_recent_academic_events(
+                student_hash, limit=int(limit)
+            )
+        return {"ok": True, "data": data}

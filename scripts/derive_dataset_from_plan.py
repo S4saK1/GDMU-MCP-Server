@@ -40,6 +40,16 @@ install()
 
 _SCHOOL = {"name": "广东医科大学", "code": "gdmru"}
 
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _repo_relative(p: Path) -> str:
+    """仓库内路径存相对形式，避免把开发者本机绝对路径写进数据集。"""
+    try:
+        return str(p.resolve().relative_to(_REPO_ROOT)).replace("\\", "/")
+    except ValueError:
+        return p.name
+
 # plan 模块 type → 语义层 ModuleType
 _PLAN_TYPE_MAP = {
     "required": "MANDATORY",
@@ -295,7 +305,7 @@ def derive(plan_path: str | Path, *, version: str, prefix: str,
         "provenance": {
             "school": _SCHOOL,
             "data_class": "official",
-            "source_file": str(plan_path.resolve()),
+            "source_file": _repo_relative(plan_path),
             "source_plan_grade": str(plan.get("grade") or ""),
             "generated_by": "scripts/derive_dataset_from_plan.py",
         },

@@ -13,10 +13,11 @@
 - `build(profile, package)`：成绩单（鸭子类型）+ 知识包 → Context
   （**复用** ProfileBuilder.build_with_insight 与
   AcademicViewService.get_major_profile，不重写任何规则）；
-- `build_for_student(student, major, version)`：fixture 学生 → Context
-  （StudentProfileService.load_student + 鸭子转换 + DatasetLoader 知识包；
-  版本缺省 2025，major 缺省用学生档案 major_code——与
-  StudentProfileService.build_view 同口径）。
+- `build_for_student(student, major, version)`：学生 → Context
+  （StudentDataSource 注入时直接消费 StudentDataSnapshot——鸭子直进
+  ProfileBuilder；缺省走 StudentProfileService，其加载同样委托
+  FixtureStudentDataSource，单入口不变；版本缺省 2025，major 缺省用
+  学生档案 major_code——与 StudentProfileService.build_view 同口径）。
 
 只读：零写入、零状态流转、无 LLM / 无 RAG / 无向量数据库；不 import ADE
 （鸭子类型输入）；不触碰任何仓库。学生标识一律确定性脱敏哈希
@@ -36,6 +37,7 @@ from academic_copilot.student_profile.service import (
     DEFAULT_VERSION,
     StudentProfileService,
 )
+from academic_copilot.student_source.source import StudentDataSource
 
 __all__ = ["AcademicContextBuilder"]
 
@@ -95,11 +97,16 @@ class AcademicContextBuilder:
         view_service: AcademicViewService | None = None,
         students: StudentProfileService | None = None,
         loader: DatasetLoader | None = None,
+        source: StudentDataSource | None = None,
     ):
         self._profile_builder = profile_builder or ProfileBuilder()
         self._view_service = view_service or AcademicViewService()
         self._students = students or StudentProfileService()
         self._loader = loader or DatasetLoader()
+        # 数据源注入（Commit 31）：给定 source → build_for_student 直接消费
+        # StudentDataSnapshot（鸭子直进 ProfileBuilder）；缺省保留 students
+        # 路径——其加载本身已委托 FixtureStudentDataSource，fixture 单入口不变。
+        self._source = source
 
     # ── 成绩单 + 知识包 → Context ─────────────────────────
 
@@ -126,21 +133,29 @@ class AcademicContextBuilder:
             intelligence=result["insight"],
         )
 
-    # ── fixture 学生 → Context ────────────────────────────
+    # ── 学生 → Context（Commit 31：优先 StudentDataSource 快照）──
 
     def build_for_student(
         self, student: str, major: str = "", version: str = ""
     ) -> AcademicCopilotContext:
-        """fixture 学生 + 培养方案 → AcademicCopilotContext（只读）。
+        """学生 + 培养方案 → AcademicCopilotContext（只读）。
 
-        - student：fixture 标识（文件名 stem 或 student_id，
-          StudentProfileService 同口径）；student_id → student_id_hash
-          （确定性脱敏哈希）；
+        - student：学生标识（fixture stem 或 student_hash，StudentDataSource
+          同口径）；student_id → student_hash（确定性脱敏哈希）；
+        - source 注入：StudentDataSnapshot 鸭子直进 ProfileBuilder；
+          缺省：StudentProfileService 加载（内部同样委托
+          FixtureStudentDataSource，单入口不变）；
         - major 缺省 → 用学生档案 major_code（允许显式对照任意培养方案，
           只读）；version 缺省 → 2025（DEFAULT_VERSION）；
         - 学生不存在 → StudentNotFoundError；专业/版本未收录 →
           DatasetLoadError（fail-fast，不静默补全、不臆造数据）。
         """
+        if self._source is not None:
+            snapshot = self._source.get_snapshot(student)
+            version = version or DEFAULT_VERSION
+            major_key = str(major).strip() or snapshot.major_code
+            package = self._loader.load_major_any(major_key, version)
+            return self.build(snapshot, package)
         profile = self._students.load_student(student)
         version = version or DEFAULT_VERSION
         major_key = str(major).strip() or profile.major_code

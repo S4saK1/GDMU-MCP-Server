@@ -440,7 +440,7 @@ def test_mcp_specs_present():
     names = {spec["name"] for spec in ACADEMIC_TOOL_SPECS}
     assert "academic.get_major_profile" in names
     assert "academic.list_courses" in names
-    assert len(ACADEMIC_TOOL_SPECS) == 24  # Commit 25 Context Layer 新增 get_academic_context
+    assert len(ACADEMIC_TOOL_SPECS) == 30  # Commit 25-28 新增 Context/Planning/Explanation/Dashboard 层 + Commit 38 Snapshot History + Commit 39 Timeline
 
 
 def test_mcp_get_major_profile(handler):

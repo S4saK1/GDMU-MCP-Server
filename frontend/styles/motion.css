@@ -1,0 +1,91 @@
+/* ══════════════════════════════════════════════════════════════════
+   ACADEMIC COPILOT — Motion（信息优先的入场编排）
+   2Advanced 的视觉冲击 + 现代 Web 的信息效率：
+   background fade → system init → academic state（SVG 环绘制）
+   → metrics reveal → panels settle；总时长 < 1.5s。
+   不做 30s Flash intro；不阻塞操作；无大型循环动画。
+   prefers-reduced-motion: reduce → 全部瞬间完成（JS + CSS 双保险）。
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 渐进增强：仅当 JS 添加 html.motion 后才隐藏元素（无 JS 时全部可见） */
+html.motion [data-enter] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 480ms ease-out,
+    transform 480ms ease-out;
+}
+
+/* stage-bg：背景淡入（t=0） */
+html.motion.stage-bg body {
+  animation: fade-in 320ms ease-out;
+}
+
+/* stage-init：header / demo 条 / 状态行（t≈140ms） */
+html.motion.stage-init [data-enter="init"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* stage-state：Academic State 显现 + 学分环绘制（t≈360ms） */
+html.motion.stage-state [data-enter="state"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 三个状态格交错（+80ms / +160ms，总仍 < 1.5s） */
+html.motion.stage-state .state-grid .state-cell:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+html.motion.stage-state .state-grid .state-cell:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+html.motion.stage-state .credits-ring .ring-arc {
+  animation: ring-draw 760ms ease-out forwards 140ms;
+}
+
+/* stage-metrics：面板行（t≈640ms） */
+html.motion.stage-metrics [data-enter="metrics"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* stage-panels：下面板 + footer（t≈900ms） */
+html.motion.stage-panels [data-enter="panels"],
+html.motion.stage-panels [data-enter="footer"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* reduced-motion：关闭全部主要动效 */
+html.motion-reduced [data-enter] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 关键帧 */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 环绘制：from 覆盖起始 offset，to 取元素内联值（JS 设置） */
+@keyframes ring-draw {
+  from { stroke-dashoffset: 175.93; }
+}
+
+/* 静息光效：仅 Academic State 一处极轻呼吸（reduced-motion 下关闭） */
+@media (prefers-reduced-motion: no-preference) {
+  .state-cell--gpa .cell-value {
+    animation: glow-breathe 6s ease-in-out infinite;
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { text-shadow: 0 0 18px rgba(61, 123, 255, 0.35); }
+  50% { text-shadow: 0 0 34px rgba(61, 123, 255, 0.6); }
+}

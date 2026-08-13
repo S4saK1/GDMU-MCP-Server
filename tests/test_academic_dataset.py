@@ -862,7 +862,7 @@ def test_mcp_spec_present():
     assert "academic.get_major_knowledge" in names
     spec = next(s for s in ACADEMIC_TOOL_SPECS if s["name"] == "academic.get_major_knowledge")
     assert spec["inputSchema"]["required"] == ["major", "version"]
-    assert len(names) == 24  # Commit 24 新增 get_major_profile / list_courses + Commit 24 Layer get_student_profile + Commit 25 Context get_academic_context
+    assert len(names) == 30  # ... Commit 28 Dashboard + Commit 38 Snapshot History + Commit 39 Timeline
 
 
 def test_mcp_get_major_knowledge(kernel_env):

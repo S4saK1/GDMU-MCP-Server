@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic Copilot — 结构化学业知识系统 Web Application（Commit 30）">
+  <title>ACADEMIC COPILOT — 学业系统</title>
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/pages.css">
+  <link rel="stylesheet" href="./styles/motion.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' fill='%2304060c' stroke='%2323d5f4'/%3E%3Cpath d='M16 6 26 16 16 26 6 16Z' fill='none' stroke='%233d7bff'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2323d5f4'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <!-- ═══ App Shell：Header ═══ -->
+  <header class="site-header" data-enter="init">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle class="mark-ring" cx="16" cy="16" r="14"></circle>
+        <path class="mark-core" d="M16 4 28 16 16 28 4 16Z"></path>
+        <circle class="mark-core" cx="16" cy="16" r="2.5"></circle>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">ACADEMIC</span>
+        <span class="brand-name brand-name--accent">COPILOT</span>
+        <span class="brand-subtitle">STRUCTURED ACADEMIC KNOWLEDGE SYSTEM</span>
+      </div>
+    </div>
+
+    <!-- ═══ App Shell：Navigation ═══ -->
+    <nav class="main-nav" id="main-nav" aria-label="主导航">
+      <a class="nav-item is-active" href="#/dashboard" data-route="dashboard" data-nav="概览">概览<span class="nav-hud">OVERVIEW</span></a>
+      <a class="nav-item" href="#/profile" data-route="profile" data-nav="专业">专业<span class="nav-hud">PROFILE</span></a>
+      <a class="nav-item" href="#/courses" data-route="courses" data-nav="课程">课程<span class="nav-hud">COURSES</span></a>
+      <a class="nav-item" href="#/graduation" data-route="graduation" data-nav="毕业">毕业<span class="nav-hud">GRADUATION</span></a>
+      <a class="nav-item" href="#/system" data-route="system" data-nav="系统">系统<span class="nav-hud">SYSTEM</span></a>
+    </nav>
+
+    <!-- ═══ App Shell：Status Bar ═══ -->
+    <div class="system-status" data-enter="init">
+      <span class="status-chip">2025</span>
+      <span class="status-chip">LOCAL</span>
+      <span class="status-chip">READ ONLY</span>
+      <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+      <span class="status-text" id="system-status">SYSTEM // OFFLINE</span>
+    </div>
+  </header>
+
+  <!-- Demo 条（演示模式：只加载仓库 fixture 学生） -->
+  <div class="demo-strip" data-enter="init">
+    <label for="demo-select">演示学生</label>
+    <select class="demo-select" id="demo-select" aria-label="选择演示学生"></select>
+    <span class="demo-meta mono" id="demo-meta">-- // -- // --</span>
+  </div>
+
+  <!-- ═══ App Shell：Page Container ═══ -->
+  <main class="shell" id="main">
+    <div class="status-line" id="status-line" role="status" aria-live="polite"></div>
+
+    <!-- 概览（学业状态）—— Commit 29 Dashboard，保持信息层级 -->
+    <div class="page" data-page="dashboard" id="page-dashboard">
+      <section class="academic-state" aria-labelledby="state-title" data-enter="state">
+        <div class="state-eyebrow">
+          <span class="rule" aria-hidden="true"></span>
+          <h1 id="state-title">学业状态 <span class="hud-label">ACADEMIC STATE</span></h1>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="state-grid">
+          <div class="state-cell state-cell--gpa" data-enter="state">
+            <span class="cell-label">GPA</span>
+            <span class="cell-value" id="gpa-value">--.--</span>
+            <span class="cell-class" id="gpa-class"></span>
+            <span class="cell-caption">4.0 SCALE // 确定性计算</span>
+          </div>
+          <div class="state-cell state-cell--risk" data-enter="state">
+            <span class="cell-label">学业风险 ACADEMIC RISK</span>
+            <span class="cell-value" id="risk-value">--</span>
+            <div class="risk-meter" id="risk-meter" role="img" aria-label="风险等级：待定">
+              <span class="risk-seg risk-seg--low" aria-hidden="true"></span>
+              <span class="risk-seg risk-seg--medium" aria-hidden="true"></span>
+              <span class="risk-seg risk-seg--high" aria-hidden="true"></span>
+            </div>
+            <div class="risk-scale" aria-hidden="true">
+              <span>低</span><span>中</span><span>高</span>
+            </div>
+          </div>
+          <div class="state-cell state-cell--credits" data-enter="state">
+            <span class="cell-label">已完成学分 CREDITS</span>
+            <div class="credits-block">
+              <svg class="credits-ring" viewBox="0 0 64 64" role="img" aria-label="学分完成进度">
+                <circle class="ring-track" cx="32" cy="32" r="28"></circle>
+                <circle class="ring-arc" id="credits-ring-arc" cx="32" cy="32" r="28"
+                        transform="rotate(-90 32 32)"></circle>
+                <text class="ring-value" x="32" y="36" text-anchor="middle" id="credits-ring-pct">--</text>
+              </svg>
+              <div>
+                <span class="cell-value" id="credits-value">-- / --</span>
+                <div class="seg-bar" id="credits-bar" role="progressbar" aria-valuemin="0"
+                     aria-valuemax="100" aria-label="学分完成进度"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="panels-row" data-enter="metrics">
+        <section class="panel" id="identity" aria-labelledby="identity-title">
+          <div class="panel-header">
+            <span class="panel-index">专业信息 PROFILE</span>
+            <span class="panel-title" id="identity-title">专业信息</span>
+            <span class="badge badge--neutral" id="identity-status">UNKNOWN</span>
+          </div>
+          <div class="panel-body">
+            <div class="kv-grid" id="identity-grid">
+              <div class="kv-item"><span class="kv-key">专业名称</span><span class="kv-value" id="id-major">--</span></div>
+              <div class="kv-item"><span class="kv-key">专业代码</span><span class="kv-value" id="id-code">--</span></div>
+              <div class="kv-item"><span class="kv-key">所属学院</span><span class="kv-value" id="id-college">--</span></div>
+              <div class="kv-item"><span class="kv-key">学位</span><span class="kv-value" id="id-degree">--</span></div>
+              <div class="kv-item"><span class="kv-key">课程数量</span><span class="kv-value" id="id-courses">--</span></div>
+              <div class="kv-item"><span class="kv-key">总学分</span><span class="kv-value" id="id-total">--</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="curriculum" aria-labelledby="curriculum-title">
+          <div class="panel-header">
+            <span class="panel-index">培养方案 CURRICULUM</span>
+            <span class="panel-title" id="curriculum-title">培养方案</span>
+          </div>
+          <div class="panel-body">
+            <div class="kv-grid">
+              <div class="kv-item"><span class="kv-key">总学分</span><span class="kv-value" id="cur-required">--</span></div>
+              <div class="kv-item"><span class="kv-key">已完成</span><span class="kv-value" id="cur-completed">--</span></div>
+              <div class="kv-item"><span class="kv-key">剩余</span><span class="kv-value" id="cur-remaining">--</span></div>
+              <div class="kv-item"><span class="kv-key">完成率</span><span class="kv-value" id="cur-pct">--</span></div>
+            </div>
+            <div class="seg-bar" id="cur-bar" style="margin-top:14px" role="progressbar"
+                 aria-valuemin="0" aria-valuemax="100" aria-label="学分进度"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="planning" aria-labelledby="planning-title">
+          <div class="panel-header">
+            <span class="panel-index">学业规划 PLANNING</span>
+            <span class="panel-title" id="planning-title">学业规划</span>
+          </div>
+          <div class="panel-body">
+            <span class="kv-key">剩余学分</span>
+            <div class="plan-remaining" id="plan-remaining">--</div>
+            <span class="kv-key" style="display:block;margin-top:14px">下一步建议</span>
+            <div class="plan-action" id="plan-action">--</div>
+            <p class="mono" id="plan-note" style="margin-top:12px;font-size:var(--fs-tiny);color:var(--text-muted)"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="panels-grid" data-enter="panels">
+        <section class="panel" id="core" aria-labelledby="core-title">
+          <button class="panel-header panel-header--toggle" id="core-toggle" type="button"
+                  aria-expanded="false" aria-controls="core-body">
+            <span class="panel-index">核心课程 CORE</span>
+            <span class="panel-title" id="core-title">核心课程状态</span>
+            <span class="badge badge--danger" id="core-count">-- MISSING</span>
+            <span class="chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="panel-body panel-body--collapse" id="core-body">
+            <div>
+              <p class="mono" style="color:var(--text-muted);font-size:var(--fs-tiny);margin-bottom:10px">
+                证据 // CORE_COURSE_MISSING
+              </p>
+              <ul class="course-list" id="core-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="explanation" aria-labelledby="explanation-title">
+          <div class="panel-header">
+            <span class="panel-index">风险说明 EXPL</span>
+            <span class="panel-title" id="explanation-title">风险说明</span>
+          </div>
+          <div class="panel-body">
+            <p class="mono" id="explanation-summary" style="color:var(--text-muted);font-size:var(--fs-tiny);margin-bottom:10px"></p>
+            <ol class="explanation-list" id="explanation-list"></ol>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 专业（Academic Profile） -->
+    <div class="page" data-page="profile" id="page-profile" hidden></div>
+
+    <!-- 课程（Courses） -->
+    <div class="page" data-page="courses" id="page-courses" hidden></div>
+
+    <!-- 毕业（Graduation） -->
+    <div class="page" data-page="graduation" id="page-graduation" hidden></div>
+
+    <!-- 系统（System） -->
+    <div class="page" data-page="system" id="page-system" hidden></div>
+  </main>
+
+  <!-- ═══ App Shell：Footer ═══ -->
+  <footer class="site-footer" data-enter="footer">
+    <span>知识系统 KNOWLEDGE SYSTEM</span>
+    <span class="mono" id="footer-version">v2025 // OFFLINE</span>
+    <span class="footer-hash mono" id="footer-hash"></span>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

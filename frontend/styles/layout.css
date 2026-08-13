@@ -1,0 +1,312 @@
+/* ══════════════════════════════════════════════════════════════════
+   ACADEMIC COPILOT — Layout（App Shell / Command Center 构图）
+   非传统 Dashboard：无左侧 Sidebar、无 KPI 卡片列。
+   Academic State 是唯一视觉中心，面板围绕其辐射。
+   断点：desktop ≥1024 / tablet 768–1023 / mobile <768。
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 顶部系统栏 ── */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(10, 16, 29, 0.9), rgba(10, 16, 29, 0.55));
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  letter-spacing: var(--letter-space-tech);
+  color: var(--chrome-light);
+}
+
+.brand-name--accent {
+  color: var(--cyan);
+  text-shadow: 0 0 14px var(--glow);
+}
+
+/* 导航：无 Sidebar——顶栏水平链路（hover glow / active 高亮） */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.nav-item {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--letter-space-tech);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease, background 180ms ease;
+}
+
+.nav-item:hover {
+  color: var(--white);
+  border-color: var(--border);
+  box-shadow: 0 0 18px var(--glow), inset 0 0 12px rgba(35, 213, 244, 0.08);
+}
+
+.nav-item.is-active {
+  color: var(--cyan);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 16px var(--glow), inset 0 0 14px rgba(35, 213, 244, 0.1);
+}
+
+.nav-item.is-active::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.nav-tag {
+  margin-left: 6px;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 1px 4px;
+  opacity: 0.85;
+}
+
+/* 系统状态 */
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--letter-space-tech);
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  box-shadow: 0 0 0 0 rgba(47, 220, 155, 0.5);
+}
+
+.status-dot.is-online {
+  background: var(--success);
+  animation: pulse-dot 2.6s ease-out infinite;
+}
+
+/* Demo 条 */
+.demo-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  border-bottom: 1px solid rgba(83, 168, 255, 0.12);
+  background: rgba(7, 11, 20, 0.6);
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  letter-spacing: var(--letter-space-tech);
+  color: var(--text-muted);
+}
+
+.demo-select {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.demo-select:hover {
+  border-color: var(--border-strong);
+}
+
+/* ── 主体验 ── */
+.shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+/* 状态行（aria-live） */
+.status-line {
+  min-height: 1.4em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  letter-spacing: var(--letter-space-wide);
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+/* ── Academic State：唯一视觉中心 ── */
+.academic-state {
+  margin: var(--space-4) auto var(--space-6);
+  max-width: 1080px;
+}
+
+.state-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.state-eyebrow h1 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-title);
+  letter-spacing: var(--letter-space-wide);
+  color: var(--cyan);
+  text-shadow: 0 0 18px var(--glow);
+  white-space: nowrap;
+}
+
+.state-eyebrow .rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-4);
+}
+
+/* ── 面板区 ── */
+.panels-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.panels-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* ── 页脚系统状态 ── */
+.site-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  letter-spacing: var(--letter-space-tech);
+  color: var(--text-muted);
+}
+
+.footer-hash {
+  margin-left: auto;
+  color: var(--text-muted);
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+
+/* ════════════════ 响应式 ════════════════ */
+
+/* Tablet（768–1023）：状态格 3→2+1，面板行 3→2 */
+@media (max-width: 1023px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
+  }
+
+  .state-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .state-cell--credits {
+    grid-column: 1 / -1;
+  }
+
+  .panels-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile（<768）：单列，导航横滚，不破坏数据层级 */
+@media (max-width: 767px) {
+  .brand-name {
+    font-size: 0.8rem;
+  }
+
+  /* 次要 HUD 芯片在窄屏隐藏，避免整页横向滚动 */
+  .status-chip,
+  .brand-subtitle {
+    display: none;
+  }
+
+  .system-status {
+    margin-left: auto;
+  }
+
+  .demo-strip {
+    flex-wrap: wrap;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .shell {
+    padding: var(--space-3) var(--space-3) var(--space-5);
+  }
+
+  .state-grid,
+  .panels-row {
+    grid-template-columns: 1fr;
+  }
+
+  .state-cell--credits {
+    grid-column: auto;
+  }
+
+  .state-eyebrow .rule {
+    display: none;
+  }
+}

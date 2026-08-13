@@ -2,6 +2,15 @@
 jw_session.json
 .env
 *.session.json
+*.sqlite
+
+# Runtime / generated data (regenerable via scripts/)
+academic_copilot/data/gdmu/
+academic_copilot/data/imports/
+academic_copilot/data/students/*.json
+
+# Playwright local debug artifacts
+.playwright-mcp/
 
 # Python
 __pycache__/
@@ -41,6 +50,7 @@ test-results/
 cap.png
 *.png
 *.jpg
+!docs/screenshots/*.png
 
 # Local agent cache
 .workbuddy/

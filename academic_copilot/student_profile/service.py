@@ -5,21 +5,29 @@
   get_missing_courses() / get_completed_courses()。
 
 只读：不修改成绩 / 培养方案 / registry / release / audit；
-数据源为 **fixture**（data/students/*.json，禁止真实学生信息）。
+数据源为 **fixture**（data/students/*.json，禁止真实学生信息），
+读取统一经 **StudentDataSource（FixtureStudentDataSource，Commit 31）**——
+本层不再直接扫描目录 / 解析 JSON，只做快照 → 档案的只读投影与视图构建。
 """
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass
 from pathlib import Path
 
 from academic_copilot.knowledge_dataset.loader import DatasetLoader
 from academic_copilot.student_profile.matcher import AcademicProgressAnalyzer
 from academic_copilot.student_profile.model import (
+    CompletedCourse,
     GraduationProgress,
     StudentProfile,
 )
+from academic_copilot.student_source import FixtureStudentDataSource
+from academic_copilot.student_source.errors import (  # noqa: F401 —— 再导出保持单类身份
+    StudentNotFoundError,
+)
+from academic_copilot.student_source.model import StudentDataSnapshot
+from academic_copilot.student_source.source import StudentDataSource
 
 # 数据集版本缺省（与 data/knowledge/<code>_<name>/<version> 布局一致）
 DEFAULT_VERSION = "2025"
@@ -27,10 +35,6 @@ DEFAULT_VERSION = "2025"
 _STUDENTS_DIR = Path(__file__).resolve().parents[1] / "data" / "students"
 
 __all__ = ["StudentAcademicView", "StudentProfileService"]
-
-
-class StudentNotFoundError(ValueError):
-    """学生档案不存在（fixture 未找到）。"""
 
 
 @dataclass(frozen=True)
@@ -70,84 +74,78 @@ class StudentAcademicView:
 
 
 class StudentProfileService:
-    """学生档案加载 + 进度分析（只读）。"""
+    """学生档案加载 + 进度分析（只读；加载委托 StudentDataSource）。"""
 
     def __init__(
         self,
         students_dir: str | Path | None = None,
         loader: DatasetLoader | None = None,
         analyzer: AcademicProgressAnalyzer | None = None,
+        source: StudentDataSource | None = None,
     ):
         self._students_dir = Path(students_dir) if students_dir else _STUDENTS_DIR
         self._loader = loader or DatasetLoader()
         self._analyzer = analyzer or AcademicProgressAnalyzer()
+        # 数据源注入（默认 FixtureStudentDataSource；students_dir 兼容旧参数）
+        self._source = source or FixtureStudentDataSource(
+            fixture_root=self._students_dir
+        )
 
-    # ── 学生加载 ──────────────────────────────────────────
+    # ── 学生加载（经 StudentDataSource，Commit 31）────────
 
     def list_students(self) -> list[dict]:
-        """fixture 学生清单（只读元数据，确定性排序）。"""
-        students: list[dict] = []
-        if not self._students_dir.exists():
-            return students
-        for path in sorted(self._students_dir.glob("*.json")):
-            try:
-                data = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if not isinstance(data, dict):
-                continue
-            students.append(
-                {
-                    "student_id": str(data.get("student_id") or ""),
-                    "name": str(data.get("name") or ""),
-                    "major": str(data.get("major") or ""),
-                    "major_code": str(data.get("major_code") or ""),
-                    "file": str(path),
-                }
-            )
-        return students
+        """fixture 学生清单（只读元数据，确定性排序；经 StudentDataSource）。
+
+        每行 {student_hash, major, major_code, name}——不含文件路径。
+        """
+        return self._source.list_students()
 
     def load_student(self, student: str) -> StudentProfile:
-        """按标识加载 fixture 学生档案（文件名 stem 或 student_id）。"""
-        key = str(student).strip()
-        if not key:
-            raise StudentNotFoundError("student 标识为空")
-        if not self._students_dir.exists():
-            raise StudentNotFoundError(
-                f"学生数据目录不存在: {self._students_dir}"
-            )
-        # stem 候选：原始 key / 去 student_ 前缀 / 去 _student 后缀 / student_ 前缀补全
-        stems = {key}
-        if key.startswith("student_"):
-            stems.add(key[len("student_"):])
-        if key.endswith("_student"):
-            stems.add(key[:-len("_student")])
-        stems.add(f"student_{key}")
-        candidates = [
-            p
-            for stem in sorted(stems)
-            for p in (self._students_dir / f"{stem}.json",
-                      self._students_dir / f"student_{stem}.json")
-            if p.exists()
-        ]
-        if not candidates:
-            # 兜底：student_id 字段匹配
-            candidates = [
-                p for p in sorted(self._students_dir.glob("*.json"))
-                if self._student_id_of(p) == key
-            ]
-        if not candidates:
-            raise StudentNotFoundError(f"学生档案不存在: {key}")
-        data = json.loads(candidates[0].read_text(encoding="utf-8"))
-        return StudentProfile.from_dict(data)
+        """按标识加载学生档案（经 StudentDataSource，只读）。
+
+        标识为 fixture stem 或 student_hash（StudentDataSource 同口径）；
+        学生不存在 → StudentNotFoundError；数据源损坏 → SourceUnavailableError。
+        """
+        snapshot = self._source.get_snapshot(student)
+        return self._snapshot_to_profile(
+            snapshot, name=self._display_name(snapshot.student_hash)
+        )
+
+    def _display_name(self, student_hash: str) -> str:
+        """演示 label（fixture name 字段；非 PII——仅演示占位名）。"""
+        for row in self._source.list_students():
+            if str(row.get("student_hash") or "") == student_hash:
+                return str(row.get("name") or "")
+        return ""
 
     @staticmethod
-    def _student_id_of(path: Path) -> str:
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            return str(data.get("student_id") or "")
-        except (OSError, json.JSONDecodeError):
-            return ""
+    def _snapshot_to_profile(
+        snapshot: StudentDataSnapshot, name: str = ""
+    ) -> StudentProfile:
+        """StudentDataSnapshot → StudentProfile（只读投影，字段一一对应）。
+
+        不新增任何计算：学分由 StudentProfile.earned_credits 属性实时推导；
+        不 import ADE（纯数据契约映射）。
+        """
+        return StudentProfile(
+            student_id=snapshot.student_hash,
+            name=name,
+            major=snapshot.major,
+            major_code=snapshot.major_code,
+            grade=snapshot.grade,
+            academic_year=snapshot.academic_year,
+            completed_courses=tuple(
+                CompletedCourse(
+                    course_id=course.course_id,
+                    course_name=course.course_name,
+                    credits=course.credits,
+                    grade=course.grade,
+                    semester=course.semester,
+                    status=course.status,
+                )
+                for course in snapshot.completed_courses
+            ),
+        )
 
     # ── 视图构建 ──────────────────────────────────────────
 

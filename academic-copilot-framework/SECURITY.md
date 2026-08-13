@@ -14,8 +14,7 @@ Only the latest release candidate line is supported for security fixes.
 Please **do not** open a public issue for security problems.
 
 1. Email the maintainers at
-   `security@example.invalid` (replace with the real address before
-   release) with the subject `[ADE-SEC] <summary>`.
+   `liaogengqin@gmail.com` with the subject `[ADE-SEC] <summary>`.
 2. Include:
    - affected version
    - component (compiler / knowledge / rule / decision / audit /
